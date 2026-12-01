@@ -7,6 +7,7 @@
 ./.gitignore
 ./AI_INDEX.json
 ./AI_NOTES.md
+./AUDIT_LINK.md
 ./CLAUDE.md
 ./DIR_LIST.md
 ./EMERGENT_PATTERN/Example.json
@@ -108,6 +109,7 @@
 ./atlas/remote/universal-redesign/schema.json
 ./atlas/remote/voice-integrity/modes.json
 ./atlas/remote/voice-integrity/protocol.json
+./audit/PROJECT_STATUS.json
 ./balance.json
 ./bridges/acs-consciousness-bridge.json
 ./bridges/ai-arena-bridge.json

@@ -35,6 +35,7 @@
 ./atlas/remote/taf
 ./atlas/remote/universal-redesign
 ./atlas/remote/voice-integrity
+./audit
 ./bridges
 ./data
 ./data/adaptive_sim
