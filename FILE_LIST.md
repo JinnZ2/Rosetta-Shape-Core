@@ -110,6 +110,8 @@
 ./atlas/remote/voice-integrity/modes.json
 ./atlas/remote/voice-integrity/protocol.json
 ./audit/PROJECT_STATUS.json
+./audit/number-provenance-2026-12-01/README.md
+./audit/number-provenance-2026-12-01/register.json
 ./balance.json
 ./bridges/acs-consciousness-bridge.json
 ./bridges/ai-arena-bridge.json

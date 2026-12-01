@@ -1,6 +1,6 @@
 {
   "repo": "Rosetta-Shape-Core",
-  "generated_at": "2026-12-01T14:06:43.588587Z",
+  "generated_at": "2026-12-01T23:41:11.887288Z",
   "languages": [
     "json",
     "md",
@@ -1053,8 +1053,8 @@
     {
       "path": "AI_INDEX.json",
       "lang": "json",
-      "size": 95683,
-      "hash": "1dbc7b527f5961b440fa57230da00ba14194d554",
+      "size": 96171,
+      "hash": "350d0851847c4923127a88bd32212eb4ac5d2d8f",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -1118,14 +1118,24 @@
     {
       "path": "audit/PROJECT_STATUS.json",
       "lang": "json",
-      "size": 6073,
-      "hash": "232474a5a17aab3d9e11d7257a82da080d3b03fb",
+      "size": 6590,
+      "hash": "d7d963785f0c91972dc533aa198b9fcf4dc872c9",
       "roles": [],
       "imports": [],
       "exports": [],
       "hotspots": [
         "fieldlink"
       ]
+    },
+    {
+      "path": "audit/number-provenance-2026-12-01/register.json",
+      "lang": "json",
+      "size": 15456,
+      "hash": "091c7e73277278c33c28b8b4d7512303a10263a6",
+      "roles": [],
+      "imports": [],
+      "exports": [],
+      "hotspots": []
     },
     {
       "path": "schema/shape.seed.schema.json",
@@ -3097,8 +3107,8 @@
     {
       "path": "AI_NOTES.md",
       "lang": "md",
-      "size": 4970,
-      "hash": "61067d0b6e17356745f033310d517aed7884e719",
+      "size": 5009,
+      "hash": "9be17b0d70043f5aff2735b8f6325c5ee0d550fc",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3167,8 +3177,8 @@
     {
       "path": "FILE_LIST.md",
       "lang": "md",
-      "size": 15467,
-      "hash": "5f23647fb2e5e04f355b44e30b246b3be74bf74f",
+      "size": 15511,
+      "hash": "0b919ec695127bbb62fec453072f1aaeb6e7a5ae",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3199,8 +3209,8 @@
     {
       "path": "DIR_LIST.md",
       "lang": "md",
-      "size": 1366,
-      "hash": "2e783b395a4fc09cbb2edc60cf3926729820bc36",
+      "size": 1374,
+      "hash": "3eeb75cbfd38e552814d4efc0be01098c16316db",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3276,6 +3286,16 @@
       "hotspots": [
         "entity-id"
       ]
+    },
+    {
+      "path": "audit/number-provenance-2026-12-01/README.md",
+      "lang": "md",
+      "size": 2380,
+      "hash": "ffd762eb32d43f8631e68383af6535db228492c3",
+      "roles": [],
+      "imports": [],
+      "exports": [],
+      "hotspots": []
     },
     {
       "path": "data/rosetta/README.md",

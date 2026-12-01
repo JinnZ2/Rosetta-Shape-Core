@@ -36,6 +36,7 @@
 ./atlas/remote/universal-redesign
 ./atlas/remote/voice-integrity
 ./audit
+./audit/number-provenance-2026-12-01
 ./bridges
 ./data
 ./data/adaptive_sim

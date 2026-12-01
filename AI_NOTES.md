@@ -1,6 +1,6 @@
 # AI Notes
 
-- Files indexed: 375
+- Files indexed: 377
 - Languages: json, md, python, toml, yaml
 - Hotspot files: 102
 
