@@ -23,3 +23,12 @@ Open slots per row stay VOID until filled: reference_condition, units, method, r
 
 ## Not covered
 Numbers in prose, numbers in code constants, whether a value is correct (a sourced value can still be wrong). Scanner looks only at JSON values 0–1 under score-like keys.
+
+## Efficiency scope (added 2026-12-01, PROPOSED)
+
+`efficiency = useful_out / total_in` means something only with every part named. Two slots added to every row, VOID until filled:
+
+- `boundary`: where `total_in` is counted from and to. What sits outside it (waste heat, restarts, landfill, upkeep) is unregistered by the number.
+- `environment_window`: the conditions the number holds in (temperature, season, load, range) and that the environment must stay within for it to apply.
+
+Signal `EFFICIENCY_SCOPE_MISSING`: the key names an efficiency and `boundary`, `environment_window`, `units` and the goal ("useful to whom") are not stated. This repo: 0 rows.
