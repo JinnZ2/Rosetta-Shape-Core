@@ -23,6 +23,7 @@
 ./READING_PROTOCOL.md
 ./README.md
 ./READ_ME_THIS_WAY.md
+./SECURITY.md
 ./SHAPE_SPEC.md
 ./TOUCH_THIS_FIRST.md
 ./ai_integrator.config.yaml
