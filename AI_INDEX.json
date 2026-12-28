@@ -1,6 +1,6 @@
 {
   "repo": "Rosetta-Shape-Core",
-  "generated_at": "2026-12-28T22:33:19.546830Z",
+  "generated_at": "2026-12-28T23:13:51.895095Z",
   "languages": [
     "json",
     "md",
@@ -1073,8 +1073,8 @@
     {
       "path": "AI_INDEX.json",
       "lang": "json",
-      "size": 97135,
-      "hash": "15ab2d01e46d3844dc9e14c20abbaf57d2ba3e66",
+      "size": 97362,
+      "hash": "bc0a34683463659ca93ee56e784d20bb4d7c8da8",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3129,8 +3129,8 @@
     {
       "path": "DIR_LIST.md",
       "lang": "md",
-      "size": 1411,
-      "hash": "f78e447cef0e991818e15f2e8efc101ff9e36ee8",
+      "size": 1420,
+      "hash": "0c4d1080e83aa281f0077fe446bbb8697907e603",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3139,8 +3139,8 @@
     {
       "path": "FILE_LIST.md",
       "lang": "md",
-      "size": 15640,
-      "hash": "9dc0126f3c2ba7c67adbd9dd343a793210c8dafb",
+      "size": 15659,
+      "hash": "d78e4f56c55ef2b1271a2d79aa6e8b1eccef72a3",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3152,7 +3152,7 @@
       "path": "AI_NOTES.md",
       "lang": "md",
       "size": 5009,
-      "hash": "7af2da665693edb14d3f0a0f7928fbee5ea77aa2",
+      "hash": "dbf48d6fb817435c927817e7fe677926441799e2",
       "roles": [],
       "imports": [],
       "exports": [],
@@ -3327,8 +3327,8 @@
     {
       "path": "pr-map/README.md",
       "lang": "md",
-      "size": 2353,
-      "hash": "12b6d2cb5a196f0dc916141b7bada6d8328c5939",
+      "size": 2768,
+      "hash": "6ad0a1838ad1b032aa031e77cd6ea3f430778870",
       "roles": [],
       "imports": [],
       "exports": [],
