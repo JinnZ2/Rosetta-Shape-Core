@@ -51,6 +51,7 @@
 ./ontology/access
 ./ontology/families
 ./ontology/principles
+./pr-map
 ./prompts
 ./protocols
 ./rules

@@ -274,6 +274,7 @@
 ./ontology/principles/p12-unity.json
 ./physics_grounded_protection.py
 ./playground.py
+./pr-map/README.md
 ./prompts/system_prompt.txt
 ./protocols/README.md
 ./protocols/mandala-compute-protocol.md
