@@ -1,6 +1,6 @@
 # Rosetta-Shape-Core: what holds up the open pull requests
 
-Read 2026-12-28 22:30 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-28 23:10 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -18,6 +18,9 @@ All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-ma
 
 WAITING ON, HERE OR UP THE CHAIN
 REVIEW    ████████████   2
+
+OPEN GAPS ██████         1
+          named in their own text, counted apart
 ```
 
 ## The narrow points
@@ -38,7 +41,9 @@ REVIEW    ████████████   2
 
 `MERGE` = nothing was found missing: it goes in on the evidence, by any agent that holds the [merge gates](https://github.com/JinnZ2/JinnZ2/blob/main/AGENT_ROUTINE.md). `DECISION` = a yes or no from the one named.
 
-Knowledge and gap holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/main/dispatch/GAP_MAP_2026-12-10.md) by id; `VOID` there means the gap has no entry yet.
+`GAP` on a row = a question the pull request's own text leaves open, with the family asked and the order. These are counted apart from the bars, because no order says a gap stops the merge.
+
+Knowledge holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/main/dispatch/GAP_MAP_2026-12-10.md) by id; `VOID` there means the gap has no entry yet.
 
 ## Every open pull request
 
@@ -46,3 +51,4 @@ Knowledge and gap holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/
 |---|---|---|---|---|---|---|
 | [50](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/50) | pilot and test kits | 55 | PR: closes once its newer copy merges |  | conflict, checks green | OBSERVED, owner answers 2026-12-28 |
 | [55](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/55) | pilot and test kits, newer copy | · | REVIEW: a look by a named family, not Claude (WO-LOOKS1228) | Kimi, Grok and Gemini | checks green | OBSERVED, OWED.md |
+| then |  | · | GAP: 16 named studies against their sources; five packets wait for that (WO-GAPS1228 G7, G6) | GPT |  | OBSERVED, bus order |
