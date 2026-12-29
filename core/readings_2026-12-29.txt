@@ -1,0 +1,121 @@
+# Hand readings of every explore_paths line in ontology/families, ontology/principles and ontology/access.
+# One line = one link read on 2026-12-29.  from-file:follow[,from-file:follow] | ends | type | zone | condition | note
+# ends: ">" one way, "~" both ways, "+" together. The condition is a reading of the "why" on that line, kept no wider than it.
+F01:F17|F01>F17|creates|UNKNOWN|coupling fails and phase-lock dissolves|F02's own text gives another cause: inertia overwhelming viscosity. Both are kept; which one holds where is not said.
+F01:F16,F16:F01|F01>F16|creates|UNKNOWN|neural activity phase-locks near 40 Hz; both files call this a candidate or a hypothesis|
+F01:P06,P06:F01|F01~P06|ties_to|SAFE|a drive meets a natural frequency: P06 states it as a principle, F01 as equations|
+F01:F03|F01~F03|ties_to|SAFE|the signal can be taken apart into its frequencies (Fourier)|
+F02:F17|F02>F17|creates|SAFE|the Reynolds number is past the breakdown point|
+F02:P07|F02~P07|ties_to|SAFE|mass is conserved in the flow (continuity equation)|
+F02:F04|F04>F02|depends_on|SAFE|living matter is moved by flow: metabolic networks, lymphatic systems, ecosystems|
+F02:F12,F12:F02|F02~F12|ties_to|SAFE|the flow is routed over separate links (max-flow and min-cut)|
+F03:F05,F05:F03|F03~F05|ties_to|SAFE|a bit is erased: at least kT ln2 of heat is released|Both files go further and call the two the same thing. The link they cite is about erasing.
+F03:P10|F03~P10|ties_to|SAFE|the states can be in superposition (von Neumann entropy)|
+F03:F16,F16:F03|F03~F16|ties_to|UNKNOWN|consciousness is measured as integrated information; the text calls it a theory|
+F03:F12,F12:F03|F12>F03|complicates|SAFE|information travels over a network: the wiring sets capacity, bottlenecks and reach|
+F04:F13,F13:F04|F13>F04|creates|UNKNOWN|the reaction network is autocatalytic; where the boundary to life lies is not stated|
+F04:P05|F04>P05|creates|UNKNOWN|a population sits near its carrying capacity, at a tipping point|Slowing down marks a tipping point. The line reads as if every population near capacity were at one.
+F04:F06|F04>F06|creates|SAFE|adaptation is guided by information, in evolution and in nervous systems|
+F04:F05|F05>F04|complicates|SAFE|metabolic rate, body size and lifespan have to follow thermodynamic scaling|
+F05:P11|F05>P11|complicates|SAFE|very many parts are counted together: the small steps can run backwards, the whole does not|
+F05:P05|F05>P05|creates|SAFE|energy keeps the system far from equilibrium (dissipative structures)|
+F05:F04|F05>F04|complicates|SAFE|metabolic rate goes with body mass to the power 3/4|
+F06:F16|F06~F16|ties_to|UNKNOWN|a system learns; deep networks do it with no awareness, and what more is needed is asked|
+F06:F03|F03>F06|complicates|SAFE|learning has to generalize from limited data|
+F06:P10|F06~P10|ties_to|UNKNOWN|cognition is read as reducing uncertainty (free energy principle)|
+F06:P05|P05>F06|creates|UNKNOWN|many simple units are networked: swarms, ant colonies, neural populations|
+F07:F18|F07~F18|ties_to|SAFE|the same gravity is described as curved spacetime|
+F07:F12|F07~F12|ties_to|UNKNOWN|galaxy clusters are read as a web|The line says the web is scale-free like other networks and gives no source.
+F07:P09|F07~P09|ties_to|UNKNOWN|orbits and stars follow a numerical rule: Bode's law, resonances, mass and brightness|Three rules of different standing are listed as one. No source is given for any.
+F07:P10|P10>F07|complicates|UNKNOWN|observation reaches the cosmic horizon, dark energy or quantum gravity|
+F08:P01|P01>F08|creates|SAFE|a symmetry breaks: the ordered phase has less of it|
+F08:P05,P05:F08|F08>P05|creates|SAFE|very many particles act together, below a transition: superconductivity, magnetism, superfluidity|
+F08:F10|F08~F10|ties_to|SAFE|the matter is a topological insulator or holds anyons: the same field theories describe it|
+F08:F05|F08~F05|ties_to|SAFE|the matter changes phase: latent heat and Clausius-Clapeyron|
+F09:F18|F18>F09|complicates|SAFE|mass is present: it curves spacetime, so the geometry moves|
+F09:F20|F09~F20|ties_to|SAFE|only what survives deformation is kept, not distance|
+F09:P01,P01:F09|F09~P01|ties_to|SAFE|geometry is taken as what a symmetry group leaves unchanged (Klein)|
+F09:P09|F09>P09|creates|SAFE|a ratio comes out of a geometric construction|The line lists e beside pi and phi. It does not say which construction gives e.
+F10:P12|F10~P12|ties_to|SAFE|the forces are electromagnetic and weak, at electroweak unification|
+F10:P12,P12:F10|F10~P12|ties_to|UNKNOWN|the strong force and gravity are included too|
+F10:P09|F10~P09|ties_to|UNKNOWN|the question is why masses and force strengths have the values they have|
+F10:F08|F10~F08|ties_to|SAFE|a symmetry breaks: the Higgs mechanism is read as a phase transition|
+F10:P01|P01>F10|complicates|UNKNOWN|a symmetry is broken and nobody knows why: CP, matter against antimatter, the hierarchy problem|
+F11:F03|F03>F11|complicates|UNKNOWN|computing is pushed towards zero energy (Landauer, reversible computing)|
+F11:F04|F11~F04|ties_to|SAFE|a value is held steady by feedback: glucose, body temperature, blood pressure|The line says the body is PID control. The shared part is feedback; whether it is PID is not shown.
+F11:P11|F11>P11|creates|SAFE|the load goes past the yield point: the change does not reverse|The line calls yielding a phase transition. No source is given for that part.
+F11:P05|F11~P05|ties_to|UNKNOWN|a system improves under stress instead of resisting it|
+F12:P05|F12>P05|creates|SAFE|enough links are present to pass the percolation threshold|
+F12:F16|F12~F16|ties_to|UNKNOWN|a brain's wiring is read as a graph; the text reports correlation with function|
+F13:F05|F05>F13|complicates|SAFE|heat (kT) is set against activation energy (Arrhenius)|
+F13:F06|F13>F06|creates|SAFE|a reaction network carries out logic|The line shows computing. That computing is cognition is not shown.
+F13:P11|F13~P11|ties_to|SAFE|a catalyst lowers the barrier and is not used up|
+F14:P10|P10>F14|complicates|SAFE|a conjugate pair is measured: precision has a floor|
+F14:F03|F14>F03|creates|SAFE|an experiment is used to estimate a parameter (Fisher information)|
+F14:P04,P04:F14|P04>F14|complicates|SAFE|a quantum system is measured: the set-up decides which of two complementary sides shows|
+F14:F16|F14>F16|creates|UNKNOWN|a system measures itself|
+F15:F09|F15>F09|depends_on|SAFE|the surface is curved: the geodesic comes from its geometry|
+F15:F06|F15~F06|ties_to|UNKNOWN|ideas are laid out as a space (cognitive maps, concept spaces)|
+F15:F01|F01>F15|creates|UNKNOWN|an animal steers by an oscillating signal|The line names the magnetic compass, the waggle dance and place cells as resonance. No source is given.
+F15:P10|F15~P10|ties_to|SAFE|the noise is Gaussian: the Kalman filter is optimal|
+F15:P10|P10>F15|complicates|UNKNOWN|the noise is not Gaussian, or somebody is feeding in false signals|
+F16:P12|F16~P12|ties_to|UNKNOWN|the right information structure is enough, whatever it runs on|
+F16:P05,P05:F16|F16~P05|ties_to|UNKNOWN|experience cannot be reduced to its parts; whether that is so is the question|
+F17:F01|F17~F01|ties_to|SAFE|the turbulence is averaged over scales: the -5/3 spectrum holds|
+F17:F20|F17~F20|ties_to|SAFE|the motion settles on a strange attractor|
+F17:P05|F17>P05|creates|SAFE|simple rules run in turbulence and make new scales|
+F17:P10|F17>P10|creates|SAFE|a Lyapunov exponent is above zero: nearby starts drift apart|
+F18:F09|F18>F09|complicates|UNKNOWN|at the Planck scale, where smooth geometry may be built of something else|
+F18:F10|F18>F10|complicates|BREAKS|quantum fields sit in curved spacetime near a black hole: the information paradox|
+F18:F20,F20:F18|F18~F20|ties_to|SAFE|the question is about spacetime as a whole, not about one spot|
+F18:P01|P01~F18|ties_to|UNKNOWN|the equivalence principle is exact|
+F19:P05|F19>P05|creates|SAFE|an average is taken over enormous numbers of small parts|
+F19:F03|F19~F03|ties_to|SAFE|the states follow the Boltzmann distribution|The line says free energy is proportional to Shannon entropy. The usual form is F = U - TS, so entropy is one term of it. Marked, not changed.
+F19:F05|F19>F05|complicates|UNKNOWN|the system is small and away from equilibrium (Jarzynski, Crooks)|
+F19:F12|F19~F12|ties_to|SAFE|people or ideas on a network are modelled as spins (Ising model)|A model's fit to real networks is not shown on that line.
+F20:F09|F20>F09|complicates|SAFE|a surface's total curvature is fixed at 2 pi times its Euler characteristic|True in this form for a closed surface. The line doesn't say so.
+F20:F08|F20~F08|ties_to|SAFE|the phase is told apart by a topological invariant (Chern number)|
+F20:F06|F20~F06|ties_to|SAFE|holes are looked for in data with many dimensions (persistent homology)|
+P01:P02,P02:P01|P01>P02|creates|SAFE|the symmetry is continuous (Noether)|
+P01:P05|P01>P05|creates|SAFE|the symmetry breaks; the text says this is often how emergence begins|
+P01:F10|P01>F10|creates|SAFE|the symmetry has to hold at every point on its own (gauge symmetry)|
+P02:F18|F18>P02|complicates|BREAKS|the universe expands: total energy is not straightforwardly defined|
+P02:F05|P02~F05|ties_to|SAFE|energy is counted, and entropy gives the direction|
+P02:F03|P02~F03|ties_to|SAFE|information is erased, and that costs energy|
+P03:P01|P03~P01|ties_to|SAFE|the frames are inertial (Lorentz invariance)|
+P03:F18|P03>F18|creates|SAFE|gravity and acceleration cannot be told apart locally|
+P03:P07|P03>P07|complicates|UNKNOWN|what counts as "at the same time" depends on the frame|
+P03:F19|F19>P03|complicates|UNKNOWN|the microwave background is taken as a rest frame: preferred in the statistics, not in the dynamics|
+P04:P12|P04~P12|ties_to|UNKNOWN|the string theory dualities hold (S, T, AdS/CFT)|
+P04:P10,P10:P04|P04>P10|creates|SAFE|the two sides are a conjugate pair|
+P04:F16|P04~F16|ties_to|UNKNOWN|the physical and the felt description are two sides of one thing; the text leaves it open|
+P05:F13|F13>P05|creates|SAFE|the network is autocatalytic: no single molecule has the property|
+P05:F03|F03~P05|ties_to|SAFE|what the whole tells is compared with the sum of its parts|
+P06:F11|P06>F11|complicates|BREAKS|a load comes near a structure's natural frequency|
+P06:F04|P06~F04|ties_to|SAFE|populations far apart rise and fall in phase|
+P06:F16|P06>F16|creates|UNKNOWN|brain regions bind by resonating near 40 Hz; the text calls it a hypothesis|
+P07:F09|P07~F09|ties_to|UNKNOWN|at quantum scales, where spacetime may come in steps|
+P07:P02|P07~P02|ties_to|SAFE|conservation is written for every point (continuity equation)|
+P07:P11|P11>P07|complicates|BREAKS|a phase transition: some quantity jumps or diverges|
+P07:F16|P07~F16|ties_to|UNKNOWN|whether experience streams or comes in frames|
+P08:P07|P07>P08|creates|SAFE|a continuous wave has a closed boundary: only whole numbers of waves fit|
+P08:P10|P08~P10|ties_to|SAFE|the two observables do not commute|
+P08:F18|F18>P08|complicates|UNKNOWN|at the Planck time, about 5 x 10^-44 s|
+P08:F03|P08~F03|ties_to|SAFE|the signal is sampled faster than twice its bandwidth|The theorem is about steps in time. Steps in size (rounding) still lose something.
+P09:F04|P09~F04|ties_to|SAFE|parts are packed round a growing stem or head|
+P09:F18|F18>P09|complicates|UNKNOWN|a constant changes across space or time (tested with quasar light)|
+P09:P12|P09~P12|ties_to|UNKNOWN|constants exist apart from any mind; the text leaves it open|
+P09:F09|P09~F09|ties_to|SAFE|the ratio is in the construction, as phi is in some regular solids; the text marks the Parthenon debatable|
+P10:F15|P10>F15|creates|SAFE|exploring is driven towards where uncertainty is high|
+P10:F06|P10>F06|complicates|UNKNOWN|the system is formal and can do arithmetic (Goedel); whether that limits a learner is asked|
+P10:F14|P10~F14|ties_to|SAFE|error is propagated and calibrated|
+P11:P01|P11~P01|ties_to|SAFE|something stays unchanged while the rest changes|
+P11:P05|P11~P05|ties_to|SAFE|the change happens at a critical point|
+P11:F03|P11~F03|ties_to|SAFE|the same content is written another way (Fourier), or the loss is measured (KL divergence)|
+P11:F19|P11~F19|ties_to|SAFE|behaviour at one scale is mapped onto another (renormalization group)|
+P12:P01|P01>P12|creates|SAFE|a larger symmetry group is found that holds the smaller ones|
+P12:F16|P12~F16|ties_to|UNKNOWN|separate neural processes make one experience; how is asked|
+P12:F20|P12~F20|ties_to|UNKNOWN|spaces that look different are equivalent; that physics unites the same way is a comparison|
+A01:F16|A01~F16|ties_to|UNKNOWN||
+A01:F14|A01~F14|ties_to|UNKNOWN||
+A01:F03|A01~F03|ties_to|UNKNOWN||
