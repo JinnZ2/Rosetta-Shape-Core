@@ -1,3 +1,6 @@
+> Note 2026-12-29: this page is what the owner and the AIs were able to do at that time. The current core is one web,
+> [`core/rosetta.graph.json`](../core/rosetta.graph.json), and [`core/README.md`](../core/README.md) says how to read it. Kept as written below.
+
 {
 “pattern_id”: “PATTERN:GROWTH”,
 “glyph”: “🌱”,

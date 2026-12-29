@@ -6,6 +6,14 @@
 
 Rosetta-Shape-Core
 
+**The core of this repo is a graph: [`core/rosetta.graph.json`](core/rosetta.graph.json).** Every piece is a node.
+Every link says what kind it is (ties to, complicates, creates and three more) and carries its condition, where it
+holds or breaks, and the line it came from. It all holds at once. A sequence is one walk through it, and you pick the
+walk: [`core/README.md`](core/README.md).
+
+Note 2026-12-29: this page below is the earlier way in, kept as written. How the core was told before that is in
+[`archive/2026-12-29_prose-core/`](archive/2026-12-29_prose-core/README.md).
+
 ## 🧭 Rosetta Shape Core — Ecosystem Compass
 
 This repo is the **navigation hub** for a family of symbolic projects:

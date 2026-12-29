@@ -6,9 +6,12 @@ Symbolic ontology + rules engine. Shapes, organisms, machines, and phenomena are
 
 **Core thesis:** Physics is the guardrail, curiosity is the engine. Conservation laws don't bend — everything within them is reachable.
 
+**The core is a graph** (2026-12-29): `core/rosetta.graph.json`. Nodes and typed links, all at once, each link with its condition, zone and source line. Nothing in it is ranked, and no link means an order unless its condition says so. Start there, walk it with `core_graph.py`, and read `core/README.md` before adding a line. What the linked repos do now is in it too, beside what the bridge files here still say.
+
 ## Quick Orientation
 
 ```
+core/             The core as one web: rosetta.graph.json, how to read it, how it was first filled
 schema/           JSON Schema 2020-12 (core, shape, bridge, rule, seed, ai_index, adaptive_run)
 ontology/         Vocabulary, entities, capabilities, family map, principles
 rules/            Expansion rules as JSONL (expand.jsonl)
@@ -16,6 +19,7 @@ shapes/           Platonic solids + emergent forms (6 shapes)
 bridges/          Cross-domain bridge definitions (16 bridges)
 atlas/remote/     Staged data from sibling repos (fieldlink mounts)
 src/rosetta_shape_core/
+  core_graph.py   Reader for core/rosetta.graph.json: check it, or print any walk through it
   rosetta.py      T1 the operator: cross-domain constraint-solution transfer
   families.py     T2 the physics base (9 families, each one physical term)
   entry.py        T3 entry schema: source → configuration → forcing → move → scope
@@ -48,7 +52,7 @@ src/rosetta_shape_core/
   first_principles_audit.py  Deep axiom verification
 data/rosetta/     Entries (6 hand-written + 225 imported), observations, transfers,
                   gate log, closed gap_scan instances
-tests/            850 tests (pytest)
+tests/            930+ tests (pytest)
 ```
 
 ## Essential Commands
@@ -57,6 +61,7 @@ tests/            850 tests (pytest)
 pip install -e ".[dev]"              # Install with dev tools
 python -m pytest tests/              # Run all tests
 python examples/validate_ontology.py # Validate schemas + refs → "Ontology OK"
+python -m rosetta_shape_core.core_graph --check  # Every link typed, conditioned, sourced
 python -m rosetta_shape_core.self_audit  # 8 structural checks → "CLEAN"
 
 python -m rosetta_shape_core.bloom          # System overview
