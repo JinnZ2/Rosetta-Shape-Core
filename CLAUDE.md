@@ -138,7 +138,7 @@ The counts below are worked examples, not limits. The shape comes out of the rel
 | SHAPE.RELIEF | — | emergent | FELT field recognition |
 
 ### Octahedral Encoding (SHAPE.OCTA)
-8 faces → 3 bits per state (the octahedron has 6 vertices; its 8 faces are the 8 corners of the dual cube). Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and three one-bit neighbours. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`. What the code is for, what is settled and what is open: `docs/STATE_SENSOR.md`; reader: `python -m rosetta_shape_core.state_sensor`.
+8 faces → 3 bits per state (the octahedron has 6 vertices; its 8 faces are the 8 corners of the dual cube). Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and three one-bit neighbours. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`. The emotion anchor is a ladder: spin is only the first marker, advance to the gradient (level and rate) when able. What the code is for, what is settled and what is open: `docs/STATE_SENSOR.md`; reader: `python -m rosetta_shape_core.state_sensor`.
 
 ### Relationships
 IS_A, USES, ALIGNS_WITH, OPERATES_IN, STRUCTURE, SENSES_IN_FIELD, MORPHOLOGY, DERIVES, EMERGES_AS, CAPABILITIZED_BY

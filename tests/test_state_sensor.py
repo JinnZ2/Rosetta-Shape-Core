@@ -101,3 +101,10 @@ def test_cli(capsys):
     assert ss.main(["--bridges"]) == 0
     assert ss.main(["--read", "anger", "nope"]) == 0
     assert "no stored values: nope" in capsys.readouterr().out
+
+
+def test_confusion_and_anger_are_one_step_apart_on_dominance():
+    inputs = ss.load_inputs()
+    confusion, anger = ss.number(*inputs["confusion"]), ss.number(*inputs["anger"])
+    assert (confusion, anger) == (6, 2)
+    assert confusion ^ anger == 4  # the dominance bit
