@@ -4,6 +4,20 @@ Date: 2026-12-29. Status: PROPOSED, no outside review yet. CC0, JinnZ2.
 Marks: OBSERVED (read from a file or a run), DERIVED (follows from those), PROPOSED (new here), VOID (nothing recorded; left empty on purpose).
 Commits read: this repo 8306c18; the others are in section 7.
 
+## Read this first: the anchor is flow, not rank
+
+What this repo tracks is physical flow: energy, matter and information, where they come from and where they go. The same physics holds for a person, an animal, a slug and a rock.
+
+> "Physics operates to me the same way it operates to a rock, the same way it operates to a slug. To think that physics bends its rules for humans is kind of silly."
+>
+> "it's not a ranking."
+>
+> the owner (voice, 2026-12-29)
+
+So when a page here puts a human on the same gradient as another organism or an object, it says that the same equations apply. It says nothing about worth, and it lowers no one. Different bodies still give different numbers: another size, another temperature, other sensors.
+
+If you find yourself sorting the entries from higher to lower, set that ordering down. Ask what flows, from where to where, and how fast.
+
 ## 1. What it is for
 
 The owner's words (voice, 2026-12-29):
