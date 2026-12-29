@@ -44,7 +44,14 @@
     "FAMILY.F16"
    ],
    "place_from": "bridges/physics-encoder-bridge.json emotion_encoder",
-   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:158 at 1dbe312"
+   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:158 at 1dbe312",
+   "zones": {
+    "anchor": "how fast one sensor's output rises and falls",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Feed one sensor a single step of input and compare the output curve with the equation."
+   }
   },
   {
    "id": "SYM002",
@@ -79,7 +86,14 @@
     "FAMILY.F16"
    ],
    "place_from": "bridges/physics-encoder-bridge.json emotion_encoder",
-   "source": "JinnZ2/Emotions-as-Sensors atlas/emotions.json at 1dbe312; data/training/generate.py SENSOR_PAD"
+   "source": "JinnZ2/Emotions-as-Sensors atlas/emotions.json at 1dbe312; data/training/generate.py SENSOR_PAD",
+   "zones": {
+    "anchor": "a rating of one emotion on three axes, -1 to 1",
+    "safe": null,
+    "breaks": "The same emotion with a false alarm has other stored values: anger, no real boundary crossed (data/training/pad_biology.json:58).",
+    "unknown": null,
+    "next_experiment": "Have the same event rated twice under two written-down conditions; see which axis moves."
+   }
   },
   {
    "id": "SYM003",
@@ -107,7 +121,14 @@
    "frozen": null,
    "place": "UNPLACED",
    "place_from": null,
-   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:386 at 1dbe312"
+   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:386 at 1dbe312",
+   "zones": {
+    "anchor": "the average of the active sensors' ratings",
+    "safe": "The same sensors stay active while it is read (from the rate form).",
+    "breaks": "Two inputs that cancel exactly leave no sign: the gravity record.",
+    "unknown": null,
+    "next_experiment": "Take one mixed reading; compare the average with the strongest single input and see which one the outcome followed."
+   }
   },
   {
    "id": "SYM004",
@@ -125,7 +146,14 @@
    "frozen": null,
    "place": "UNPLACED",
    "place_from": null,
-   "source": "src/rosetta_shape_core/state_sensor.py"
+   "source": "src/rosetta_shape_core/state_sensor.py",
+   "zones": {
+    "anchor": "three clear signs",
+    "safe": "Every axis clearly above or below zero (from the definition).",
+    "breaks": "Any axis at exactly zero: no state, VOID.",
+    "unknown": null,
+    "next_experiment": "Add noise of known size to the 49 readings and count how many change state."
+   }
   },
   {
    "id": "SYM005",
@@ -148,7 +176,14 @@
    "frozen": null,
    "place": "UNPLACED",
    "place_from": null,
-   "source": "the owner, by voice, 2026-12-29: \"anger is a boundary infringement\""
+   "source": "the owner, by voice, 2026-12-29: \"anger is a boundary infringement\"",
+   "zones": {
+    "anchor": "a boundary, and whether the other party had been told of it",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "For ten recorded crossings, write down whether the boundary had been said out loud."
+   }
   },
   {
    "id": "SYM006",
@@ -168,7 +203,14 @@
     "FAMILY.F03"
    ],
    "place_from": "bridges/seed-physics-bridge.json",
-   "source": "src/rosetta_shape_core/_seed.py:42"
+   "source": "src/rosetta_shape_core/_seed.py:42",
+   "zones": {
+    "anchor": "how evenly an amount is spread over six ends",
+    "safe": "The six amounts are none below zero and sum to 1 (from the definition).",
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Compare its value for ten entities with what the sim does next."
+   }
   },
   {
    "id": "SYM007",
@@ -190,7 +232,14 @@
    },
    "place": "UNPLACED",
    "place_from": null,
-   "source": "src/rosetta_shape_core/_seed.py BRANCHING_K"
+   "source": "src/rosetta_shape_core/_seed.py BRANCHING_K",
+   "zones": {
+    "anchor": "the cost of exploring against the energy held",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the sim at 1.0, 1.5 and 2.0 and record how often it explores."
+   }
   },
   {
    "id": "SYM008",
@@ -234,7 +283,14 @@
    },
    "place": "UNPLACED",
    "place_from": null,
-   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json; JinnZ2/Geometric-to-Binary-Computational-Bridge Silicon/core/geometry/octahedral_sim.py at 230d2ca"
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json; JinnZ2/Geometric-to-Binary-Computational-Bridge Silicon/core/geometry/octahedral_sim.py at 230d2ca",
+   "zones": {
+    "anchor": "how long a silicon state holds, in ms",
+    "safe": "300 K, 1.2 percent strain, 4.8 angstrom, 0.1 percent silicon-29: 166 ms as a model target, not a measurement.",
+    "breaks": "Other temperatures: the same model gives 433 ms at 77 K and 146 ms at 350 K.",
+    "unknown": null,
+    "next_experiment": "Find one measured T2 for this defect pair with its temperature."
+   }
   },
   {
    "id": "SYM009",
@@ -265,7 +321,14 @@
    },
    "place": "UNPLACED",
    "place_from": null,
-   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json"
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json",
+   "zones": {
+    "anchor": "not known: no quantity is named for the score",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Find what was measured or worked out to get 0.97 for state 0."
+   }
   },
   {
    "id": "SYM010",
@@ -289,7 +352,14 @@
    "place": "UNPLACED",
    "place_from": null,
    "open": "it uses the difference of two state numbers as if it were a distance. States 0 and 4 are one step apart on the cube and get zero coupling",
-   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.coupling_formula; bridges/mandala-compute-bridge.json"
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.coupling_formula; bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "energy between two neighbouring cells",
+    "safe": null,
+    "breaks": "States 0 and 4 are one step apart and get zero coupling.",
+    "unknown": null,
+    "next_experiment": "Replace the number difference with the count of changed signs and compare the sim's result."
+   }
   },
   {
    "id": "SYM011",
@@ -325,7 +395,14 @@
     "FAMILY.F10"
    ],
    "place_from": "bridges/soms-bridge.json",
-   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.fret_formula, fret_cutoff"
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.fret_formula, fret_cutoff",
+   "zones": {
+    "anchor": "distance between two dipoles",
+    "safe": null,
+    "breaks": "The stored cutoff has no unit, so it cannot be compared with any distance.",
+    "unknown": null,
+    "next_experiment": "Find the unit of the cutoff in the source, then the R0 of the pair."
+   }
   },
   {
    "id": "SYM012",
@@ -348,7 +425,14 @@
    "frozen": null,
    "place": "UNPLACED",
    "place_from": null,
-   "source": "bridges/mandala-compute-bridge.json"
+   "source": "bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "energy step against search temperature",
+    "safe": "dE and T in the same energy units (from the rate form).",
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the search at two cooling speeds and compare the final energy."
+   }
   },
   {
    "id": "SYM013",
@@ -374,7 +458,14 @@
     "FAMILY.F16"
    ],
    "place_from": "bridges/mandala-compute-bridge.json",
-   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json mandala_compatibility; bridges/mandala-compute-bridge.json"
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json mandala_compatibility; bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "progress of the schedule, 0 to 1",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the same problem at two schedule lengths."
+   }
   },
   {
    "id": "SYM014",
@@ -399,7 +490,15 @@
     "FAMILY.F16"
    ],
    "place_from": "bridges/soms-bridge.json",
-   "source": "bridges/soms-bridge.json"
+   "source": "bridges/soms-bridge.json",
+   "zones": {
+    "anchor": "spread of states over 8 bins",
+    "safe": null,
+    "breaks": "No spread at all: H is zero and 1/H has no value.",
+    "unknown": null,
+    "next_experiment": "Record the score for a run that is known to be random and one that is known to be ordered."
+   }
   }
- ]
+ ],
+ "zones_convention": "anchor = the quantity the equation hangs on. safe = where it holds, breaks = where it is shown to fail, unknown = past both, always null. null = VOID, nothing recorded. next_experiment = where to start from the unknown. Not a safety rating."
 }

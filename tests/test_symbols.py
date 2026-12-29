@@ -51,3 +51,10 @@ def test_unplaced_is_allowed_and_listed(capsys):
     assert sy.main(["--unplaced"]) == 0
     assert "boundary-crossed signal" in capsys.readouterr().out
     assert sy.main([]) == 0
+
+
+def test_every_symbol_has_an_anchor_and_leaves_the_unknown_open():
+    for s in ALL.values():
+        z = s["zones"]
+        assert z["anchor"] and z["next_experiment"], s["id"]
+        assert z["unknown"] is None, f"{s['id']}: the unknown zone holds an answer"

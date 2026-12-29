@@ -62,6 +62,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"        depends on: {'; '.join(v['name'] for v in s['environment'])}")
         if s["frozen"]:
             print(f"        snapshot conditions: {s['frozen']['scope'] or 'VOID'}")
+        z = s["zones"]
+        print(f"        anchor: {z['anchor']}")
+        for zone in ("safe", "breaks", "unknown"):
+            print(f"          {zone}: {z[zone] or 'VOID'}")
+        print(f"          next experiment: {z['next_experiment']}")
     return 0
 
 

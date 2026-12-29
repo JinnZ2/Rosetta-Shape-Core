@@ -34,6 +34,7 @@ src/rosetta_shape_core/
   state_sensor.py The 8-state code as a reader: emotion readings in, cube corner out (docs/STATE_SENSOR.md)
   symbols.py      Equations as symbols that depend on their environment; snapshots refuse other conditions
   relation_shape.py  The shape a set of relations makes: any number of corners, counted afterwards
+  shape_cards.py  Scope cards: where each shape holds, breaks, and what beats it (shapes/cards/SCOPE_CARD.md)
   explore.py      Discovery engine (5 path types, seed physics, shadow hunting)
   expand.py       Rule engine (priority-sorted, guard-gated)
   sim.py          Multi-agent ecosystem simulation

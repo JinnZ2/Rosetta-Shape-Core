@@ -108,6 +108,8 @@ T2, how long a silicon state holds
 - UNPLACED, 8 of 14: mean reading, state number, boundary-crossed signal, exploring threshold, T2, stability score, cell coupling, acceptance chance. A place is written only where a file here already states one.
 - Found while doing it: the cell coupling uses the difference of two state numbers as a distance. States 0 and 4 are one step apart on the cube, and it gives them zero.
 
+**Anchor and three zones.** Each symbol also names its anchor, the quantity it hangs on, and three zones: `safe` (where it holds), `breaks` (where it is shown to fail) and `unknown` (past both, always VOID, with the next experiment to run). 5 of 14 have nothing recorded for either safe or breaks. The shapes get the same treatment, with sources, in `shapes/cards/SCOPE_CARD.md`.
+
 **Open, not converted:** the 80 equations in the family files, the 48 in the principle files, 13 in `bridges/mathematic-economics-bridge.json`, and the smaller sets in `ontology/access/`, `bridges/taf-wiring-bridge.json`, `bridges/thermodynamic-validation-bridge.json`, `balance.json`, `recursion.json`, `data/tri_invert_bridge.glyphs.json` and `data/semantic_suppression_model.json`. They still read as fixed statements, with no environment listed.
 
 ## 4. Worked example: three axes, eight states
