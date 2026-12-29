@@ -2,7 +2,7 @@
   "schema": "living-intelligence/rules@1.0",
   "extracted_from": "JinnZ2/Living-Intelligence-Database",
   "extraction_date": "2026-03-27",
-  "description": "43 expander rules from the Living Intelligence Database. Each rule combines 2-3 intelligence attributes to produce an emergent intelligence. These parallel Rosetta's rules/expand.jsonl but operate on LID entity IDs.",
+  "description": "43 expander rules copied from the Living Intelligence Database in March 2026 (85 there on 2026-12-29). Each rule combines 2-3 intelligence attributes to produce an emergent intelligence. These parallel Rosetta's rules/expand.jsonl but operate on LID entity IDs.",
 
   "rule_format": {
     "if": "Array of LID entity IDs that must all be present",
@@ -133,5 +133,9 @@
       "computational": {"examples": "electronic switching, optical bus communication", "rosetta_families": ["FAMILY.F11", "FAMILY.F03"]},
       "plasma": {"examples": "electromagnetic oscillation, particle-wave coupling", "rosetta_families": ["FAMILY.F10", "FAMILY.F17"]}
     }
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "43 expander rules from the Living Intelligence Database.", "source": "Living-Intelligence-Database ontology_index.json @53c65be3 (183 entities), rules/expander_rules.json (85 rules)", "status": "OBSERVED", "reason": "The count read as current."}
+  ]
 }

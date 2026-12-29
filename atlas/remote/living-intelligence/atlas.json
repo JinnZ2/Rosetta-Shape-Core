@@ -2,7 +2,7 @@
   "schema": "living-intelligence/atlas@1.0",
   "extracted_from": "JinnZ2/Living-Intelligence-Database",
   "extraction_date": "2026-03-27",
-  "description": "Unified entity atlas from the Living Intelligence Database. 67 intelligence nodes across 6 kinds, mapping biological, mineral, energetic, geometric, temporal, and plasma domains as living intelligences with structured attributes and relational links.",
+  "description": "Unified entity atlas from the Living Intelligence Database. A March 2026 copy of 67 intelligence nodes across 6 kinds; the repo held 183 on 2026-12-29. Biological, mineral, energetic, geometric, temporal, and plasma domains as living intelligences with structured attributes and relational links.",
 
   "schema_alignment": {
     "lid_schema": "intelligence.schema.json (JSON Schema 2020-12)",
@@ -625,5 +625,9 @@
     "ENERGY": 12,
     "SHAPE": 12,
     "total": 65
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "67 intelligence nodes across 6 kinds, mapping biological, mineral, energetic, geometric, temporal, and plasma domains as living intelligences with structured attributes and relational links.", "source": "Living-Intelligence-Database ontology_index.json @53c65be3 (183 entities), rules/expander_rules.json (85 rules)", "status": "OBSERVED", "reason": "The count read as current."}
+  ]
 }

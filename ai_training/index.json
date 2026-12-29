@@ -55,7 +55,7 @@
       "path": "atlas/remote/voice-integrity/modes.json",
       "size": 0,
       "roles": ["atlas", "staged"],
-      "hotspots": ["6 voice modes", "Silence-as-signal"]
+      "hotspots": ["22 voice modes", "Silence-as-signal"]
     }
   ],
   "topology": {
@@ -90,5 +90,9 @@
       "If voice-integrity repo is unreachable, atlas/remote/voice-integrity/ serves as offline cache"
     ],
     "error_doctrine": "Fail validation loudly. Never silently accept dangling references or missing provenance."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "voice hotspots", "old": "6 voice modes", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Count is out of date."}
+  ]
 }

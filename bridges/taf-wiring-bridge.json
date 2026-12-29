@@ -176,16 +176,11 @@
       {"name": "safety", "value": "1.4 × energy_input", "sensor": "anger", "shape": "SHAPE.TETRA", "pad_region": "high A, high D (boundary breach)"},
       {"name": "health", "value": "1.6 × energy_input", "sensor": "fatigue", "shape": "SHAPE.CUBE", "pad_region": "low P, low A, low D (system collapse)"}
     ],
-    "pad_trajectory": {
-      "description": "As fatigue score rises 0→10, the PAD state traverses a predictable trajectory through octahedral states",
-      "trajectory": [
-        {"fatigue": "0-3", "pad": "P+, A-, D+", "octa_state": 0, "sensor": "contentment", "status": "healthy"},
-        {"fatigue": "3-5", "pad": "P~, A+, D~", "octa_state": 4, "sensor": "vigilance", "status": "monitoring"},
-        {"fatigue": "5-7", "pad": "P-, A+, D-", "octa_state": 3, "sensor": "pressure → anger", "status": "productivity threshold crossed"},
-        {"fatigue": "7-9", "pad": "P-, A+, D-", "octa_state": 1, "sensor": "shame → confusion", "status": "safety threshold crossed"},
-        {"fatigue": "9-10", "pad": "P-, A-, D-", "octa_state": 5, "sensor": "fatigue", "status": "health threshold — collapse imminent"}
-      ],
-      "note": "This trajectory is the thermodynamic path of an organism's PAD state as it depletes. The octahedral state encoding captures the organism's energy budget in 3 bits."
+    "distance_to_collapse": {
+      "description": "TAF computes how far a loaded system is from collapse as a number that moves with load: distance = (1.6 × energy_input - load) / (1.6 × energy_input), held between 0 and 1. The 1.2, 1.4 and 1.6 marks are places on that line, and the line shifts with energy input, hidden work, automation and weather.",
+      "read_as": "A distance and how fast it is changing, under stated conditions. People and systems recover, stall and jump; TAF gives no fixed order of stages.",
+      "emotion_link": "PROPOSED: sensors can report along the way (contentment, vigilance, pressure, fatigue). Which one speaks when depends on the person and the load, so no table is given.",
+      "explanation_gap": "EXPLANATION GAP? TAF's code still raises its flags at three fixed marks."
     }
   },
 
@@ -254,7 +249,7 @@
   },
 
   "earth_systems_layer_to_family_map": {
-    "description": "Maps earth-systems-physics 7-layer pyramid to Rosetta equation families",
+    "description": "Maps the parts of the coupled Earth system in earth-systems-physics to Rosetta equation families. Numbers are file order, not rank: signals run in both directions.",
     "layers": [
       {"layer": 0, "name": "Electromagnetics", "families": ["FAMILY.F10", "FAMILY.F01"], "shape": "SHAPE.OCTA", "rationale": "Maxwell's equations (F10 Particle). Magnomechanical coupling is resonance (F01). OCTA: EM fields mediate between charges."},
       {"layer": "0b", "name": "Magnomechanical", "families": ["FAMILY.F01", "FAMILY.F08"], "shape": "SHAPE.TETRA", "rationale": "Spin-phonon coupling in crustal minerals (F01 Resonance + F08 Matter). TETRA: crystallographic lattice geometry."},
@@ -263,7 +258,9 @@
       {"layer": 3, "name": "Atmosphere", "families": ["FAMILY.F05", "FAMILY.F02", "FAMILY.F17"], "shape": "SHAPE.OCTA", "rationale": "Thermodynamics (F05 merged with OCTA). Flow dynamics (F02 primary: OCTA). Turbulence (F17 merged with OCTA). Atmosphere IS the flow/thermo/turbulence layer."},
       {"layer": 4, "name": "Hydrosphere", "families": ["FAMILY.F02", "FAMILY.F08", "FAMILY.F19"], "shape": "SHAPE.CUBE", "rationale": "Ocean circulation is flow (F02). Phase transitions are matter (F08 primary: CUBE). AMOC statistics are F19. CUBE: oceans are the planet's thermal containment structure."},
       {"layer": 5, "name": "Lithosphere", "families": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F09"], "shape": "SHAPE.CUBE", "rationale": "Crustal mechanics (F08 Matter + F11 Engineering). Isostasy is geometry (F09). CUBE: the solid earth IS structural containment."},
-      {"layer": 6, "name": "Biosphere", "families": ["FAMILY.F04", "FAMILY.F13", "FAMILY.F12"], "shape": "SHAPE.ICOSA", "rationale": "Life dynamics (F04). Carbon cycle reactions (F13). Ecological networks (F12). ICOSA: biosphere is the highest-complexity planetary layer with all feedback loops."}
+      {"layer": 6, "name": "Biosphere", "families": ["FAMILY.F04", "FAMILY.F13", "FAMILY.F12"], "shape": "SHAPE.ICOSA", "rationale": "Life dynamics (F04). Carbon cycle reactions (F13). Ecological networks (F12). ICOSA (PROPOSED): many partners at once. Feedback loops run through every part, not only here."},
+      {"layer": -1, "name": "Orbital", "families": ["FAMILY.F07"], "status": "PROPOSED", "rationale": "Orbital geometry and insolation, given as rates that drive rotation, the dipole and the ocean (F07 Earth-Cosmos). No solid is named: the owner has not said one."},
+      {"layer": 7, "name": "Infrastructure", "families": ["FAMILY.F11"], "status": "PROPOSED", "rationale": "Ground currents, coatings and soil resistivity (F11 Engineering), fed by ionosphere and crust. No solid is named: the owner has not said one."}
     ]
   },
 
@@ -290,5 +287,12 @@
       "collective": "Vectorizer reference library — pattern matching against 50 known physics claims (solid)",
       "meta-awareness": "Conditional verdict — is the verdict itself scope-appropriate? (dual)"
     }
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "earth_systems_layer_to_family_map.description", "old": "Maps earth-systems-physics 7-layer pyramid to Rosetta equation families", "source": "earth-systems-physics CLAUDE.md:42-51 (layers -1 to 7), :76 (bidirectional) @558b51a1; earth-systems-physics cascade_engine.py:685 @b1a1a188 (CASCADE_MAP); layers -1 and 7 added @3d864a6 (2026-05-02); README.md:10 @6a46a755", "status": "OBSERVED", "reason": "Not a pyramid in the code."},
+    {"date": "2026-12-29", "field": "earth_systems_layer_to_family_map.layers[7].rationale", "old": "ICOSA: biosphere is the highest-complexity planetary layer with all feedback loops.", "source": "earth-systems-physics cascade_engine.py:799-899", "status": "OBSERVED", "reason": "Loops also run in EM, rock, ocean and air."},
+    {"date": "2026-12-29", "field": "earth_systems_layer_to_family_map.layers (two parts missing)", "old": "(absent)", "source": "earth-systems-physics CLAUDE.md:42-51 (layers -1 to 7), :76 (bidirectional) @558b51a1; earth-systems-physics cascade_engine.py:685 @b1a1a188 (CASCADE_MAP); layers -1 and 7 added @3d864a6 (2026-05-02); README.md:10 @6a46a755", "status": "PROPOSED", "reason": "Added to the repo in May 2026, after Rosetta's copy."},
+    {"date": "2026-12-29", "field": "collapse thresholds pad_trajectory", "old": "    \"pad_trajectory\": {\n      \"description\": \"As fatigue score rises 0→10, the PAD state traverses a predictable trajectory through octahedral states\",\n      \"trajectory\": [\n        {\"fatigue\": \"0-3\", \"pad\": \"P+, A-, D+\", \"octa_state\": 0, \"sensor\": \"contentment\", \"status\": \"healthy\"},\n        {\"fatigue\": \"3-5\", \"pad\": \"P~, A+, D~\", \"octa_state\": 4, \"sensor\": \"vigilance\", \"status\": \"monitoring\"},\n        {\"fatigue\": \"5-7\", \"pad\": \"P-, A+, D-\", \"octa_state\": 3, \"sensor\": \"pressure → anger\", \"status\": \"productivity threshold crossed\"},\n        {\"fatigue\": \"7-9\", \"pad\": \"P-, A+, D-\", \"octa_state\": 1, \"sensor\": \"shame → confusion\", \"status\": \"safety threshold crossed\"},\n        {\"fatigue\": \"9-10\", \"pad\": \"P-, A-, D-\", \"octa_state\": 5, \"sensor\": \"fatigue\", \"status\": \"health threshold — collapse imminent\"}\n      ],\n      \"note\": \"This trajectory is the thermodynamic path of an organism's PAD state as it depletes. The octahedral state encoding captures the organism's energy budget in 3 bits.\"\n    }", "source": "thermodynamic-accountability-framework core/human_system_collapse_model.py:32-39 (distance), :53-55 (marks) @4df05278 (2026-02-12); docs/position_gradient_v0.1.md @d8fcf622 (2026-11-29, gradients in place of single rates)", "status": "OBSERVED", "reason": "The five-step path through 3-bit states was Rosetta's own addition; TAF has no such path."}
+  ]
 }

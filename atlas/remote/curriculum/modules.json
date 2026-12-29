@@ -1,7 +1,7 @@
 {
   "extracted_from": "https://github.com/JinnZ2/The-Curriculum-of-Everything-Earth-",
   "extracted_at": "2026-04-09T00:00:00Z",
-  "description": "Cross-disciplinary learning modules from The-Curriculum-of-Everything-Earth. Each module maps to Rosetta shape families.",
+  "description": "Cross-disciplinary learning modules from The-Curriculum-of-Everything-Earth. Written by Rosetta, not copied: the repo holds two modules (patterns and waves; geometric thinking) and no index file. Family links are PROPOSED and many-to-many.",
 
   "modules": [
     {
@@ -61,11 +61,14 @@
     }
   ],
 
-  "age_tiers": [
-    { "range": "3-5", "rosetta_growth_state": "seed", "pedagogy": "Narrative and sensory immersion" },
-    { "range": "6-8", "rosetta_growth_state": "sprout", "pedagogy": "Hands-on discovery and experimentation" },
-    { "range": "9-12", "rosetta_growth_state": "branch", "pedagogy": "Scientific methodology and abstract reasoning" }
-  ],
+  "approach_by_age": {
+    "in_the_repo": [
+      { "range": "3-5", "pedagogy": "Narrative, sensory, play-based" },
+      { "range": "6-8", "pedagogy": "Hands-on experiments, guided discovery" },
+      { "range": "9-12", "pedagogy": "Scientific method, mathematical analysis" }
+    ],
+    "reading": "Starting points that overlap, not a ladder. EXPLANATION GAP?"
+  },
 
   "nature_teachers": {
     "description": "Subset of nature teachers that map directly to Rosetta ontology entities.",
@@ -75,5 +78,10 @@
       { "teacher": "Owl", "entity": "ANIMAL.OWL", "capability": "CAP.NOCTURNAL_SENSING" },
       { "teacher": "Quartz", "entity": "CRYSTAL.QUARTZ", "capability": "CAP.PIEZOELECTRIC" }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "age_tiers", "old": "  \"age_tiers\": [\n    { \"range\": \"3-5\", \"rosetta_growth_state\": \"seed\", \"pedagogy\": \"Narrative and sensory immersion\" },\n    { \"range\": \"6-8\", \"rosetta_growth_state\": \"sprout\", \"pedagogy\": \"Hands-on discovery and experimentation\" },\n    { \"range\": \"9-12\", \"rosetta_growth_state\": \"branch\", \"pedagogy\": \"Scientific methodology and abstract reasoning\" }\n  ]", "source": "The-Curriculum-of-Everything-Earth- README.md:13 @271eaa4a, :15 @a3ed84f3, :60-66 (age table); Modules/01_patterns_waves.md:11 @7129d471", "status": "OBSERVED", "reason": "seed, sprout and branch are not in the repo."},
+    {"date": "2026-12-29", "field": "description", "old": "Each module maps to Rosetta shape families.", "source": "The-Curriculum-of-Everything-Earth- Modules/ @c0d09d5d", "status": "OBSERVED", "reason": "Four modules listed, two exist."}
+  ]
 }

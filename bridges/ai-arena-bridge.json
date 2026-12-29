@@ -2,7 +2,7 @@
   "id": "BRIDGE.AI_ARENA",
   "version": "1.0",
   "updated": "2026-03-27T00:00:00Z",
-  "description": "Integration bridge connecting AI-Arena to Rosetta-Shape-Core. The arena resolves disagreements through prediction accuracy, not rhetoric. Trust is conserved (first law), irreversible when lost (second law), and measured by oracles (sensors). LOGOS is schema validation for arguments.",
+  "description": "Integration bridge connecting AI-Arena to Rosetta-Shape-Core. The arena resolves disagreements through prediction accuracy, not rhetoric. Trust is a record that moves with evidence: it can grow, shrink and be earned by conceding or abstaining, so its total is not conserved. The newer code keeps it as five separate dimensions. Oracles are its sensors. LOGOS is schema validation for arguments.",
 
   "source": {
     "repo": "JinnZ2/AI-arena",
@@ -12,15 +12,13 @@
   },
 
   "trust_to_thermodynamics_map": {
-    "description": "Trust mechanics map 1:1 to thermodynamic laws. Trust IS energy in the debate system.",
+    "description": "How trust mechanics sit beside thermodynamic laws. Trust is not energy: nothing in the repo's code conserves it. The irreversibility and imperfection rows are Rosetta's own reading (PROPOSED).",
     "mappings": [
       {
-        "arena_principle": "Zero-sum trust transfer",
-        "physics_law": "First law of thermodynamics",
-        "taf_axiom": "TAF.AXIOM.1",
-        "rosetta_family": "FAMILY.F05",
-        "seed_link": "SEED.ENERGY_CONSERVATION",
-        "statement": "Trust transfers but never disappears. sum(agent_trust) = constant."
+        "arena_principle": "Trust transfer that does not conserve the total",
+        "physics_law": "None. The first law does not apply: trust has sources and sinks.",
+        "statement": "The loser's score drops and the winner gains at most that much, inside 0.01 to 1.0. Conceding and abstaining add trust that comes from no one. sum(agent_trust) changes when the code runs.",
+        "newer_code": "Trust is a per-paradigm admission record over transparency, reproducibility, evidence_quality, logical_consistency and critique_responsiveness, with no pool to share out."
       },
       {
         "arena_principle": "Trust irreversibility",
@@ -82,11 +80,8 @@
       {
         "logos_type": "RESOLUTION",
         "rosetta_analog": "Final merge gate verdict",
-        "verdict_mapping": {
-          "prediction_confirmed": "CLEAN",
-          "partial_accuracy": "SUSPECT",
-          "prediction_falsified": "CORRUPTED"
-        }
+        "resolution_reading": "How far the prediction landed from what the oracle measured, and under which scope. The error is a number the trust update uses directly, not three bins. A resolution can also leave several paradigms standing.",
+        "status": "PROPOSED"
       }
     ]
   },
@@ -168,9 +163,9 @@
       "3. ATTACKS are blocked merges — 'your path doesn't connect because this gate fails.'",
       "4. REFINE is re-routing — 'adjust the path to pass the gate.'",
       "5. ABSTAIN is acknowledging unexplored territory — 'I haven't checked that merge yet.'",
-      "6. The ORACLE measures reality. Trust flows to whoever predicted more accurately.",
+      "6. The ORACLE measures reality. Each agent's own record changes with its own error. In the newer mode nobody has to lose for another to be admitted.",
       "7. Over time, agents with more explored paths (higher seed entropy) accumulate trust.",
-      "8. The physics holds for both agents equally. Neither can win by rhetoric — only by accuracy."
+      "8. The physics holds for both agents equally. Rhetoric does not move the record; evidence and answers to critique do."
     ]
   },
 
@@ -180,7 +175,7 @@
       {
         "arena_concept": "trust_decay_equation",
         "rosetta_bridge": "bridges/taf-wiring-bridge.json",
-        "connection": "Trust decay IS thermodynamic entropy increase. TAF.AXIOM.1 (conservation) + TAF.AXIOM.2 (irreversibility)."
+        "connection": "PROPOSED: trust lost through error takes sustained work to rebuild, which resembles TAF.AXIOM.2 (irreversibility). TAF.AXIOM.1 (conservation) does not carry over."
       },
       {
         "arena_concept": "oracle_system",
@@ -213,5 +208,17 @@
         "connection": "Ethics = minimizing prediction error about harm. Harm = increased entropy. Ethics IS thermodynamics applied to consequences."
       }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Trust is conserved (first law), irreversible when lost (second law), and measured by oracles (sensors).", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21); AI-arena arena/admission.py:7 @d864bf80 (2026-07-01)", "status": "OBSERVED", "reason": "Run on the code: a total of 1.0 stays 1.0 after a transfer, reads 1.02 after a concession and 1.05 after an abstention."},
+    {"date": "2026-12-29", "field": "trust_to_thermodynamics_map.description", "old": "Trust mechanics map 1:1 to thermodynamic laws. Trust IS energy in the debate system.", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "OBSERVED", "reason": "The one-to-one claim fails at its first row."},
+    {"date": "2026-12-29", "field": "trust_to_thermodynamics_map.mappings[0].arena_principle", "old": "Zero-sum trust transfer", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "OBSERVED", "reason": "The code's own docstring says zero-sum, then gives the winner a capped share."},
+    {"date": "2026-12-29", "field": "trust_to_thermodynamics_map.mappings[0].physics_law", "old": "First law of thermodynamics", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "OBSERVED", "reason": "A law is not a label for a score."},
+    {"date": "2026-12-29", "field": "trust_to_thermodynamics_map.mappings[0] (axiom and family links)", "old": "taf_axiom TAF.AXIOM.1; rosetta_family FAMILY.F05; seed_link SEED.ENERGY_CONSERVATION; statement: Trust transfers but never disappears. sum(agent_trust) = constant.", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21); AI-arena arena/admission.py:7 @d864bf80 (2026-07-01)", "status": "OBSERVED", "reason": "The total was never constant in the code, including the version Rosetta copied."},
+    {"date": "2026-12-29", "field": "logos_to_schema_map RESOLUTION.verdict_mapping", "old": "prediction_confirmed: CLEAN; partial_accuracy: SUSPECT; prediction_falsified: CORRUPTED", "source": "AI-arena arena/trust.py:145-164 @e8402bea (error enters as a number); AI-arena README.md:79-80 @51cd112b (2026-05-14)", "status": "PROPOSED", "reason": "Three fixed verdicts were Rosetta's overlay; the repo carries the error itself."},
+    {"date": "2026-12-29", "field": "debate_as_exploration.narrative[5]", "old": "6. The ORACLE measures reality. Trust flows to whoever predicted more accurately.", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21); AI-arena README.md:79-80 @51cd112b (2026-05-14)", "status": "OBSERVED", "reason": "A winner-takes frame is what the repo has since set aside."},
+    {"date": "2026-12-29", "field": "debate_as_exploration.narrative[7]", "old": "Neither can win by rhetoric — only by accuracy.", "source": "AI-arena arena/admission.py:7 @d864bf80 (2026-07-01)", "status": "DERIVED", "reason": "Same shift from winning to admission."},
+    {"date": "2026-12-29", "field": "cross_bridge_connections.connections[0].connection", "old": "Trust decay IS thermodynamic entropy increase. TAF.AXIOM.1 (conservation) + TAF.AXIOM.2 (irreversibility).", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "PROPOSED", "reason": "A likeness was stated as an identity."}
+  ]
 }

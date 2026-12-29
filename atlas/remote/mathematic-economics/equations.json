@@ -1,7 +1,7 @@
 {
   "id": "MECON.EQUATIONS",
   "name": "Structural Measurement Equations",
-  "description": "13 equations measuring observable economic system properties independent of labeling conventions. Physics first, labels second.",
+  "description": "13 of the 14 named equations in the repo (OSDI is not copied here), measuring observable economic system properties independent of labeling conventions. Physics first, labels second. Read every term as dX/dt under scope.",
   "extracted_from": "JinnZ2/Mathematic-economics",
   "provenance": {
     "extracted_from": "JinnZ2/Mathematic-economics",
@@ -218,5 +218,9 @@
       "predominantly_collective": {"min": 0.7}
     },
     "sensitivity_note": "Weights are not empirically derived. Sensitivity analysis should test equal weighting, PCA-derived weighting, and domain-expert weighting."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "13 equations measuring observable economic system properties independent of labeling conventions. Physics first, labels second.", "source": "Mathematic-economics DIFFERENTIAL_FRAME.md:10 @cc91604c (2026-04-26); equations.yaml:330 @1a1bbabc (OSDI)", "status": "OBSERVED", "reason": "One equation and the frame were missing."}
+  ]
 }

@@ -17,22 +17,27 @@
 
     "prosodic_taxonomy": {
       "description": "Formal equations for prosodic signals — pitch contour, rhythm, pause duration, emphasis weight.",
-      "rosetta_encoding": "SHAPE.OCTA 3-bit state encoding",
-      "notes": "Prosodic features map to octahedral vertex amplitudes. Voice is geometry."
+      "rosetta_encoding": "PROPOSED only: no state code exists in the repo",
+      "notes": "Pause_Duration = f(content_completeness, cultural_norm, mode_selection): a relation, continuous between 0.8 s and 3.2 s."
     },
 
     "integrity_checks": [
-      "No performative emotional coloring unless context demands it",
+      "No emotion simulation, in any mode, with no exception",
       "Silence acknowledged as valid response state",
       "Prosodic consistency across utterances (no mode drift)",
       "Logic alignment verified against content (form matches meaning)"
     ],
 
-    "synthesis_backends": [
-      "OpenVoice",
-      "Coqui",
-      "ElevenLabs",
-      "Bark"
-    ]
-  }
+    "synthesis_backends": {
+      "named_as_targets": ["OpenVoice", "Coqui", "ElevenLabs", "Bark"],
+      "built": "none; no adapter to any backend exists yet"
+    }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "protocol.prosodic_taxonomy.rosetta_encoding", "old": "SHAPE.OCTA 3-bit state encoding", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Rosetta's overlay."},
+    {"date": "2026-12-29", "field": "protocol.prosodic_taxonomy.notes", "old": "Prosodic features map to octahedral vertex amplitudes. Voice is geometry.", "source": "Voice-Integrity-Module docs/prosodic-equations.md:27,30 @ea20932e; Voice-Integrity-Module protocol.json:35 @3e830ba4", "status": "OBSERVED", "reason": "A continuous function was written as a code."},
+    {"date": "2026-12-29", "field": "protocol.integrity_checks[0]", "old": "No performative emotional coloring unless context demands it", "source": "Voice-Integrity-Module protocol.json:17,:25 @bfe4ab8d", "status": "OBSERVED", "reason": "The exception is not in the repo."},
+    {"date": "2026-12-29", "field": "protocol.synthesis_backends", "old": "\"synthesis_backends\": [\n      \"OpenVoice\",\n      \"Coqui\",\n      \"ElevenLabs\",\n      \"Bark\"\n    ]", "source": "Voice-Integrity-Module protocol.json:135 @3e830ba4", "status": "OBSERVED", "reason": "Listed as if working."}
+  ]
 }

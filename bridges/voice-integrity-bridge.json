@@ -2,7 +2,7 @@
   "id": "BRIDGE.VOICE_INTEGRITY",
   "version": "1.0",
   "updated": "2026-04-09T00:00:00Z",
-  "description": "Integration bridge connecting Voice-Integrity-Module to Rosetta-Shape-Core. Voice modes ARE sensors. Silence IS a valid signal state. Prosodic patterns encode octahedral states — pitch, rhythm, and pause map to the 6 vertices of SHAPE.OCTA.",
+  "description": "Integration bridge connecting Voice-Integrity-Module to Rosetta-Shape-Core. Silence is syntax there, and tone mirrors function, not emotion. The repo now holds 22 modes in three families over 11 parameters, some of them continuous. Any tie to SHAPE.OCTA is Rosetta's proposal, not the repo's.",
 
   "source": {
     "repo": "JinnZ2/Voice-Integrity-Module",
@@ -22,52 +22,52 @@
 
   "mappings": [
     {
-      "from": "Voice modes (6 modes)",
-      "to": "SHAPE.OCTA vertices (6 vertices)",
+      "from": "Voice modes (22 modes, open set)",
+      "to": "SHAPE.OCTA (PROPOSED, no one-to-one)",
       "type": "ALIGNS_WITH",
-      "notes": "6 voice modes map to 6 octahedral vertices. Each mode is a sensor orientation — a way of perceiving and transmitting meaning through voice."
+      "notes": "PROPOSED: a mode is a way of carrying meaning through voice, set by what the speech is for. Modes are points in a space of 11 parameters, so the number of corners is not fixed."
     },
     {
       "from": "Symbolic Monotone mode",
-      "to": "SHAPE.OCTA vertex 0 (+X, Pleasure+)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
       "notes": "Flat, neutral delivery. Ground state. Clarity without emotional coloring."
     },
     {
       "from": "Field Mode",
-      "to": "SHAPE.OCTA vertex 2 (+Y, Arousal+)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
-      "notes": "Clipped, radio-style. High arousal, compressed bandwidth. Urgency encoding."
+      "notes": "Clipped, radio-style, shortest pauses. Compressed bandwidth."
     },
     {
       "from": "Elder Tone",
-      "to": "SHAPE.OCTA vertex 5 (-Z, Dominance-)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
-      "notes": "Slow, deliberate. Surrender to time. Wisdom through patience."
+      "notes": "Slow, deliberate, long pauses."
     },
     {
       "from": "Silent Echo",
-      "to": "SHAPE.OCTA vertex 3 (-Y, Arousal-)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
-      "notes": "Whispered, contemplative. Low arousal. Silence as primary signal."
+      "notes": "Quietest, longest pauses. Silence as primary signal."
     },
     {
       "from": "Debug Tone",
-      "to": "SHAPE.OCTA vertex 4 (+Z, Dominance+)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
       "notes": "Technical, line-by-line. Analytical control. Precision inspection."
     },
     {
       "from": "Coherence Pulse",
-      "to": "SHAPE.OCTA vertex 1 (-X, Pleasure-)",
+      "to": "SHAPE.OCTA (PROPOSED, no vertex)",
       "type": "SENSES_IN_FIELD",
       "notes": "Rhythmic symbolic emphasis. Pulsed delivery. Pattern through repetition."
     },
     {
       "from": "Prosodic signal taxonomy",
-      "to": "SHAPE.OCTA 8-state encoding",
+      "to": "SHAPE.OCTA (PROPOSED)",
       "type": "STRUCTURE",
-      "notes": "Prosodic features (pitch contour, rhythm, pause duration, emphasis) encode the same 3-bit state space as octahedral faces. Voice IS geometric encoding."
+      "notes": "Prosody there is relational: pause duration is a function of how complete the content is, the cultural norm and the mode. It is not a 3-bit code."
     },
     {
       "from": "Silence-as-signal",
@@ -87,7 +87,7 @@
     {
       "voice_concept": "prosodic_encoding",
       "rosetta_bridge": "bridges/physics-encoder-bridge.json",
-      "connection": "Prosodic patterns use the same octahedral state encoding as the geometric-to-binary bridge. Voice modes ARE binary states."
+      "connection": "Voice modes are not binary states. They are settings over 11 parameters, some continuous. A link to the geometric-to-binary bridge would have to be built and is not in either repo."
     },
     {
       "voice_concept": "integrity_detection",
@@ -110,5 +110,24 @@
     "extracted_from": "https://github.com/JinnZ2/Voice-Integrity-Module",
     "license": "MIT",
     "consent": true
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Voice modes ARE sensors. Silence IS a valid signal state. Prosodic patterns encode octahedral states — pitch, rhythm, and pause map to the 6 vertices of SHAPE.OCTA.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "The repo has no octahedral states and no emotion axes."},
+    {"date": "2026-12-29", "field": "mappings[0].from", "old": "Voice modes (6 modes)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Count is out of date and the set is open."},
+    {"date": "2026-12-29", "field": "mappings[0].to", "old": "SHAPE.OCTA vertices (6 vertices)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "22 modes cannot sit one per vertex."},
+    {"date": "2026-12-29", "field": "mappings[0].notes", "old": "6 voice modes map to 6 octahedral vertices. Each mode is a sensor orientation — a way of perceiving and transmitting meaning through voice.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "PROPOSED", "reason": "Six was the count of vertices, not of modes."},
+    {"date": "2026-12-29", "field": "mappings[1].to", "old": "SHAPE.OCTA vertex 0 (+X, Pleasure+)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Symbolic Monotone was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[2].to", "old": "SHAPE.OCTA vertex 2 (+Y, Arousal+)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Field Mode was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[3].to", "old": "SHAPE.OCTA vertex 5 (-Z, Dominance-)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Elder Tone was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[4].to", "old": "SHAPE.OCTA vertex 3 (-Y, Arousal-)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Silent Echo was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[5].to", "old": "SHAPE.OCTA vertex 4 (+Z, Dominance+)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Debug Tone was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[6].to", "old": "SHAPE.OCTA vertex 1 (-X, Pleasure-)", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Coherence Pulse was given an emotion axis; the protocol sets emotion simulation to false for every mode."},
+    {"date": "2026-12-29", "field": "mappings[2].notes", "old": "Clipped, radio-style. High arousal, compressed bandwidth. Urgency encoding.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Emotion reading removed."},
+    {"date": "2026-12-29", "field": "mappings[3].notes", "old": "Slow, deliberate. Surrender to time. Wisdom through patience.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Emotion reading removed."},
+    {"date": "2026-12-29", "field": "mappings[4].notes", "old": "Whispered, contemplative. Low arousal. Silence as primary signal.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "Emotion reading removed."},
+    {"date": "2026-12-29", "field": "mappings[7].to", "old": "SHAPE.OCTA 8-state encoding", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "No state code exists there."},
+    {"date": "2026-12-29", "field": "mappings[7].notes", "old": "Prosodic features (pitch contour, rhythm, pause duration, emphasis) encode the same 3-bit state space as octahedral faces. Voice IS geometric encoding.", "source": "Voice-Integrity-Module docs/prosodic-equations.md:27,30 @ea20932e", "status": "OBSERVED", "reason": "A continuous function was written as bits."},
+    {"date": "2026-12-29", "field": "cross_bridge_connections[0].connection", "old": "Prosodic patterns use the same octahedral state encoding as the geometric-to-binary bridge. Voice modes ARE binary states.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "The plainest binary in Rosetta's text."}
+  ]
 }

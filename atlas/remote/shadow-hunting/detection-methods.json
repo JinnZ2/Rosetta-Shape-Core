@@ -2,7 +2,7 @@
   "schema": "shadow-hunting/detection-methods@1.0",
   "extracted_from": "JinnZ2/Shadow-Hunting",
   "extraction_date": "2026-03-28",
-  "description": "Four shadow detection methods. Each finds patterns that standard science dismisses as noise, waste, or overhead. The shadow IS the signal — unmeasured geometric field coupling organized by phi-ratios.",
+  "description": "Four shadow detection methods. Each finds patterns that standard science dismisses as noise, waste, or overhead. A hit is a candidate to test against a null, not a finding.",
 
   "detectors": [
     {
@@ -50,7 +50,7 @@
       "name": "Field Coupling Signature Detection",
       "function": "detect_field_coupling_signature()",
       "description": "FFT-based frequency resonance analysis for time-series data. Finds coupling between oscillators that standard models treat as independent.",
-      "what_it_finds": "Hidden energy transfer between subsystems. The 'waste heat' that's actually doing work. The 'overhead' that's actually computation. The coupling that standard equations assume is zero.",
+      "what_it_finds": "Shared frequencies between recorded signals: a candidate for coupling that a model assumed was zero. It does not measure energy transfer or work.",
       "rosetta_families": ["FAMILY.F10", "FAMILY.F01"],
       "rosetta_family_names": ["Particle/EM", "Resonance"],
       "sensor_activation": "love — 'these systems aren't separate, they're entangled'",
@@ -90,5 +90,10 @@
     "description": "All detectors calculate enrichment vs random chance. Not 'I found φ' but 'φ appears 3.7x more than expected by chance (p < 0.01)'. Statistical significance, not pattern hallucination.",
     "rosetta_link": "Same as the arena's oracle system — empirical measurement, not assertion. Claims must be falsifiable.",
     "physics_guard_link": "Detectors ARE physics guards turned outward — checking whether patterns in nature pass the same tests Rosetta applies to its own architecture."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "The shadow IS the signal — unmeasured geometric field coupling organized by phi-ratios.", "source": "Shadow-Hunting README.md:151,192-196", "status": "OBSERVED", "reason": "Hypothesis stated as fact."},
+    {"date": "2026-12-29", "field": "detectors[3].what_it_finds", "old": "Hidden energy transfer between subsystems. The 'waste heat' that's actually doing work. The 'overhead' that's actually computation. The coupling that standard equations assume is zero.", "source": "Shadow-Hunting README.md:193-196", "status": "OBSERVED", "reason": "An FFT finds shared frequency, not work."}
+  ]
 }

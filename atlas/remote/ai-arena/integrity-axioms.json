@@ -13,7 +13,6 @@
         "formula": "sum(E) = constant",
         "instances": [
           "Seed: sum(amplitudes) = E_total at every shell",
-          "Arena: sum(agent_trust) = constant across all agents",
           "TAF: TAF.AXIOM.1 — energy is conserved",
           "Physics Guard: first_law in laws.json"
         ],
@@ -148,5 +147,9 @@
       "All shapes forced to CUBE → AXIOM.SATURATION violated (monoculture)"
     ],
     "enforcement": "The self-audit module checks for these crossings. It can't prevent someone from forking — but it makes the violation visible. The physics doesn't hide."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "immutable_axioms.axioms[0].instances[1]", "old": "Arena: sum(agent_trust) = constant across all agents", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "OBSERVED", "reason": "Arena trust is not an instance of energy conservation."}
+  ]
 }

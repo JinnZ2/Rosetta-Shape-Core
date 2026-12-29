@@ -2,11 +2,11 @@
   "schema": "shadow-hunting/coupling-framework@1.0",
   "extracted_from": "JinnZ2/Shadow-Hunting",
   "extraction_date": "2026-03-28",
-  "description": "Universal geometric coupling system. Energy-geometric duality: systems optimize through phi-ratio alignment. Mode switching between EXPLORE (innovation) and EXPAND (maintenance). Same physics as seed growth.",
+  "description": "A geometric coupling model written as code. It assumes efficiency peaks at φ-alignment and is for exploring that assumption. Field coupling as a universal mechanism is hypothetical in the repo's own words.",
 
   "geometric_coupling_system": {
     "class": "GeometricCouplingSystem",
-    "description": "Universal base class for any system that couples through geometry. Tracks energy budget, mode state, and field coupling efficiency.",
+    "description": "Base class for modelling a system as if it couples through geometry. Tracks energy budget, mode state, and field coupling efficiency.",
     "parameters": {
       "E": "Total energy budget — same as seed energy",
       "geometry": "Current geometric state — how close to φ-alignment",
@@ -14,9 +14,9 @@
     },
     "methods": {
       "field_coupling_efficiency": {
-        "description": "Peaks when geometry matches phi-ratios. Systems naturally evolve toward φ because it's the most efficient coupling geometry.",
+        "description": "Written to peak when geometry matches phi-ratios. That natural systems move toward φ is a hypothesis, not a result.",
         "formula": "efficiency = f(geometry, φ) — maximized at φ-alignment",
-        "rosetta_link": "This IS why shapes matter. Platonic solids are geometrically optimal. φ appears in all five. The shapes aren't arbitrary — they're the solutions to 'what geometry couples most efficiently?'"
+        "rosetta_link": "PROPOSED by Rosetta: shapes as answers to 'what geometry couples most efficiently?'. φ is built into the icosahedron and dodecahedron; it is not a ratio of the cube, octahedron or tetrahedron taken alone."
       },
       "get_branching_threshold": {
         "description": "Determines when the system switches from EXPAND to EXPLORE. Same as seed physics E_branch = k × C(S).",
@@ -32,7 +32,7 @@
   },
 
   "mode_switching": {
-    "description": "Systems alternate between exploration (high-energy pattern generation) and expansion (low-energy crystallization). This is universal — it appears in seed physics, in the Rosetta sim, and in every natural system Shadow-Hunting analyzes.",
+    "description": "Systems alternate between exploration (high-energy pattern generation) and expansion (low-energy crystallization). The same form is in the seed model, the Rosetta sim and this class. Whether natural systems do it is untested. The code compares energy with a threshold, so it reads as two modes; what the owner meant may be a continuous balance (EXPLANATION GAP?).",
     "modes": {
       "EXPLORE": {
         "description": "High energy. Innovation. Pattern generation. Search for better geometry.",
@@ -51,37 +51,52 @@
         "natural_systems": ["Hurricane steady state", "Brain consolidated memory", "Photosynthesis Calvin cycle", "Planaria stable regeneration"]
       }
     },
-    "switching_trigger": "Energy relative to branching threshold. Same in all systems. Same equation."
+    "switching_trigger": "Energy relative to a branching threshold, in this code."
   },
 
   "efficiency_reframe": {
-    "description": "The central insight: what standard science calls 'waste' is unmeasured field coupling doing useful work.",
+    "description": "The central question: does some of the energy a model calls waste do work nobody measured? A hypothesis the repo says needs experiments.",
     "examples": [
       {
         "system": "Brain",
         "standard_model": "75% of energy is 'overhead' — maintenance, not computation",
-        "shadow_model": "75% is EM field coupling, glial computation, quantum coherence — all doing work the electrodes can't measure",
+        "shadow_model": "Open: how much glial and EM field effects add. Most of the 75% is ion pumps and housekeeping.",
         "rosetta_entity": "Relevant to any ANIMAL.* entity with FAMILY.F06 (Cognition)"
       },
       {
         "system": "Photosynthesis",
         "standard_model": "Maximum theoretical efficiency ~11%, practical ~1-2%",
-        "shadow_model": "82-100% efficiency when accounting for multi-scale FRET coupling organized by φ",
+        "shadow_model": "Open: how much of the non-glucose energy serves a function. 82% is a speculative upper bound in the code, not measured.",
         "rosetta_entity": "Relevant to PLANT.* entities with FAMILY.F04 (Life)"
       },
       {
         "system": "Hurricanes",
         "standard_model": "Chaotic dissipative system, inherently wasteful",
-        "shadow_model": "Rain bands spaced at φ-ratios, spiral coherence predicts intensification",
+        "shadow_model": "Open: whether a coherence measure adds to fluid-dynamics models; 16 storms, no null test yet.",
         "rosetta_entity": "Relevant to FIELD.* entities with FAMILY.F17 (Turbulence)"
       },
       {
         "system": "Planaria Regeneration",
         "standard_model": "Chemical gradients drive regeneration",
-        "shadow_model": "Bioelectric field coupling at φ-coherence drives pattern formation. Voltage gradients are geometric, not just chemical.",
+        "shadow_model": "Voltage patterns influence development, alongside gene networks and chemistry. No φ-coherence shown.",
         "rosetta_entity": "Relevant to entities with FAMILY.F04 (Life) and FAMILY.F10 (Particle/EM)"
       }
     ],
-    "rosetta_link": "The shadow IS the unexplored merge. The missing variable. The family affinity nobody checked. discover() at depth > 1 finds the shadows in the Rosetta graph."
-  }
+    "rosetta_link": "A shadow is like an unexplored merge: a place to look. discover() at depth > 1 finds the shadows in the Rosetta graph."
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Universal geometric coupling system. Energy-geometric duality: systems optimize through phi-ratio alignment. Mode switching between EXPLORE (innovation) and EXPAND (maintenance). Same physics as seed growth.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "OBSERVED", "reason": "Model stated as fact."},
+    {"date": "2026-12-29", "field": "geometric_coupling_system.description", "old": "Universal base class for any system that couples through geometry.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "OBSERVED", "reason": "Universal claim dropped."},
+    {"date": "2026-12-29", "field": "methods.field_coupling_efficiency.description", "old": "Peaks when geometry matches phi-ratios. Systems naturally evolve toward φ because it's the most efficient coupling geometry.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "OBSERVED", "reason": "Assumption stated as fact."},
+    {"date": "2026-12-29", "field": "methods.field_coupling_efficiency.rosetta_link", "old": "This IS why shapes matter. Platonic solids are geometrically optimal. φ appears in all five. The shapes aren't arbitrary — they're the solutions to 'what geometry couples most efficiently?'", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5; plain geometry of the five solids", "status": "DERIVED", "reason": "φ in all five solids is not so for each solid alone."},
+    {"date": "2026-12-29", "field": "mode_switching.description", "old": "This is universal — it appears in seed physics, in the Rosetta sim, and in every natural system Shadow-Hunting analyzes.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "Universal claim dropped, two-way switch marked."},
+    {"date": "2026-12-29", "field": "mode_switching.switching_trigger", "old": "Energy relative to branching threshold. Same in all systems. Same equation.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "OBSERVED", "reason": "Universal claim dropped."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.description", "old": "The central insight: what standard science calls 'waste' is unmeasured field coupling doing useful work.", "source": "Shadow-Hunting README.md:192-193", "status": "OBSERVED", "reason": "Question stated as an insight."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.examples[0].shadow_model", "old": "75% is EM field coupling, glial computation, quantum coherence — all doing work the electrodes can't measure", "source": "Shadow-Hunting README.md:129-131 @20f423f5", "status": "OBSERVED", "reason": "The repo corrected this claim."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.examples[1].shadow_model", "old": "82-100% efficiency when accounting for multi-scale FRET coupling organized by φ", "source": "Shadow-Hunting README.md:106-108 @f528db07", "status": "OBSERVED", "reason": "The repo corrected this claim after Rosetta's copy."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.examples[2].shadow_model", "old": "Rain bands spaced at φ-ratios, spiral coherence predicts intensification", "source": "Shadow-Hunting README.md:151-153 @f528db07", "status": "OBSERVED", "reason": "The repo corrected this claim after Rosetta's copy."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.examples[3].shadow_model", "old": "Bioelectric field coupling at φ-coherence drives pattern formation. Voltage gradients are geometric, not just chemical.", "source": "Shadow-Hunting README.md:174-176 @20f423f5", "status": "OBSERVED", "reason": "The measured part and the guess were joined."},
+    {"date": "2026-12-29", "field": "efficiency_reframe.rosetta_link", "old": "The shadow IS the unexplored merge. The missing variable. The family affinity nobody checked.", "source": "Shadow-Hunting README.md:192-196", "status": "PROPOSED", "reason": "Likeness stated as identity."}
+  ]
 }

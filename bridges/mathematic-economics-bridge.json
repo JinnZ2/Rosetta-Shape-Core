@@ -1,13 +1,13 @@
 {
   "id": "BRIDGE.MATHEMATIC_ECONOMICS",
   "name": "Mathematic-Economics Bridge",
-  "description": "Integration bridge connecting Mathematic-economics to Rosetta-Shape-Core. Equations are measurement instruments. Signal distortions are equation boundaries. Semantic drift is CORDYCEPS detection. Energy accounting is seed physics applied to economic systems.",
+  "description": "Integration bridge connecting Mathematic-economics to Rosetta-Shape-Core. Equations are measurement instruments, and the repo asks that every term be read as dX/dt under scope, not as a thing. Its claims carry conditions; only one of the 14 named equations (UFR) is so far written as a rate. Signal distortions are equation boundaries. Semantic drift is CORDYCEPS detection. Energy accounting is seed physics applied to economic systems.",
   "version": "1.0",
   "source_repo": "JinnZ2/Mathematic-economics",
   "license": "CC0-1.0",
 
   "equation_to_family_map": {
-    "description": "Each economic equation maps to Rosetta equation families and shapes. The equation IS a sensor — it measures what standard models miss.",
+    "description": "Each economic equation maps to Rosetta equation families and shapes. The equation is a sensor for a rate of change under stated conditions. One shape and one 'detects' line per equation is Rosetta's shorthand (PROPOSED); an equation can couple to several.",
     "mappings": [
       {"equation": "MECON.VE_VL",  "families": ["FAMILY.F05"], "shape": "SHAPE.TETRA",  "sensor_type": "extraction", "detects": "Energy leaving system faster than entering"},
       {"equation": "MECON.SID",    "families": ["FAMILY.F11"], "shape": "SHAPE.CUBE",   "sensor_type": "dependency", "detects": "Infrastructure collectively maintained"},
@@ -82,7 +82,7 @@
     "connections": [
       {
         "target_bridge": "BRIDGE.TAF_WIRING",
-        "connection": "TAF axioms ARE the physics that the 13 equations measure against. Enforcement thermodynamics = TAF energy conservation.",
+        "connection": "TAF axioms are the physics that the equations measure against. Enforcement thermodynamics = TAF energy conservation.",
         "shared_families": ["FAMILY.F05"]
       },
       {
@@ -106,5 +106,11 @@
         "shared_families": ["FAMILY.F05", "FAMILY.F08"]
       }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Equations are measurement instruments.", "source": "Mathematic-economics DIFFERENTIAL_FRAME.md:10 @cc91604c (2026-04-26); equations.yaml:359; schemas/claim_contract.py:204", "status": "OBSERVED", "reason": "The frame the repo has put over all of its equations was missing."},
+    {"date": "2026-12-29", "field": "equation_to_family_map.description", "old": "The equation IS a sensor — it measures what standard models miss.", "source": "Mathematic-economics DIFFERENTIAL_FRAME.md:10 @cc91604c (2026-04-26)", "status": "PROPOSED", "reason": "Fixed one-to-one labels against a rate-under-scope frame."},
+    {"date": "2026-12-29", "field": "cross-bridge TAF connection", "old": "TAF axioms ARE the physics that the 13 equations measure against.", "source": "Mathematic-economics equations.yaml (14 named, OSDI at :330 @1a1bbabc)", "status": "OBSERVED", "reason": "Count is out of date."}
+  ]
 }
