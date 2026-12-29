@@ -15,6 +15,7 @@
   },
   "octahedral_state_bridge": {
     "description": "1:1 mapping between Mandala's 8 computational states and SHAPE.OCTA's 8 faces. Each state is a vertex of the dual cube (face center of octahedron).",
+    "chart_note": "2026-12-29: the columns below come from different tables. label and mandala_glyph are the axis table. pad_region is the sign table from src/rosetta_shape_core/_sensors.py. physics_bridge is the v1 silicon map, withdrawn upstream. They disagree on states 3, 4, 5 and 7. Settled and open parts: docs/STATE_SENSOR.md.",
     "states": [
       {"state": 0, "label": "+x", "glyph": "⊕", "mandala_glyph": "octahedron.+x",  "physics_bridge": "north apex (000)",  "pad_region": "high P, low A, high D"},
       {"state": 1, "label": "-x", "glyph": "⊖", "mandala_glyph": "octahedron.-x",  "physics_bridge": "south apex (001)",  "pad_region": "low P, low A, low D"},
@@ -28,7 +29,8 @@
     "cross_reference": {
       "physics_encoder_bridge": "BRIDGE.PHYSICS_ENCODERS → silicon_encoder.states",
       "emotion_encoder": "BRIDGE.PHYSICS_ENCODERS → encoders[emotion_encoder]",
-      "note": "All three bridges (Mandala, physics, emotion) converge on the same 8-state octahedral encoding. This is the unification point."
+      "note": "All three bridges (Mandala, physics, emotion) use the same 8 numbers and bits. They do not yet give each number the same emotion meaning: see chart_note.",
+      "note_until_2026-12-29": "All three bridges (Mandala, physics, emotion) converge on the same 8-state octahedral encoding. This is the unification point."
     }
   },
   "computational_sensors": {
