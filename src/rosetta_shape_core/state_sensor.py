@@ -2,7 +2,8 @@
 """State sensor: emotion readings in, one of 8 octahedron faces out.
 
 Three signs give eight combinations. An octahedron has eight faces, which are
-the eight corners of the dual cube, so three signs name one face.
+the eight corners of the dual cube, so three signs name one face. Three axes and
+eight states are one worked example; ``relation_shape`` has no fixed count.
 
     n = 1*(A < 0) + 2*(P < 0) + 4*(D < 0)      P, A, D: pleasure, arousal, dominance
 

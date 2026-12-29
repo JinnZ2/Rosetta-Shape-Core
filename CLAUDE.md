@@ -33,6 +33,7 @@ src/rosetta_shape_core/
   bloom.py        Entry point: seed → sprout → branch exploration depths
   state_sensor.py The 8-state code as a reader: emotion readings in, cube corner out (docs/STATE_SENSOR.md)
   symbols.py      Equations as symbols that depend on their environment; snapshots refuse other conditions
+  relation_shape.py  The shape a set of relations makes: any number of corners, counted afterwards
   explore.py      Discovery engine (5 path types, seed physics, shadow hunting)
   expand.py       Rule engine (priority-sorted, guard-gated)
   sim.py          Multi-agent ecosystem simulation
@@ -123,6 +124,8 @@ Dot-namespaced: `NAMESPACE.NAME` (uppercase). Example: `ANIMAL.BEE`, `SHAPE.OCTA
 | ACCESS | Access modes a01… — ways of knowing. Open tier, no count implied | Rosetta (`ontology/access/`) |
 
 ### Shapes (5 Platonic + 1 emergent)
+
+The counts below are worked examples, not limits. The shape comes out of the relations an environment needs, so the number of corners is free: `docs/STATE_SENSOR.md` section 1. Don't drop or squeeze a relation to fit a solid.
 
 | Shape | Faces | Families | Role |
 |-------|-------|----------|------|

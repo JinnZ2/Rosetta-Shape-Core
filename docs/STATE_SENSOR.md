@@ -27,7 +27,32 @@ The same thing in standard terms. This column is a translation, not the owner's:
                               bottleneck: 3 numbers down to 3 bits ──┘
 ```
 
-P, A, D are pleasure, arousal and dominance, each from -1 to 1.
+P, A, D are pleasure, arousal and dominance, each from -1 to 1. Three axes and eight faces are this one example's numbers, not the design's.
+
+### The shape is what comes out, not the box to fill
+
+The owner's words, about the 8-state shape (voice, 2026-12-29):
+
+> "That was an example. Kind of like we're giving an example of a forest and an example of a mine. That was just supposed to be one example of a shape, of how that shape could be utilized."
+
+And about the families and the principles (heard on the same call; the transcript was not checked):
+
+> "is like just a shape. The more vertices you add to it... it just takes a different shape. It doesn't have to be in any one. If that shape works... then great. Figure out how to put it into those different shapes, all the pieces that are needed, so that you get all of the relations for the environment."
+
+As a translation:
+
+```text
+ an environment ──► the relations it needs ──► the shape those relations make
+ (what is there)    (as many as there are)     (count the corners afterwards)
+
+ NOT:  pick a shape ──► push the relations into its corners ──► drop what is left over
+```
+
+- The number of corners is free. Adding a relation changes the shape. It is never a reason to refuse the relation.
+- A regular solid (cube, octahedron, icosahedron, dodecahedron) is a comparison to make afterwards.
+- One part of this repo already works this way: `ontology/access/` was built on 2026-08-24 with no fixed count and no solid, on purpose (`docs/tier-separation.md`).
+- `python -m rosetta_shape_core.relation_shape` does this for any number of relations or axes (PROPOSED). Three axes with every sign combination present give the cube; four axes give 16 states and no regular solid.
+- Run on this repo's 14 symbols it gives 40 points, 29 links and 11 separate pieces, with no loops and no regular solid. So what is missing is mostly the links between equations, not corners to put them in. OBSERVED from the file as written; it is a reading of 14 entries, not of the whole repo.
 
 ## 2. The equations, and where each one runs
 
@@ -85,7 +110,9 @@ T2, how long a silicon state holds
 
 **Open, not converted:** the 80 equations in the family files, the 48 in the principle files, 13 in `bridges/mathematic-economics-bridge.json`, and the smaller sets in `ontology/access/`, `bridges/taf-wiring-bridge.json`, `bridges/thermodynamic-validation-bridge.json`, `balance.json`, `recursion.json`, `data/tri_invert_bridge.glyphs.json` and `data/semantic_suppression_model.json`. They still read as fixed statements, with no environment listed.
 
-## 4. The eight states
+## 4. Worked example: three axes, eight states
+
+One example of a shape. Another environment, with other relations, gives another count.
 
 `python -m rosetta_shape_core.state_sensor` prints this. "Stored readings" counts the 49 emotions in `data/state_sensor/inputs.json`.
 
@@ -104,6 +131,12 @@ T2, how long a silicon state holds
 
 Low pleasure, high arousal, high dominance. No hand-written label covers it. Two stored readings land there, anger (-0.55, 0.80, 0.70) and betrayal (-0.65, 0.75, 0.50). The label table's own "anger/pressure" sits at state 6, one step away, with dominance low.
 The label stays VOID. It is open because the label table was written by hand and never worked out from the stored numbers.
+
+**Is the empty corner made by the fixed count of eight?** HYPOTHESIS, open.
+
+- For it: the label table has exactly eight slots, and one of them (6, "confusion/superposition") is spent on readings with no clear signs. Eight sign combinations plus "no clear signs" is nine, so one combination had to go without a name. It was this one.
+- Against it: the three-sign reading itself does have a place for anger, state 2. With the count left free, the 49 readings make 6 states and anger's is an ordinary one of them. So the squeeze, if that is what it was, sits in the label table and not in the signs.
+- Not known: nobody recorded why the table has these eight rows. The file history that says so would settle it.
 
 The owner's reading of anger, which this corner holds (voice, 2026-12-29, as theirs):
 
@@ -145,6 +178,24 @@ Evidence does not settle this, so neither table was rewritten and no simulation 
 - For three signs (section 2, step 3): it is what `seed-physics-bridge.json:24` and the comment in `generate.py` say the code should be, and the only one of the three where bits, corners, steps and opposites agree. Against it: no linked repo runs it yet.
 - What would settle it: run the three readouts on the same recorded sequence of readings and count how often each one makes a jump that the numbers do not. Not run.
 - Until then: `PAD_STATES` carries a `corner` field, so its opposite is the opposite of its signs. Never compare a bare state number between two repos without saying which table it came from.
+
+### Open: where a count is fixed in this repo
+
+Read at the commit that adds this list. None of these was rewritten here: they are the example's own numbers, and other code leans on them. Don't read any of them as a rule about how many states, families or principles there can be.
+
+**A new one would be refused or lost:**
+
+| fixed at | where |
+|---|---|
+| 20 families | `schema/rosetta_entry.schema.json:210` and `src/rosetta_shape_core/entry.py:134` accept f01 to f20 only; `src/rosetta_shape_core/tier_check.py:391` fails on any other count; `tests/test_bloom.py:12`; `tests/test_rosetta_operator.py:1173`, `:1174`, `:1179`, `:1180` |
+| 8 states | `src/rosetta_shape_core/octa_triple.py:23` (8 marks), `:76`, `:87`, `:99`; `src/rosetta_shape_core/_sensors.py:45` (8 rows); `src/rosetta_shape_core/state_sensor.py:38`, `:132`; `tests/test_octa_triple.py:93`, `:156`, `:160`, `:166`; `tests/test_explore.py:203`; `tests/test_state_sensor.py` |
+| 3 bits or 3 axes | `octa_triple.py:72`, `:105`, `:144`, `:172`; `state_sensor.py:34`; `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json` (whole file) |
+| 6 axis ends | `src/rosetta_shape_core/_seed.py:48`, `:74`; `src/rosetta_shape_core/constraint_agent.py:104`; `src/rosetta_shape_core/octahedral_session_cache.py:92`; `data/training/generate.py` `PAD_TO_OCTA` (6 ends and 2 diagonals) |
+| single states by number | `src/rosetta_shape_core/sim.py:127`, `:129`, `:131`, `:133`; `_seed.py:98`, `:102` |
+
+**Says the count in words, or ties it to a solid:** `CLAUDE.md` shape table (20 faces = F01 to F20, 12 faces = P01 to P12); `shapes/icosahedron.json:38`; `shapes/dodecahedron.json:30`; `ai_training/README.md:27`; `ontology/index.json:6`, `:222`; `tests/mandala_bridge/test_shape_projector.py:28`; `bridges/fractal-scope-bridge.json:205`, `:206`; `bridges/physics-encoder-bridge.json:11`, `:13`, `:142`, `:177`; `bridges/mandala-compute-bridge.json:17`, `:143`; `bridges/rosetta-bridges.json:74`, `:86`; `bridges/seed-physics-bridge.json:24`, `:120`; `bridges/voice-integrity-bridge.json:70`; `schema/shape.schema.json:191`; `ontology/capabilities.json:10`; `ontology/entities.geo-binary.json:17`, `:66`; `protocols/mandala-compute-protocol.md:11`, `:36`; `atlas/remote/soms/substrate.json:21`; `atlas/remote/mandala/sensors.json:43`; `data/training/generate.py:404`, `:545`, `:557`.
+
+The 20-family limit is the one that stops an equation today: it can be marked UNPLACED here, but a new family for it would fail the check. Found by keyword search on 2026-12-29, so an unusual wording could be missed.
 
 ## 6. What the sensor reads now
 
