@@ -31,6 +31,8 @@ src/rosetta_shape_core/
   provenance.py   Where this repo's own records came from (AUTHOR/SPEC/MODEL/PUBLIC)
   gap_scan.py     3rd axis (cross-INSTANCE): 4 gap shape classes over an explanatory frame
   bloom.py        Entry point: seed → sprout → branch exploration depths
+  state_sensor.py The 8-state code as a reader: emotion readings in, cube corner out (docs/STATE_SENSOR.md)
+  symbols.py      Equations as symbols that depend on their environment; snapshots refuse other conditions
   explore.py      Discovery engine (5 path types, seed physics, shadow hunting)
   expand.py       Rule engine (priority-sorted, guard-gated)
   sim.py          Multi-agent ecosystem simulation
@@ -132,7 +134,7 @@ Dot-namespaced: `NAMESPACE.NAME` (uppercase). Example: `ANIMAL.BEE`, `SHAPE.OCTA
 | SHAPE.RELIEF | — | emergent | FELT field recognition |
 
 ### Octahedral Encoding (SHAPE.OCTA)
-8 vertices → 3 bits per state. Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and Gray code for single-bit transitions. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`.
+8 faces → 3 bits per state (the octahedron has 6 vertices; its 8 faces are the 8 corners of the dual cube). Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and three one-bit neighbours. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`. What the code is for, what is settled and what is open: `docs/STATE_SENSOR.md`; reader: `python -m rosetta_shape_core.state_sensor`.
 
 ### Relationships
 IS_A, USES, ALIGNS_WITH, OPERATES_IN, STRUCTURE, SENSES_IN_FIELD, MORPHOLOGY, DERIVES, EMERGES_AS, CAPABILITIZED_BY
@@ -243,6 +245,10 @@ them is licensing on the shape rather than on the readout.
 
 ## Do Not
 
+- Read an equation as a fixed value. It is a symbol for a relation that depends on its
+  environment; name that environment, and store a number only with the conditions it was
+  taken in (`docs/STATE_SENSOR.md` §3)
+- Force a symbol into a family or principle. UNPLACED is a valid place
 - Break JSON Schema 2020-12 compatibility
 - Add entities with duplicate IDs
 - Create dangling `links[*].to` references

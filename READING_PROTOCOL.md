@@ -39,6 +39,18 @@ Do not resolve it in either direction on its behalf.
 
 ---
 
+## EQUATIONS ARE SYMBOLS
+
+An equation in this repo stands for a relation that depends on its environment.
+It is not a fixed value. A number stored beside it is a snapshot: it holds only in
+the conditions recorded with it, and it should be refused anywhere else. An
+equation with no family or principle yet is UNPLACED, not an error.
+
+Convention, a worked example, and the list not yet converted:
+[`docs/STATE_SENSOR.md`](docs/STATE_SENSOR.md) section 3. Added 2026-12-29, PROPOSED.
+
+---
+
 ## BLOCKED CONFLATIONS
 
 ### 1. A restated premise is not emphasis
