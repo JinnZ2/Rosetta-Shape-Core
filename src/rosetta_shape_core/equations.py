@@ -209,7 +209,7 @@ def _plain_expr(text: str, known: Optional[List[str]] = None) -> str:
     t = re.sub(r"∂\s*([^\W\d_]\w*)\s*/\s*∂\s*([^\W\d_]\w*)", r"\1/\2", t)
     t = re.sub(r"d²\s*([^\W\d_]\w*)\s*/\s*dt²", r"\1/t**2", t)
     t = re.sub(r"d\s*([^\W\d_]\w*)\s*/\s*dt\b", r"\1/t", t)
-    t = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", lambda m: "**" + m.group(0).translate(_SUPERSCRIPTS).replace("-", "").replace("+", ""), t)
+    t = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+", lambda m: "**(" + m.group(0).translate(_SUPERSCRIPTS) + ")", t)
     t = unicodedata.normalize("NFKC", t)
     t = t.replace("^", "**")
     t = t.replace("√[", "sqrt(").replace("√(", "sqrt(")
@@ -313,6 +313,7 @@ def relation_status(eq: dict) -> Tuple[str, str]:
         # treat the arrow as a mapping comparator only in pure field/quantity clauses
         parts = re.split(r"\s*(≈|≥|≤|→|=)\s*", clause)
         if len(parts) == 1:
+            unchecked += 1
             continue
         ops, terms = parts[1::2], parts[0::2]
         if any(not t.strip() for t in terms):
@@ -338,7 +339,7 @@ def relation_status(eq: dict) -> Tuple[str, str]:
             except (ValueError, ZeroDivisionError):
                 numeric.append(False)
         if all(numeric) and len(nodes) >= 2:
-            bad = any((op in ("=", "→") and abs(a - b) > 1e-12) or
+            bad = any((op == "=" and abs(a - b) > 1e-12) or
                       (op == "≈" and abs(a - b) > 1e-9 * max(1.0, abs(a), abs(b))) or
                       (op == "≥" and a < b - 1e-12) or (op == "≤" and a > b + 1e-12)
                       for op, a, b in zip(ops, vals, vals[1:]))
@@ -354,7 +355,8 @@ def relation_status(eq: dict) -> Tuple[str, str]:
             unchecked += 1
             continue
         measured = [d for d in dims if d is not None]
-        if measured and any(d != measured[0] for d in measured):
+        bare = [_numeric_value(n) for n, is_num in zip(nodes, numeric) if is_num]
+        if measured and (any(d != measured[0] for d in measured) or (measured[0] and any(bare))):
             return "fail", f"relation does not balance: {clause}"
         checked += 1
     if checked and not unchecked:

@@ -58,7 +58,7 @@
   "fourth_equation": {
     "name": "Haversine Formula",
     "formula": "d = 2r arcsin(√[sin²(Δφ/2) + cos φ₁ cos φ₂ sin²(Δλ/2)])",
-    "why": "Great-circle distance on a sphere from two lat/lon coordinates — the correct geodesic formula that GPS navigation uses internally",
+    "why": "Great-circle distance on a sphere from two lat/lon coordinates",
     "rate_form": "(speed)² = r²[(dφ/dt)² + cos²φ (dλ/dt)²]",
     "environment": [
       {"name": "d", "what": "distance along the sphere", "unit": "m"},
@@ -71,7 +71,8 @@
     "zones": {"safe": "A sphere, angles in radians.", "breaks": "The Earth is slightly flat, so the error can reach about half a percent."},
     "units_check": "d ~ r",
     "correction": {"date": "2026-12-29", "note": "GPS does not use this inside. It works in x, y, z and the WGS 84 ellipsoid. Haversine is a good round-Earth estimate of distance.", "source": "https://en.wikipedia.org/wiki/Haversine_formula"},
-    "correction_addenda": [{"date": "2026-12-30", "note": "The formula holds on a sphere with angles in radians. It does not establish what GPS does internally: the correction's claim that GPS cannot use it is withdrawn, and the why line's claim that GPS uses it internally is also not established here. Antipodes take the limit π r, which fixes the factor 2; the metric gives path length, and distance is its minimum over paths. The units check covers d ~ r only; it omits radians and speed."}]
+    "correction_addenda": [{"date": "2026-12-30", "note": "The formula holds on a sphere with angles in radians. It does not establish what GPS does internally: the correction's claim that GPS cannot use it is withdrawn, and the why line's claim that GPS uses it internally is also not established here. Antipodes take the limit π r, which fixes the factor 2; the metric gives path length, and distance is its minimum over paths. The units check covers d ~ r only; it omits radians and speed."}],
+    "superseded": [{"date": "2026-12-30", "field": "why", "text": "Great-circle distance on a sphere from two lat/lon coordinates — the correct geodesic formula that GPS navigation uses internally"}]
   },
   "added_equations": [
     {

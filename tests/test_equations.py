@@ -250,6 +250,36 @@ def test_relation_audit_says_when_it_did_not_read(capsys):
     assert "not checked" in summary
 
 
+def test_relation_audit_keeps_negative_superscript_exponents():
+    assert eqs.relation_status({"environment": [], "relation": "2⁻¹ = 2"})[0] == "fail"
+    assert eqs.relation_status({"environment": [], "relation": "2⁻¹ = 0.5"})[0] == "pass"
+    env = [{"name": "x", "what": "length", "unit": "m"},
+           {"name": "k", "what": "inverse length", "unit": "1/m"}]
+    assert eqs.relation_status({"environment": env, "relation": "x = x⁻¹"})[0] == "fail"
+    assert eqs.relation_status({"environment": env, "relation": "k = x⁻¹"})[0] == "pass"
+
+
+def test_relation_audit_rejects_a_dimensioned_quantity_equal_to_a_bare_number():
+    env = [{"name": "E", "what": "energy", "unit": "J"}]
+    status, detail = eqs.relation_status({"environment": env, "relation": "E = 5"})
+    assert status == "fail" and "does not balance" in detail
+
+
+def test_relation_audit_counts_clauses_it_cannot_read():
+    env = [{"name": "E", "what": "energy", "unit": "J"},
+           {"name": "m", "what": "mass", "unit": "kg"},
+           {"name": "c", "what": "speed", "unit": "m/s"}]
+    status, detail = eqs.relation_status(
+        {"environment": env, "relation": "E = m c², and pigs fly"})
+    assert status == "partial" and "1 clauses checked, 1 not checked" in detail
+    status, detail = eqs.relation_status({"environment": [], "relation": "1 > 2"})
+    assert status == "unchecked" and "1 clauses not checked" in detail
+
+
+def test_relation_audit_treats_an_arrow_as_a_mapping():
+    assert eqs.relation_status({"environment": [], "relation": "1 → 2"}) == ("pass", "")
+
+
 def test_g_and_gprime_keep_distinct_keys():
     assert eqs.key("g") == "g" and eqs.key("g'") == "gp"
     eq = by_name("PRINCIPLE.P12", "Electroweak Unification")
