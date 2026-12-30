@@ -9,17 +9,51 @@
     {
       "name": "Euler Characteristic",
       "formula": "χ = V - E + F",
-      "why": "Topological invariant for polyhedra: same for any triangulation of the same surface (sphere χ=2, torus χ=0)"
+      "why": "Topological invariant for polyhedra: same for any triangulation of the same surface (sphere χ=2, torus χ=0)",
+      "rate_form": "dχ/dt = 0 under any bending; it changes only by cutting or gluing",
+      "environment": [
+        {"name": "χ", "what": "the invariant", "unit": "1"},
+        {"name": "V", "what": "corners", "unit": "1"},
+        {"name": "E", "what": "edges", "unit": "1"},
+        {"name": "F", "what": "faces", "unit": "1"}
+      ],
+      "zones": {"safe": "Any cut of a closed surface into patches without holes. All five Platonic solids give 2.", "breaks": "Faces with holes in them. In higher dimensions the alternating sum goes on."},
+      "units_check": null,
+      "units_note": "counts only"
     },
     {
       "name": "Fundamental Group",
       "formula": "π₁(X,x₀) = [loops at x₀]/homotopy",
-      "why": "Classifies how loops wrap: trivial for sphere, ℤ for circle — detects holes without coordinates"
+      "why": "Classifies how loops wrap: trivial for sphere, ℤ for circle — detects holes without coordinates",
+      "relation": "π₁(X,x₀) = {loops at x₀}/homotopy, with [γ₁][γ₂] = [γ₁ then γ₂]; circle: ℤ, sphere: trivial, torus: ℤ × ℤ",
+      "rate_form": null,
+      "rate_note": "it does not change while the space is bent.",
+      "environment": [
+        {"name": "π₁(X,x₀)", "what": "the group of loops", "unit": "1"},
+        {"name": "X", "what": "the space", "unit": "1"},
+        {"name": "x₀", "what": "the starting point", "unit": "1"},
+        {"name": "[γ]", "what": "all loops that slide into γ", "unit": "1"}
+      ],
+      "zones": {"safe": "A connected space, where the choice of x₀ does not matter.", "breaks": "It sees only loops. A hollow sphere has a hole, yet every loop shrinks; that needs π₂."},
+      "units_check": null,
+      "units_note": "a group, not a quantity"
     },
     {
       "name": "Jones Polynomial",
       "formula": "t^(-1)V(L₊) - tV(L₋) = (t^(1/2) - t^(-1/2))V(L₀)",
-      "why": "Knot invariant via skein relation: distinguishes trefoil from unknot, detects chirality"
+      "why": "Knot invariant via skein relation: distinguishes trefoil from unknot, detects chirality",
+      "rate_form": null,
+      "rate_note": "it stays fixed while the string moves, and changes only when strands pass through each other.",
+      "environment": [
+        {"name": "V(L)", "what": "polynomial of the link L", "unit": "1"},
+        {"name": "t", "what": "a bookkeeping letter, not time", "unit": "1"},
+        {"name": "L₊", "what": "link with a positive crossing", "unit": "1"},
+        {"name": "L₋", "what": "same link, that crossing switched", "unit": "1"},
+        {"name": "L₀", "what": "same link, that crossing smoothed", "unit": "1"}
+      ],
+      "zones": {"safe": "Links with a direction, starting from V(unknot) = 1.", "breaks": "Some different knots share one V. Whether it always spots the unknot is open."},
+      "units_check": null,
+      "units_note": "a polynomial, not a quantity"
     }
   ],
   "resonates_with": ["FAMILY.F09", "FAMILY.F18", "PRINCIPLE.P01", "PRINCIPLE.P12"],
@@ -29,7 +63,16 @@
   "fourth_equation": {
     "name": "Chern Class (First)",
     "formula": "c₁(E) = (i/2π)Tr(F)",
-    "why": "Topological invariant of a vector bundle from its curvature — the bridge between local geometry and global topology; central to topological insulators and quantum Hall effect"
+    "why": "Topological invariant of a vector bundle from its curvature — the bridge between local geometry and global topology; central to topological insulators and quantum Hall effect",
+    "relation": "c₁(E) = (i/2π) Tr(F); over a closed surface ∮c₁ is a whole number",
+    "rate_form": "d/dt ∮c₁ = 0 while the bundle changes smoothly",
+    "environment": [
+      {"name": "c₁(E)", "what": "first Chern class, a whole number once added up over a closed surface", "unit": "1"},
+      {"name": "F", "what": "curvature of the bundle, per area", "unit": "1/m^2"},
+      {"name": "A", "what": "area of the surface", "unit": "m^2"}
+    ],
+    "zones": {"safe": "Complex bundles over closed surfaces, with F written anti-Hermitian. With a Hermitian F the factor is 1/2π.", "breaks": "Open surfaces, where the total need not be whole."},
+    "units_check": "c1E ~ F*A"
   },
   "explore_paths": [
     { "question": "How does topology constrain geometry?", "follow": "FAMILY.F09", "why": "The Gauss-Bonnet theorem is the most direct F20-F09 bridge: total curvature of a surface equals 2π times its Euler characteristic — topology controls what geometry is possible" },

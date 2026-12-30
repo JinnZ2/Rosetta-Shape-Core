@@ -9,17 +9,51 @@
     {
       "name": "Noether's Theorem",
       "formula": "Continuous symmetry → Conserved quantity",
-      "why": "Time-translation symmetry → energy conservation; spatial symmetry → momentum; rotational → angular momentum"
+      "why": "Time-translation symmetry → energy conservation; spatial symmetry → momentum; rotational → angular momentum",
+      "relation": "d/dt [Σᵢ (∂L/∂q̇ᵢ) Kᵢ] = 0 when q → q + εK leaves L unchanged",
+      "rate_form": "dQ/dt = 0",
+      "environment": [
+        {"name": "L", "what": "Lagrangian, motion energy minus stored energy", "unit": "J"},
+        {"name": "qᵢ", "what": "coordinate i", "unit": "m"},
+        {"name": "Kᵢ", "what": "how coordinate i moves under the symmetry", "unit": "1"},
+        {"name": "Q", "what": "the quantity that stays fixed", "unit": "kg*m/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Laws that come from an action, and a symmetry that can be made as small as you like. The units shown are for shifts in space, where Q is momentum.", "breaks": "Friction and other laws with no action. Mirror and other either-or symmetries give no such quantity this way."},
+      "units_check": "Q ~ L*Kᵢ/(qᵢ/t)",
+      "correction": {"date": "2026-12-29", "note": "The formula is in words. The relation is the equation for the simple case where L itself does not change."}
     },
     {
       "name": "Gauge Symmetry",
       "formula": "ψ → e^(iα(x))ψ; Aμ → Aμ + ∂μα",
-      "why": "Local phase invariance forces the existence of a gauge field — this is how forces arise from symmetry"
+      "why": "Local phase invariance forces the existence of a gauge field — this is how forces arise from symmetry",
+      "rate_form": "iD_t ψ = Hψ keeps its form, with D_μ = ∂_μ - iA_μ",
+      "environment": [
+        {"name": "ψ", "what": "charged field", "unit": "eV^(3/2)"},
+        {"name": "A_μ", "what": "gauge field, with the charge taken into it", "unit": "eV"},
+        {"name": "α(x)", "what": "phase chosen at each point", "unit": "rad"},
+        {"name": "∂_μ", "what": "change in time and space", "unit": "eV"}
+      ],
+      "zones": {"safe": "Electromagnetism and its relatives. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "A mass term put in by hand for A_μ breaks it. Signs and the place of the charge vary between books."},
+      "units_check": "A_μ ~ _μ*αx",
+      "correction": {"date": "2026-12-29", "note": "Demanding local phase freedom fixes the form of the coupling. Whether it forces the field to exist is argued over; a gauge freedom is a freedom of description."},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Scope: local phase freedom fixes the minimal-coupling form, not a field's existence in a way all agree on, and a gauge freedom is a freedom of description. Adding λ F_μν F^μν times the identity to a covariant Hamiltonian preserves covariance; the coupling form is not unique without requiring minimality. The rate form presupposes the transformation law; the units check covers the shift only."}]
     },
     {
       "name": "Group Representation",
       "formula": "D(g₁g₂) = D(g₁)D(g₂)",
-      "why": "Symmetry operations form groups; representations classify all possible behaviors under that symmetry"
+      "why": "Symmetry operations form groups; representations classify all possible behaviors under that symmetry",
+      "rate_form": "dD/ds = X D along a one-parameter move, so D(s) = e^(sX)",
+      "environment": [
+        {"name": "g₁", "what": "first symmetry move", "unit": "1"},
+        {"name": "g₂", "what": "second symmetry move", "unit": "1"},
+        {"name": "D(g)", "what": "matrix that carries out move g", "unit": "1"},
+        {"name": "X", "what": "generator, the direction of a smooth move", "unit": "1"},
+        {"name": "s", "what": "size of the move", "unit": "1"}
+      ],
+      "zones": {"safe": "Any group. For smooth groups D is built from small moves.", "breaks": "Quantum states allow an extra phase, D(g₁)D(g₂) = e^(iφ)D(g₁g₂), as with spin ½."},
+      "units_check": null,
+      "units_note": "group elements and matrices of pure numbers"
     }
   ],
   "resonates_with": ["PRINCIPLE.P02", "PRINCIPLE.P04", "FAMILY.F01", "FAMILY.F09", "FAMILY.F10"],
@@ -28,7 +62,19 @@
   "fourth_equation": {
     "name": "CPT Symmetry",
     "formula": "CPT transformation leaves physics invariant",
-    "why": "Combined charge conjugation + parity + time reversal is an exact symmetry of all relativistic quantum field theories — violating any two must violate the third to compensate"
+    "why": "Combined charge conjugation + parity + time reversal is an exact symmetry of all relativistic quantum field theories — violating any two must violate the third to compensate",
+    "relation": "Θ ℒ(x) Θ⁻¹ = ℒ(-x), so m = m̄ and lifetimes match",
+    "rate_form": "The laws keep their form under t → -t together with C and P",
+    "environment": [
+      {"name": "Θ", "what": "charge flip, mirror and time reversal together", "unit": "1"},
+      {"name": "ℒ", "what": "Lagrangian density", "unit": "eV^4"},
+      {"name": "m", "what": "particle mass", "unit": "eV"},
+      {"name": "m̄", "what": "antiparticle mass", "unit": "eV"}
+    ],
+    "zones": {"safe": "Local, Lorentz-invariant quantum field theory with a stable lowest state.", "breaks": "A theory that drops one of those conditions."},
+    "units_check": null,
+    "units_note": "m̄ and m share one checked unit, eV; the rest is a statement of symmetry",
+    "correction": {"date": "2026-12-29", "note": "The formula is in words. Also, breaking two does not force the third to break: C and P can each fail while CP and T hold. What follows is that if CP fails, T fails too."}
   },
   "explore_paths": [
     { "question": "What conservation law is hidden in this symmetry?", "follow": "PRINCIPLE.P02", "why": "Noether's theorem guarantees every continuous symmetry has a conserved charge — P01 and P02 are two faces of the same theorem" },

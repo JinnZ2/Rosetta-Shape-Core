@@ -9,17 +9,51 @@
     {
       "name": "Resonance Frequency",
       "formula": "ω₀ = √(k/m)",
-      "why": "Every bounded system has a natural voice; drive it here and it sings loudly"
+      "why": "Every bounded system has a natural voice; drive it here and it sings loudly",
+      "rate_form": "m d²x/dt² = -k x",
+      "environment": [
+        {"name": "ω₀", "what": "natural angular frequency", "unit": "rad/s"},
+        {"name": "k", "what": "stiffness of the restoring force", "unit": "N/m"},
+        {"name": "m", "what": "moving mass", "unit": "kg"},
+        {"name": "x", "what": "displacement from rest", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Small displacement, force proportional to displacement, little damping.", "breaks": "Large swings, where k changes with x; heavy damping, where it does not oscillate at all."},
+      "units_check": "ω0**2 ~ k/m"
     },
     {
       "name": "Kuramoto Model",
       "formula": "θ̇ᵢ = ωᵢ + (K/N) Σⱼ sin(θⱼ - θᵢ)",
-      "why": "Collective synchronization: weak coupling across many oscillators creates coherent phase lock"
+      "why": "Collective synchronization: weak coupling across many oscillators creates coherent phase lock",
+      "rate_form": "dθᵢ/dt = ωᵢ + (K/N) Σⱼ sin(θⱼ - θᵢ)",
+      "environment": [
+        {"name": "θᵢ", "what": "phase of oscillator i", "unit": "rad"},
+        {"name": "ωᵢ", "what": "its own frequency", "unit": "rad/s"},
+        {"name": "K", "what": "coupling strength", "unit": "rad/s"},
+        {"name": "N", "what": "number of oscillators", "unit": "1"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Many oscillators, each coupled weakly and equally to all the others.", "breaks": "Strong coupling that changes amplitude as well as phase; sparse or delayed links."},
+      "units_check": "θi/t ~ ωi ~ K/N",
+      "correction": {"date": "2026-12-29", "note": "Locking is not automatic. It starts only above a critical coupling, K_c = 2/(π g(0)), where g(0) is the density of natural frequencies at their centre.", "source": "https://www.wpi-aimr.tohoku.ac.jp/chiba/paper/kuramoto_daido.pdf"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Scope of the threshold: it is the standard noiseless mean-field onset for a spread of natural frequencies, not an 'always' or 'never' lock. Two identical phases stay together even at K = 0. Two oscillators at equal frequency, phases differing by δ, obey δ̇ = -(2K/N) sin δ: each moves toward the other, so the two terms add. At N = 2 this is δ̇ = -K sin δ, keeping the K/N coupling in each oscillator's equation. Partial synchrony differs from full lock. The units check covers the rate and coupling terms only; it omits the dimensionless phase and sum."}],
+      "superseded": [{"date": "2026-12-30", "field": "correction_addenda[0].note", "text": "Scope of the threshold: it is the standard noiseless mean-field onset for a spread of natural frequencies, not an 'always' or 'never' lock. Two identical phases stay together even at K = 0. Two oscillators whose phases differ by δ obey δ̇ = -(K/N) sin δ at equal frequencies, fixing the sign and the factor 1/N. Partial synchrony differs from full lock. The units check covers the rate and coupling terms only; it omits the dimensionless phase and sum."}]
     },
     {
       "name": "Fourier Series",
       "formula": "f(t) = a₀/2 + Σₙ[aₙcos(nωt) + bₙsin(nωt)]",
-      "why": "Any periodic signal is a superposition of harmonics — reveals hidden resonant structure"
+      "why": "Any periodic signal is a superposition of harmonics — reveals hidden resonant structure",
+      "rate_form": "df/dt = Σₙ nω[-aₙ sin(nωt) + bₙ cos(nωt)], where f is smooth",
+      "environment": [
+        {"name": "f(t)", "what": "the signal", "unit": "X"},
+        {"name": "aₙ", "what": "cosine weight of harmonic n", "unit": "X"},
+        {"name": "bₙ", "what": "sine weight of harmonic n", "unit": "X"},
+        {"name": "n", "what": "harmonic number", "unit": "1"},
+        {"name": "ω", "what": "fundamental angular frequency, 2π/period", "unit": "rad/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A signal that repeats, with a finite number of jumps in each period.", "breaks": "A signal that never repeats needs the Fourier transform. At a jump the partial sums overshoot (Gibbs)."},
+      "units_check": "ft ~ an ~ bn"
     }
   ],
   "resonates_with": ["FAMILY.F02", "FAMILY.F16", "PRINCIPLE.P06", "PRINCIPLE.P01"],
@@ -29,8 +63,43 @@
   "fourth_equation": {
     "name": "Wave Equation (1D Standing Wave)",
     "formula": "y(x,t) = A sin(kx) cos(ωt)",
-    "why": "Spatial and temporal oscillation multiply — the frozen pattern of resonance made visible"
+    "why": "Spatial and temporal oscillation multiply — the frozen pattern of resonance made visible",
+    "relation": "∂²y/∂t² = v² ∂²y/∂x²; the standing wave y = A sin(kx) cos(ωt) is one solution, with ω = v k",
+    "rate_form": "∂²y/∂t² = v² ∂²y/∂x²",
+    "environment": [
+      {"name": "y", "what": "displacement", "unit": "m"},
+      {"name": "v", "what": "wave speed in the medium", "unit": "m/s"},
+      {"name": "x", "what": "place along the medium", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"},
+      {"name": "k", "what": "wavenumber, 2π/wavelength", "unit": "rad/m"},
+      {"name": "ω", "what": "angular frequency, equal to v k", "unit": "rad/s"},
+      {"name": "A", "what": "amplitude", "unit": "m"}
+    ],
+    "zones": {"safe": "Small amplitude, uniform medium, no loss, ends that reflect.", "breaks": "Large amplitude, damping, or a wave speed that depends on frequency."},
+    "units_check": "y/t**2 ~ v**2*y/x**2",
+    "correction": {"date": "2026-12-29", "note": "The formula is a solution, not the wave equation. The equation it solves is in relation."}
   },
+  "added_equations": [
+    {
+      "name": "Driven, Damped Oscillator",
+      "relation": "A(ω) = F₀ / √[(k - mω²)² + (cω)²]",
+      "why": "Resonance itself: how the amplitude depends on the drive",
+      "added": "2026-12-29",
+      "rate_form": "m d²x/dt² + c dx/dt + k x = F₀ cos(ωt)",
+      "environment": [
+        {"name": "x", "what": "displacement", "unit": "m"},
+        {"name": "m", "what": "mass", "unit": "kg"},
+        {"name": "c", "what": "damping", "unit": "kg/s"},
+        {"name": "k", "what": "stiffness", "unit": "N/m"},
+        {"name": "F₀", "what": "size of the driving force", "unit": "N"},
+        {"name": "ω", "what": "driving angular frequency", "unit": "rad/s"},
+        {"name": "A", "what": "steady amplitude", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Linear spring and damping, after the start-up has died away.", "breaks": "Large amplitude, or a drive that shifts frequency faster than the system settles."},
+      "units_check": "m*x/t**2 ~ c*x/t ~ k*x ~ F0 ~ k*A"
+    }
+  ],
   "explore_paths": [
     { "question": "What happens when resonance breaks down?", "follow": "FAMILY.F17", "why": "Turbulence is what resonance looks like when coupling fails and phase-lock dissolves" },
     { "question": "Can resonance generate awareness?", "follow": "FAMILY.F16", "why": "Neural gamma oscillations and phase-locking are candidate mechanisms for conscious binding" },

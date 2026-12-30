@@ -9,17 +9,52 @@
     {
       "name": "Partition Function",
       "formula": "Z = Σᵢ e^(-Eᵢ/kT)",
-      "why": "Sum over all microstates weighted by Boltzmann factor — all thermodynamics derives from Z"
+      "why": "Sum over all microstates weighted by Boltzmann factor — all thermodynamics derives from Z",
+      "rate_form": "d(ln Z)/dt = -⟨E⟩ d(1/kT)/dt, while the levels stay fixed",
+      "environment": [
+        {"name": "Z", "what": "weighted number of reachable states", "unit": "1"},
+        {"name": "Eᵢ", "what": "energy of state i", "unit": "J"},
+        {"name": "k", "what": "Boltzmann constant", "unit": "J/K"},
+        {"name": "T", "what": "temperature", "unit": "K"}
+      ],
+      "zones": {"safe": "Balance with a bath at T.", "breaks": "Systems driven or still settling. Pure gravity has no finite Z."},
+      "units_check": "Ei ~ k*T"
     },
     {
       "name": "Boltzmann Distribution",
       "formula": "P(E) = (1/Z)e^(-E/kT)",
-      "why": "Probability of microstate at energy E in thermal equilibrium: exponential suppression with energy"
+      "why": "Probability of microstate at energy E in thermal equilibrium: exponential suppression with energy",
+      "rate_form": "dPᵢ/dt = Σⱼ (Wⱼᵢ Pⱼ - Wᵢⱼ Pᵢ), which settles there when Wᵢⱼ/Wⱼᵢ = e^(-(Eⱼ-Eᵢ)/kT)",
+      "environment": [
+        {"name": "P(E)", "what": "chance of one given state with energy E", "unit": "1"},
+        {"name": "Z", "what": "partition function", "unit": "1"},
+        {"name": "E", "what": "energy", "unit": "J"},
+        {"name": "k", "what": "Boltzmann constant", "unit": "J/K"},
+        {"name": "T", "what": "temperature", "unit": "K"}
+      ],
+      "zones": {"safe": "Balance with a bath at T.", "breaks": "For the chance of an energy, multiply by how many states share it. Crowded electrons or photons need quantum counting."},
+      "units_check": "E ~ k*T"
     },
     {
       "name": "Fluctuation-Dissipation Theorem",
       "formula": "⟨A(t)B(0)⟩ = kT χ_AB(ω)",
-      "why": "Equilibrium fluctuations determine linear response: every dissipative process has corresponding noise"
+      "why": "Equilibrium fluctuations determine linear response: every dissipative process has corresponding noise",
+      "relation": "S(ω) = (2kT/ω) χ''(ω); in total ⟨x²⟩ = kT χ(0)",
+      "rate_form": "S(ω) = ∫ ⟨x(t)x(0)⟩ e^(iωt) dt links the motion in time to the spectrum",
+      "environment": [
+        {"name": "S(ω)", "what": "strength of the natural jitter of x at ω", "unit": "m^2*s"},
+        {"name": "χ''(ω)", "what": "lagging part of the response of x to a push", "unit": "m/N"},
+        {"name": "k", "what": "Boltzmann constant", "unit": "J/K"},
+        {"name": "T", "what": "temperature", "unit": "K"},
+        {"name": "ω", "what": "angular frequency", "unit": "rad/s"},
+        {"name": "⟨x²⟩", "what": "mean squared jitter", "unit": "m^2"},
+        {"name": "χ(0)", "what": "response to a steady push", "unit": "m/N"}
+      ],
+      "zones": {"safe": "At balance, for small pushes, with ħω far below kT.", "breaks": "Driven, ageing or living systems. At high frequency kT is replaced by (ħω/2) coth(ħω/2kT)."},
+      "units_check": "Sω ~ k*T/ω*χppω ~ x2/ω ~ k*T*χ0/ω",
+      "correction": {"date": "2026-12-29", "note": "The formula sets a function of time equal to a function of frequency. The relation keeps each on its own side: one line per frequency, one for the total.", "source": "https://en.wikipedia.org/wiki/Fluctuation%E2%80%93dissipation_theorem"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Conventions: S(ω) is the two-sided angular-frequency spectrum of a centered x (zero mean), with a conjugate force, in classical equilibrium. Integrating S(ω)/(2π) and using χ(0) = (2/π) ∫₀^∞ χ''(ω)/ω dω gives ⟨x²⟩ = k T χ(0) under a causal, decaying response. A one-sided spectrum doubles the positive-frequency side, and a nonzero mean adds a DC term. A Fourier transform of a correlation does not by itself imply a response. The units check omits force normalization and now uses distinct environment keys for χ''(ω)."}],
+      "superseded": [{"date": "2026-12-30", "field": "units_check", "text": "Sω ~ k*T/ω*χω ~ x2/ω ~ k*T*χ0/ω"}]
     }
   ],
   "resonates_with": ["FAMILY.F05", "FAMILY.F17", "PRINCIPLE.P10", "PRINCIPLE.P02"],
@@ -29,7 +64,18 @@
   "fourth_equation": {
     "name": "Heat Capacity",
     "formula": "C_V = (∂U/∂T)_V = k β² ⟨(ΔE)²⟩",
-    "why": "Heat capacity equals energy fluctuations — the fluctuation-response theorem in action; bigger fluctuations mean more capacity to store thermal energy"
+    "why": "Heat capacity equals energy fluctuations — the fluctuation-response theorem in action; bigger fluctuations mean more capacity to store thermal energy",
+    "rate_form": "dU/dt = C_V dT/dt, at fixed volume",
+    "environment": [
+      {"name": "C_V", "what": "heat per degree at fixed volume", "unit": "J/K"},
+      {"name": "U", "what": "internal energy", "unit": "J"},
+      {"name": "T", "what": "temperature", "unit": "K"},
+      {"name": "k", "what": "Boltzmann constant", "unit": "J/K"},
+      {"name": "β", "what": "1/(kT)", "unit": "1/J"},
+      {"name": "ΔE", "what": "energy jitter around the mean", "unit": "J"}
+    ],
+    "zones": {"safe": "Balance at fixed volume with a bath at T.", "breaks": "A system cut off from any bath, or right at a first-order transition."},
+    "units_check": "C_V ~ U/T ~ k*β**2*ΔE**2"
   },
   "explore_paths": [
     { "question": "Why does averaging over microscopic randomness give exact macroscopic laws?", "follow": "PRINCIPLE.P05", "why": "Statistical mechanics is the mechanism behind thermodynamic emergence — F19 is how P05 works quantitatively for physical systems" },

@@ -9,17 +9,59 @@
     {
       "name": "Integrated Information (Φ)",
       "formula": "Φ = min I(X₁^past; X₂^present|X₃^past)",
-      "why": "Measures irreducibility of a system's causal architecture — more Φ, more conscious"
+      "why": "Measures irreducibility of a system's causal architecture — more Φ, more conscious",
+      "relation": "Φ(x₁) = D_KL[ p(X₀→x₁) ‖ ∏_(k in MIP) p(M^k₀→μ^k₁) ], the 2008 version",
+      "rate_form": null,
+      "rate_note": "none is given in the theory. It scores one state at a time.",
+      "environment": [
+        {"name": "Φ", "what": "information the whole has beyond its parts", "unit": "bit"},
+        {"name": "X₀", "what": "possible earlier states", "unit": "1"},
+        {"name": "x₁", "what": "the state it is in now", "unit": "1"},
+        {"name": "M^k", "what": "part k of the system", "unit": "1"},
+        {"name": "MIP", "what": "the split into parts that loses least", "unit": "1"}
+      ],
+      "zones": {"safe": "Small systems whose every cause and effect is known.", "breaks": "Real brains: the number of splits grows too fast to compute. Later versions of the theory define Φ differently and give other values."},
+      "units_check": null,
+      "units_note": "a pure number, in bits",
+      "correction": {"date": "2026-12-29", "note": "The formula is a shorthand, not the published definition. The relation is the 2008 one. \"More Φ, more conscious\" is what the theory claims. It is not established.", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2386970/"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Version and partition: the relation is the 2008 IIT version of Φ for a specified cause-effect repertoire and the minimum-information partition (MIP); later versions define Φ differently. State the intervention distribution and the partition along with the causal links. Φ is the KL divergence from the joint repertoire to the product repertoire, not conditional mutual information alone; reversing the KL is unsafe (a diagonal binary joint against a uniform product gives 1 bit forward and infinite reverse). No rate form or units check is given, and no consciousness calibration is established."}]
     },
     {
       "name": "Free Energy Principle",
       "formula": "F = ⟨-ln P(s,ψ|m)⟩_Q(ψ|μ)",
-      "why": "Perception and action minimize surprise: the brain as a Bayesian prediction machine"
+      "why": "Perception and action minimize surprise: the brain as a Bayesian prediction machine",
+      "relation": "F = ⟨ln q(ψ|μ) - ln p(s,ψ|m)⟩_q = -ln p(s|m) + D_KL[q(ψ|μ) ‖ p(ψ|s,m)]",
+      "rate_form": "dμ/dt = -κ ∂F/∂μ, one common way to carry it out",
+      "environment": [
+        {"name": "F", "what": "variational free energy, an upper bound on surprise", "unit": "nat"},
+        {"name": "q(ψ|μ)", "what": "the system's guess about causes", "unit": "1"},
+        {"name": "p(s,ψ|m)", "what": "its model of signals and causes", "unit": "1"},
+        {"name": "s", "what": "what is sensed", "unit": "1"},
+        {"name": "ψ", "what": "hidden causes", "unit": "1"},
+        {"name": "μ", "what": "internal state that carries the guess", "unit": "1"},
+        {"name": "κ", "what": "how fast it adjusts", "unit": "1/s"}
+      ],
+      "zones": {"safe": "A stated model m and a stated family of guesses q.", "breaks": "As a test of brains: without a stated model nearly any behaviour fits. It is not the thermodynamic free energy."},
+      "units_check": null,
+      "units_note": "nats only; F here is not in joules",
+      "correction": {"date": "2026-12-29", "note": "The formula leaves out the entropy term, ⟨ln q⟩. Without it F is not a bound on surprise.", "source": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Conditions: dμ/dt = −κ ∂F/∂μ decreases F only when κ > 0, sensory data are fixed, and F is differentiable; the rate form operationalizes minimization and does not derive the identity. The KL identity requires matching support and a consistent reference measure; q equal to the posterior gives equality. With two equiprobable states, the missing ⟨ln q⟩ term changes F by ln 2. The formula line is left as written; the relation includes the entropy term."}]
     },
     {
       "name": "Phase-Locking Value",
       "formula": "PLV = |⟨e^(i(θ₁(t)-θ₂(t)))⟩|",
-      "why": "Measures inter-region neural coherence — synchrony as a binding mechanism for consciousness"
+      "why": "Measures inter-region neural coherence — synchrony as a binding mechanism for consciousness",
+      "rate_form": "d(θ₁ - θ₂)/dt = Δω - K sin(θ₁ - θ₂), for two coupled oscillators; they lock when K ≥ |Δω|",
+      "environment": [
+        {"name": "PLV", "what": "0 no fixed relation, 1 perfect locking", "unit": "1"},
+        {"name": "θ₁(t)", "what": "phase of signal 1", "unit": "rad"},
+        {"name": "θ₂(t)", "what": "phase of signal 2", "unit": "rad"},
+        {"name": "Δω", "what": "difference of natural frequencies", "unit": "rad/s"},
+        {"name": "K", "what": "coupling", "unit": "rad/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Narrow-band signals and many trials or cycles.", "breaks": "Two sensors that pick up the same source look locked. Few trials push it up. Locking alone does not show awareness."},
+      "units_check": "θ1t/t ~ Δω ~ K"
     }
   ],
   "resonates_with": ["FAMILY.F06", "FAMILY.F01", "FAMILY.F03", "PRINCIPLE.P05", "PRINCIPLE.P12"],
@@ -29,7 +71,18 @@
   "fourth_equation": {
     "name": "Global Workspace Broadcasting",
     "formula": "Attention(x) = Σᵢ wᵢ activation(xᵢ)",
-    "why": "Weighted broadcasting of attended content to all cognitive modules — the global workspace architecture that makes information consciously available"
+    "why": "Weighted broadcasting of attended content to all cognitive modules — the global workspace architecture that makes information consciously available",
+    "rate_form": null,
+    "rate_note": "none is recorded for this form. Published models use networks of spiking or rate neurons.",
+    "environment": [
+      {"name": "Attention(x)", "what": "strength of the broadcast", "unit": "1"},
+      {"name": "wᵢ", "what": "weight of input i", "unit": "1"},
+      {"name": "activation(xᵢ)", "what": "activity of input i", "unit": "1"}
+    ],
+    "zones": {"safe": "As a sketch of selection.", "breaks": "As a model of the workspace. The theory needs a sudden, self-sustaining ignition, which a weighted sum cannot make."},
+    "units_check": null,
+    "units_note": "weights and activities are pure numbers here",
+    "correction": {"date": "2026-12-29", "note": "This is a plain weighted sum, close to machine attention. It is a sketch, not the equation of global workspace theory."}
   },
   "explore_paths": [
     { "question": "What is the relationship between information integration and consciousness?", "follow": "FAMILY.F03", "why": "Φ is an information-theoretic measure — F03 provides the mathematical language for the most rigorous current theory of consciousness" },

@@ -9,17 +9,51 @@
     {
       "name": "Wave-Particle Duality",
       "formula": "E = hf; p = h/λ",
-      "why": "Particle energy tied to wave frequency; particle momentum to wave wavelength — neither description alone is sufficient"
+      "why": "Particle energy tied to wave frequency; particle momentum to wave wavelength — neither description alone is sufficient",
+      "rate_form": "iħ ∂ψ/∂t = Eψ and -iħ∇ψ = pψ for a plane wave",
+      "environment": [
+        {"name": "E", "what": "energy", "unit": "J"},
+        {"name": "h", "what": "Planck constant", "unit": "J*s"},
+        {"name": "f", "what": "frequency", "unit": "Hz"},
+        {"name": "p", "what": "momentum", "unit": "kg*m/s"},
+        {"name": "λ", "what": "wavelength", "unit": "m"}
+      ],
+      "zones": {"safe": "One quantum with a well-defined frequency and wavelength.", "breaks": "A short pulse has a spread of both. For particles with mass, fλ is not the particle's speed."},
+      "units_check": "E ~ h*f ~ p*λ*f"
     },
     {
       "name": "Position-Momentum Duality",
       "formula": "Δx Δp ≥ ℏ/2",
-      "why": "Heisenberg uncertainty as duality: tighter position means broader momentum spread, and vice versa"
+      "why": "Heisenberg uncertainty as duality: tighter position means broader momentum spread, and vice versa",
+      "rate_form": "d(Δx²)/dt = (1/m)⟨xp + px⟩ - (2/m)⟨x⟩⟨p⟩, for a free particle",
+      "environment": [
+        {"name": "Δx", "what": "spread in position", "unit": "m"},
+        {"name": "Δp", "what": "spread in momentum", "unit": "kg*m/s"},
+        {"name": "ħ", "what": "reduced Planck constant", "unit": "J*s"},
+        {"name": "m", "what": "mass", "unit": "kg"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Spreads taken over many identical preparations, along the same axis.", "breaks": "It says nothing about one single reading. Different axes do not limit each other."},
+      "units_check": "Δx*Δp ~ ħ ~ m*Δx**2/t"
     },
     {
       "name": "Electric-Magnetic Duality",
-      "formula": "E → B; B → -E (in vacuum)",
-      "why": "Maxwell's equations are symmetric under swapping E and B — same physics, dual description"
+      "formula": "E → cB; B → -E/c (source-free vacuum, SI)",
+      "why": "Maxwell's equations are symmetric under swapping E and B — same physics, dual description",
+      "relation": "E → cB; cB → -E",
+      "rate_form": "∂E/∂t = c²∇×B; ∂B/∂t = -∇×E",
+      "environment": [
+        {"name": "E", "what": "electric field", "unit": "V/m"},
+        {"name": "B", "what": "magnetic field", "unit": "T"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "L", "what": "length over which the fields change", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Empty space with no charges or currents.", "breaks": "Next to charges or currents, since no magnetic charge has been found."},
+      "units_check": "E ~ c*B ~ L*B/t",
+      "correction": {"date": "2026-12-29", "note": "E and B have different units in SI, so the swap needs c. As written it holds in units where c = 1."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "In SI the duality of source-free vacuum Maxwell equations is E → cB and B → −E/c (equivalently (E, cB) rotates). The old formula E → B; B → −E holds only when c = 1; the relation above is the scaled form. The units check covers E ~ cB and E ~ L B/t."}],
+      "superseded": [{"date": "2026-12-30", "field": "formula", "text": "E → B; B → -E (in vacuum)"}]
     }
   ],
   "resonates_with": ["PRINCIPLE.P10", "PRINCIPLE.P01", "FAMILY.F03", "FAMILY.F10"],
@@ -28,7 +62,17 @@
   "fourth_equation": {
     "name": "Time-Energy Duality",
     "formula": "Δt ΔE ≥ ℏ/2",
-    "why": "Time and energy are complementary: short-lived states have large energy uncertainty; a perfectly monochromatic wave (definite energy) must last forever (infinite time)"
+    "why": "Time and energy are complementary: short-lived states have large energy uncertainty; a perfectly monochromatic wave (definite energy) must last forever (infinite time)",
+    "rate_form": "|d⟨A⟩/dt| ≤ 2ΔA ΔE/ħ",
+    "environment": [
+      {"name": "Δt", "what": "ΔA/|d⟨A⟩/dt|, the time for some measured quantity A to change by its own spread", "unit": "s"},
+      {"name": "ΔE", "what": "spread in energy", "unit": "J"},
+      {"name": "ħ", "what": "reduced Planck constant", "unit": "J*s"}
+    ],
+    "zones": {"safe": "Δt read that way, for a system whose energy law does not change with time.", "breaks": "Read as clock error, or as leave to borrow energy. Time is not a measured quantity of the system here."},
+    "units_check": "Δt*ΔE ~ ħ",
+    "correction": {"date": "2026-12-29", "note": "Δt is not a spread like Δx. It needs its own definition, given here by Mandelstam and Tamm.", "source": "https://arxiv.org/html/2401.07634"},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Conditions: the relation is the Mandelstam–Tamm bound for an observable A with no explicit time dependence, Δt = ΔA / |d⟨A⟩/dt|, and holds only where d⟨A⟩/dt is nonzero. For A = tI the unrestricted rate |d⟨A⟩/dt| ≤ 2 ΔA ΔE/ħ fails even with constant H; that case gives no bound. The energy–time relation is not a clock-error or energy-borrowing statement. The units check omits rate terms."}]
   },
   "explore_paths": [
     { "question": "Are there dualities in string theory that suggest all physical theories are dual to each other?", "follow": "PRINCIPLE.P12", "why": "S-duality, T-duality, and AdS/CFT are string theory dualities suggesting different-looking theories are secretly the same — the ultimate expression of P04 in P12" },

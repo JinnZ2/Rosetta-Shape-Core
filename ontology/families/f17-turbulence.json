@@ -9,17 +9,55 @@
     {
       "name": "Lorenz Attractor",
       "formula": "x' = σ(y - x); y' = x(ρ - z) - y; z' = xy - βz",
-      "why": "Archetypical strange attractor: bounded, non-periodic, sensitive to initial conditions"
+      "why": "Archetypical strange attractor: bounded, non-periodic, sensitive to initial conditions",
+      "rate_form": "dx/dt = σ(y - x); dy/dt = x(ρ - z) - y; dz/dt = xy - βz",
+      "environment": [
+        {"name": "x", "what": "strength of the rolling motion", "unit": "1"},
+        {"name": "y", "what": "temperature difference between rising and falling flow", "unit": "1"},
+        {"name": "z", "what": "bend of the temperature profile", "unit": "1"},
+        {"name": "σ", "what": "Prandtl number", "unit": "1"},
+        {"name": "ρ", "what": "heating over its critical value", "unit": "1"},
+        {"name": "β", "what": "shape of the cell", "unit": "1"}
+      ],
+      "zones": {"safe": "As a model system; as real convection only just above onset.", "breaks": "Real weather. The chaotic pattern shows only for some values, such as σ = 10, ρ = 28, β = 8/3."},
+      "units_check": null,
+      "units_note": "scaled so that every quantity, time too, is a pure number"
     },
     {
       "name": "Kolmogorov Turbulence Scaling",
       "formula": "E(k) ∝ k^(-5/3)",
-      "why": "Energy spectrum of fully developed turbulence: universal regardless of fluid or forcing scale"
+      "why": "Energy spectrum of fully developed turbulence: universal regardless of fluid or forcing scale",
+      "relation": "E(k) = C ε^(2/3) k^(-5/3)",
+      "rate_form": "∂E/∂t = -∂Π/∂k - 2νk²E, with no stirring",
+      "environment": [
+        {"name": "E(k)", "what": "kinetic energy per mass and wavenumber", "unit": "m^3/s^2"},
+        {"name": "ε", "what": "energy passed down per mass and time", "unit": "m^2/s^3"},
+        {"name": "k", "what": "wavenumber", "unit": "1/m"},
+        {"name": "C", "what": "constant, about 1.5 by experiment", "unit": "1"},
+        {"name": "ν", "what": "kinematic viscosity", "unit": "m^2/s"},
+        {"name": "Π", "what": "energy flux through k", "unit": "m^2/s^3"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Sizes far below the stirring and far above the viscous scale, at high Reynolds number.", "breaks": "Near walls, with strong rotation or layering, in two dimensions. Bursts shift the higher moments."},
+      "units_check": "Ek ~ C*ε**(2/3)*k**(-5/3) ~ t*Π/k ~ t*ν*k**2*Ek"
     },
     {
       "name": "Feigenbaum Constants",
       "formula": "δ ≈ 4.669; α ≈ 2.5029",
-      "why": "Universal ratios governing period-doubling route to chaos — same for any smooth 1D map"
+      "why": "Universal ratios governing period-doubling route to chaos — same for any smooth 1D map",
+      "relation": "δ = lim (rₙ₋₁ - rₙ₋₂)/(rₙ - rₙ₋₁) ≈ 4.669; |α| = lim |dₙ/dₙ₊₁| ≈ 2.503, for maps such as x_next = r x(1 - x)",
+      "rate_form": null,
+      "rate_note": "the map moves in steps, not in continuous time.",
+      "environment": [
+        {"name": "rₙ", "what": "setting where the cycle doubles for the nth time", "unit": "1"},
+        {"name": "dₙ", "what": "width of the doubled cycle nearest the peak", "unit": "1"},
+        {"name": "δ", "what": "limit ratio of the spacings", "unit": "1"},
+        {"name": "α", "what": "limit ratio of the widths", "unit": "1"}
+      ],
+      "zones": {"safe": "Smooth maps with one rounded, parabola-shaped peak.", "breaks": "A flatter or sharper peak gives other numbers. It says nothing about other routes to chaos."},
+      "units_check": null,
+      "units_note": "pure numbers",
+      "correction": {"date": "2026-12-29", "note": "\"Same for any smooth 1D map\" is too wide. The peak has to be parabola-shaped."}
     }
   ],
   "resonates_with": ["FAMILY.F02", "FAMILY.F17", "FAMILY.F19", "PRINCIPLE.P10", "PRINCIPLE.P05"],
@@ -29,8 +67,38 @@
   "fourth_equation": {
     "name": "Navier-Stokes in Chaotic Regime",
     "formula": "∂u/∂t + (u·∇)u = -∇p + ν∇²u + f",
-    "why": "The same fluid equation as F02, but at Re >> 1 where inertia overwhelms viscosity — the nonlinear term (u·∇)u is what generates the fractal cascade"
+    "why": "The same fluid equation as F02, but at Re >> 1 where inertia overwhelms viscosity — the nonlinear term (u·∇)u is what generates the fractal cascade",
+    "rate_form": "∂u/∂t = -(u·∇)u - ∇p + ν∇²u + f, with ∇·u = 0",
+    "environment": [
+      {"name": "u", "what": "velocity", "unit": "m/s"},
+      {"name": "p", "what": "pressure divided by density", "unit": "m^2/s^2"},
+      {"name": "ν", "what": "kinematic viscosity", "unit": "m^2/s"},
+      {"name": "f", "what": "outside force per mass", "unit": "N/kg"},
+      {"name": "L", "what": "length over which the flow changes", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Constant density, high Reynolds number.", "breaks": "Same limits as in FAMILY.F02. Whether smooth 3D solutions always exist is open."},
+    "units_check": "u/t ~ u*u/L ~ p/L ~ ν*u/L**2 ~ f",
+    "correction": {"date": "2026-12-29", "note": "Here p has to mean pressure divided by density. In FAMILY.F02 it is plain pressure, and the 1/ρ is written out."}
   },
+  "added_equations": [
+    {
+      "name": "Lyapunov Growth",
+      "relation": "|δ(t)| ≈ |δ₀| e^(λt); horizon ≈ (1/λ) ln(Δ/|δ₀|)",
+      "why": "The core insight names the Lyapunov horizon; no equation gave it",
+      "added": "2026-12-29",
+      "rate_form": "dδ/dt = λδ",
+      "environment": [
+        {"name": "δ(t)", "what": "gap between two nearby starts", "unit": "X"},
+        {"name": "δ₀", "what": "gap at the start", "unit": "X"},
+        {"name": "λ", "what": "largest Lyapunov exponent", "unit": "1/s"},
+        {"name": "t", "what": "time", "unit": "s"},
+        {"name": "Δ", "what": "largest error you can accept", "unit": "X"}
+      ],
+      "zones": {"safe": "While the gap is still small compared with the whole pattern.", "breaks": "Later the gap stops growing, because the pattern is bounded."},
+      "units_check": "δt ~ δ0 ~ Δ ~ δt/(λ*t)"
+    }
+  ],
   "explore_paths": [
     { "question": "Is turbulence fundamentally different from order, or just order at a different scale?", "follow": "FAMILY.F01", "why": "Kolmogorov showed turbulence has statistical regularity — the -5/3 energy spectrum is universal; turbulence is chaotic but not structureless; F01 lives inside F17" },
     { "question": "What is the mathematical nature of chaotic attractors?", "follow": "FAMILY.F20", "why": "Strange attractors have fractal dimension — they are topological objects that live in the intersection of F17 and F20 (topology)" },

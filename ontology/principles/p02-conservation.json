@@ -9,17 +9,42 @@
     {
       "name": "Energy Conservation",
       "formula": "dE/dt = 0 (closed system)",
-      "why": "Total energy is fixed in an isolated system — the most universal constraint in physics"
+      "why": "Total energy is fixed in an isolated system — the most universal constraint in physics",
+      "rate_form": "dE/dt = P_in, which is 0 when closed",
+      "environment": [
+        {"name": "E", "what": "total energy", "unit": "J"},
+        {"name": "P_in", "what": "power crossing the boundary", "unit": "W"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Nothing crosses the boundary and the laws do not change with time.", "breaks": "An open system. In an expanding universe there is no single total energy to hold fixed."},
+      "units_check": "E/t ~ P_in"
     },
     {
       "name": "Charge Conservation",
       "formula": "∂ρ/∂t + ∇·J = 0",
-      "why": "Continuity equation: charge cannot be created or destroyed, only moved — the current-density form"
+      "why": "Continuity equation: charge cannot be created or destroyed, only moved — the current-density form",
+      "rate_form": "∂ρ/∂t = -∇·J",
+      "environment": [
+        {"name": "ρ", "what": "charge density", "unit": "C/m^3"},
+        {"name": "J", "what": "current density", "unit": "A/m^2"},
+        {"name": "L", "what": "length over which J changes", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Always, as far as tested.", "breaks": "No break is known. If one of the two quantities leaves out bound charge, the count is short."},
+      "units_check": "ρ/t ~ J/L"
     },
     {
       "name": "Angular Momentum Conservation",
       "formula": "dL/dt = τ_external",
-      "why": "Changes only when external torque acts; explains gyroscopes, planetary orbits, and spinning dancers"
+      "why": "Changes only when external torque acts; explains gyroscopes, planetary orbits, and spinning dancers",
+      "rate_form": "dL/dt = τ_external",
+      "environment": [
+        {"name": "L", "what": "angular momentum about a chosen point", "unit": "kg*m^2/s"},
+        {"name": "τ_external", "what": "torque from outside about the same point", "unit": "N*m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "L and torque taken about one fixed point, or about the centre of mass.", "breaks": "About a point that is itself speeding up, an extra term appears."},
+      "units_check": "L/t ~ τ_external"
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P07", "FAMILY.F02", "FAMILY.F05", "FAMILY.F19"],
@@ -28,7 +53,15 @@
   "fourth_equation": {
     "name": "Momentum Conservation",
     "formula": "Σ pᵢ = constant",
-    "why": "Total momentum of an isolated system is unchanged — a direct consequence of spatial translation symmetry via Noether's theorem"
+    "why": "Total momentum of an isolated system is unchanged — a direct consequence of spatial translation symmetry via Noether's theorem",
+    "rate_form": "d(Σpᵢ)/dt = F_external, which is 0 when isolated",
+    "environment": [
+      {"name": "pᵢ", "what": "momentum of part i", "unit": "kg*m/s"},
+      {"name": "F_external", "what": "total force from outside", "unit": "N"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "No force from outside. The parts may push on each other in any way.", "breaks": "Any outside force. With moving charges the field carries momentum too and must be counted."},
+    "units_check": "pi/t ~ F_external"
   },
   "explore_paths": [
     { "question": "Where do conservation laws come from?", "follow": "PRINCIPLE.P01", "why": "Noether's theorem: every conservation law is the shadow of a symmetry. P02 and P01 are inseparable — understanding one requires the other" },

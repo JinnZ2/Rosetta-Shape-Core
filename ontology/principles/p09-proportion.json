@@ -9,17 +9,50 @@
     {
       "name": "Golden Ratio",
       "formula": "φ = (1 + √5)/2 ≈ 1.618",
-      "why": "Self-similar proportion: φ² = φ + 1; appears in phyllotaxis, Fibonacci sequences, Platonic solids"
+      "why": "Self-similar proportion: φ² = φ + 1; appears in phyllotaxis, Fibonacci sequences, Platonic solids",
+      "relation": "φ² = φ + 1; φ = (1 + √5)/2 = lim F_(n+1)/F_n",
+      "rate_form": null,
+      "rate_note": "a fixed number. The Fibonacci step x_next = 1 + 1/x moves toward it.",
+      "environment": [
+        {"name": "φ", "what": "the ratio", "unit": "1"},
+        {"name": "F_n", "what": "Fibonacci number n", "unit": "1"}
+      ],
+      "zones": {"safe": "An exact number. It is in the icosahedron and dodecahedron, not in the other three Platonic solids.", "breaks": "As a claim about shells, faces or old buildings, where measured ratios often differ. In plants it is common, not universal."},
+      "units_check": null,
+      "units_note": "a pure number"
     },
     {
       "name": "Fine Structure Constant",
       "formula": "α = e²/(4πε₀ℏc) ≈ 1/137",
-      "why": "Dimensionless coupling strength of electromagnetism — if it were slightly different, atoms could not exist"
+      "why": "Dimensionless coupling strength of electromagnetism — if it were slightly different, atoms could not exist",
+      "rate_form": "dα/d(ln μ) = 2α²/(3π), for the electron's part alone: it changes with energy, not with time",
+      "environment": [
+        {"name": "α", "what": "coupling strength", "unit": "1"},
+        {"name": "e", "what": "elementary charge", "unit": "C"},
+        {"name": "ε₀", "what": "permittivity of vacuum", "unit": "F/m"},
+        {"name": "ħ", "what": "reduced Planck constant", "unit": "J*s"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "μ", "what": "energy at which you look", "unit": "eV"}
+      ],
+      "zones": {"safe": "Low energy, where 1/α is about 137.036.", "breaks": "At higher energy it is stronger, about 1/128 near the Z boson's mass."},
+      "units_check": "α ~ e**2/(ε0*ħ*c)",
+      "correction": {"date": "2026-12-29", "note": "\"Slightly different, atoms could not exist\" is too strong. A slightly different α shifts sizes and energies; atoms still form."}
     },
     {
       "name": "Harmonic Series",
       "formula": "f_n = nf₁ (n = 1, 2, 3…)",
-      "why": "Integer multiples of fundamental: the mathematical basis of musical consonance and spectral lines"
+      "why": "Integer multiples of fundamental: the mathematical basis of musical consonance and spectral lines",
+      "rate_form": "∂²y/∂t² = v² ∂²y/∂x² with fixed ends gives these frequencies",
+      "environment": [
+        {"name": "f_n", "what": "frequency of harmonic n", "unit": "Hz"},
+        {"name": "f₁", "what": "lowest frequency", "unit": "Hz"},
+        {"name": "n", "what": "1, 2, 3 and up", "unit": "1"},
+        {"name": "v", "what": "wave speed", "unit": "m/s"},
+        {"name": "L", "what": "length of the string or pipe", "unit": "m"}
+      ],
+      "zones": {"safe": "An ideal string, or a pipe open at both ends: f₁ = v/2L.", "breaks": "Stiff strings run sharp. Drums and bells do not follow it. A pipe closed at one end has only odd n."},
+      "units_check": "f_n ~ f1 ~ v/L",
+      "correction": {"date": "2026-12-29", "note": "It is not the basis of atomic spectral lines. In hydrogen those follow 1/n₁² - 1/n₂²."}
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P09", "FAMILY.F01", "FAMILY.F09"],
@@ -28,8 +61,36 @@
   "fourth_equation": {
     "name": "Euler's Number",
     "formula": "e = lim_{n→∞} (1 + 1/n)^n ≈ 2.718",
-    "why": "The unique base of natural growth: the only function that is its own derivative; arises wherever growth is proportional to current size"
+    "why": "The unique base of natural growth: the only function that is its own derivative; arises wherever growth is proportional to current size",
+    "rate_form": "dy/dt = r y, so y = y₀ e^(rt)",
+    "environment": [
+      {"name": "e", "what": "the number", "unit": "1"},
+      {"name": "y", "what": "a quantity that grows in proportion to itself", "unit": "X"},
+      {"name": "r", "what": "growth rate", "unit": "1/s"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Growth at a steady rate.", "breaks": "Once food, space or money runs short, growth is no longer exponential."},
+    "units_check": "y/t ~ r*y",
+    "correction": {"date": "2026-12-29", "note": "\"The only function\" needs one more condition. Every C e^x is its own derivative; e^x is the one that equals 1 at x = 0."}
   },
+  "added_equations": [
+    {
+      "name": "Allometric Scaling",
+      "relation": "Y = Y₀ (M/M₀)^b",
+      "why": "How one measure keeps proportion to another across sizes; no equation covered it",
+      "added": "2026-12-29",
+      "rate_form": "(1/Y) dY/dt = b (1/M) dM/dt",
+      "environment": [
+        {"name": "Y", "what": "a trait, here resting power", "unit": "W"},
+        {"name": "M", "what": "body mass", "unit": "kg"},
+        {"name": "Y₀", "what": "value at the reference mass", "unit": "W"},
+        {"name": "M₀", "what": "reference mass", "unit": "kg"},
+        {"name": "b", "what": "exponent, found by measurement", "unit": "1"}
+      ],
+      "zones": {"safe": "Comparing many species over a wide range of sizes.", "breaks": "Within one species or one life the exponent differs. Whether b is 3/4 or 2/3 for animals is still argued."},
+      "units_check": "Y ~ Y0*M/M0"
+    }
+  ],
   "explore_paths": [
     { "question": "Why does φ appear in so many natural structures?", "follow": "FAMILY.F04", "why": "Phyllotaxis (sunflower spirals, pinecone patterns) uses Fibonacci numbers and φ because it optimizes packing — F04 (life) evolved to use the proportion that maximizes efficiency" },
     { "question": "Do dimensionless constants vary across space or time?", "follow": "FAMILY.F18", "why": "Varying alpha (fine structure constant) theories are testable via quasar spectra — F18 (relativity, cosmology) is where P09's constants might not be constant" },

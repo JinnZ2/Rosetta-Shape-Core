@@ -9,17 +9,43 @@
     {
       "name": "Gaussian Curvature",
       "formula": "K = κ₁κ₂",
-      "why": "Product of principal curvatures: intrinsic — survives bending without stretching"
+      "why": "Product of principal curvatures: intrinsic — survives bending without stretching",
+      "rate_form": "∂g/∂t = -2K g, Ricci flow on a surface with metric g: one way a shape can move, not a law of motion",
+      "environment": [
+        {"name": "K", "what": "curvature at a point", "unit": "1/m^2"},
+        {"name": "κ₁", "what": "largest bend at the point", "unit": "1/m"},
+        {"name": "κ₂", "what": "smallest bend at the point", "unit": "1/m"}
+      ],
+      "zones": {"safe": "A smooth surface.", "breaks": "At an edge or corner. A polyhedron keeps its curvature at the vertices, as missing angle."},
+      "units_check": "K ~ κ1*κ2"
     },
     {
       "name": "Gauss-Bonnet Theorem",
       "formula": "∫∫_M K dA + ∫_∂M κ_g ds = 2πχ(M)",
-      "why": "Total curvature of a surface equals 2π times its Euler characteristic — topology controls geometry"
+      "why": "Total curvature of a surface equals 2π times its Euler characteristic — topology controls geometry",
+      "rate_form": "dχ/dt = 0 while the surface bends without tearing or gluing",
+      "environment": [
+        {"name": "K", "what": "Gaussian curvature", "unit": "1/m^2"},
+        {"name": "A", "what": "area", "unit": "m^2"},
+        {"name": "κ_g", "what": "bend of the edge within the surface", "unit": "1/m"},
+        {"name": "s", "what": "length along the edge", "unit": "m"},
+        {"name": "χ(M)", "what": "Euler characteristic", "unit": "1"}
+      ],
+      "zones": {"safe": "A compact surface with a smooth edge, or none.", "breaks": "An edge with corners: add the turning angle at each one."},
+      "units_check": "K*A ~ κ_g*s ~ χM"
     },
     {
       "name": "Pythagorean Theorem",
       "formula": "a² + b² = c²",
-      "why": "Foundational: right triangles, distance, and the metric structure of flat space"
+      "why": "Foundational: right triangles, distance, and the metric structure of flat space",
+      "rate_form": "c dc/dt = a da/dt + b db/dt, while the angle stays right",
+      "environment": [
+        {"name": "a", "what": "one short side", "unit": "m"},
+        {"name": "b", "what": "the other short side", "unit": "m"},
+        {"name": "c", "what": "long side", "unit": "m"}
+      ],
+      "zones": {"safe": "Flat space, right angle.", "breaks": "Curved surfaces. On a sphere cos(c/R) = cos(a/R) cos(b/R)."},
+      "units_check": "a**2 ~ b**2 ~ c**2"
     }
   ],
   "resonates_with": ["FAMILY.F20", "FAMILY.F18", "PRINCIPLE.P01", "PRINCIPLE.P09"],
@@ -29,7 +55,20 @@
   "fourth_equation": {
     "name": "Parallel Postulate",
     "formula": "Through a point not on a line, exactly one parallel exists",
-    "why": "The one Euclidean axiom that can be replaced — doing so generates hyperbolic geometry (infinite parallels) or elliptic geometry (none), proving flat space is not logically necessary"
+    "why": "The one Euclidean axiom that can be replaced — doing so generates hyperbolic geometry (infinite parallels) or elliptic geometry (none), proving flat space is not logically necessary",
+    "relation": "α + β + γ - π = ∫_triangle K dA; flat space, K = 0, gives α + β + γ = π",
+    "rate_form": "d(α + β + γ)/dt = d/dt ∫K dA",
+    "environment": [
+      {"name": "α", "what": "first angle of a triangle", "unit": "rad"},
+      {"name": "β", "what": "second angle", "unit": "rad"},
+      {"name": "γ", "what": "third angle", "unit": "rad"},
+      {"name": "K", "what": "curvature of the surface", "unit": "1/m^2"},
+      {"name": "A", "what": "area of the triangle", "unit": "m^2"}
+    ],
+    "zones": {"safe": "K = 0, flat space: the sum is π and exactly one parallel exists.", "breaks": "K above zero, no parallels, sum over π. K below zero, many parallels, sum under π."},
+    "units_check": "α ~ β ~ γ ~ K*A",
+    "correction": {"date": "2026-12-29", "note": "The formula is a sentence. The angle sum of a triangle says the same thing as an equation, given Euclid's other axioms."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Scope: the angle-excess relation holds for a geodesic triangle that bounds a disk. It states the neutral-geometry assumption: local flatness alone does not specify the global Euclidean plane; removing the origin from the Euclidean plane leaves the maximal vertical and horizontal geodesics through (0,1) missing the punctured x-axis. Euclid's parallel postulate is not the only axiom whose replacement changes the geometry; the correction is to the exclusivity of 'the one axiom', not to the angle-sum equation. The units check covers angles and curvature-area, while the rate form loses the integration constant."}]
   },
   "explore_paths": [
     { "question": "What happens to geometry at quantum and cosmological scales?", "follow": "FAMILY.F18", "why": "General relativity shows geometry is dynamical — mass curves spacetime; F18 is F09 made physical and dynamic" },

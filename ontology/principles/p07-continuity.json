@@ -9,17 +9,46 @@
     {
       "name": "Continuity Equation",
       "formula": "∂ρ/∂t + ∇·(ρv) = 0",
-      "why": "Local conservation: density changes only when flow diverges or converges — no teleportation of substance"
+      "why": "Local conservation: density changes only when flow diverges or converges — no teleportation of substance",
+      "rate_form": "∂ρ/∂t = -∇·(ρv)",
+      "environment": [
+        {"name": "ρ", "what": "density", "unit": "kg/m^3"},
+        {"name": "v", "what": "velocity", "unit": "m/s"},
+        {"name": "L", "what": "length over which ρv changes", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Matter as a smooth substance, with nothing made or used up inside.", "breaks": "Reactions or other sources add a term on the right."},
+      "units_check": "ρ/t ~ ρ*v/L"
     },
     {
       "name": "Kirchhoff's Current Law",
       "formula": "Σ I_in = Σ I_out",
-      "why": "Current cannot accumulate at a node: the circuit form of continuity"
+      "why": "Current cannot accumulate at a node: the circuit form of continuity",
+      "rate_form": "dq/dt = Σ I_in - Σ I_out, which is 0 when nothing builds up",
+      "environment": [
+        {"name": "I_in", "what": "current into the node", "unit": "A"},
+        {"name": "I_out", "what": "current out of the node", "unit": "A"},
+        {"name": "q", "what": "charge held at the node", "unit": "C"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A circuit small compared with the wavelength of its signals.", "breaks": "Antennas, long lines at high frequency, or a node that can charge up."},
+      "units_check": "I_in ~ I_out ~ q/t"
     },
     {
       "name": "Cauchy Continuity",
       "formula": "lim_{x→a} f(x) = f(a)",
-      "why": "Mathematical continuity: the function matches its limit — no jumps, no gaps"
+      "why": "Mathematical continuity: the function matches its limit — no jumps, no gaps",
+      "rate_form": null,
+      "rate_note": "it is a statement about closeness. A function of time that has a rate at a moment is continuous there.",
+      "environment": [
+        {"name": "f", "what": "function", "unit": "X"},
+        {"name": "a", "what": "the point", "unit": "1"},
+        {"name": "x", "what": "a nearby point", "unit": "1"},
+        {"name": "ε", "what": "allowed error in f", "unit": "X"},
+        {"name": "δ", "what": "how near x must be", "unit": "1"}
+      ],
+      "zones": {"safe": "f is defined at a and around it.", "breaks": "At a jump. Continuous does not mean smooth: some continuous functions have no slope anywhere."},
+      "units_check": "f ~ ε"
     }
   ],
   "resonates_with": ["PRINCIPLE.P02", "PRINCIPLE.P07", "FAMILY.F02", "FAMILY.F11"],
@@ -28,7 +57,18 @@
   "fourth_equation": {
     "name": "Gauge Continuity",
     "formula": "∂_μ A^μ = 0 (Lorenz gauge)",
-    "why": "Gauge fixing condition that ensures smooth, consistent electromagnetic potentials — continuity extended to field theories as a mathematical consistency requirement"
+    "why": "Gauge fixing condition that ensures smooth, consistent electromagnetic potentials — continuity extended to field theories as a mathematical consistency requirement",
+    "rate_form": "∂φ/∂t = -c²∇·A",
+    "environment": [
+      {"name": "A^μ", "what": "four-potential, (φ/c, A)", "unit": "V*s/m"},
+      {"name": "φ", "what": "electric potential", "unit": "V"},
+      {"name": "A", "what": "magnetic potential", "unit": "V*s/m"},
+      {"name": "c", "what": "speed of light", "unit": "m/s"},
+      {"name": "L", "what": "length over which A changes", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "A choice you may always make in electromagnetism.", "breaks": "It is not a law of nature. Other choices, such as ∇·A = 0, give the same fields. Some freedom is still left."},
+    "units_check": "φ/t ~ c**2*A/L"
   },
   "explore_paths": [
     { "question": "Is continuity a physical fact or a mathematical idealization?", "follow": "FAMILY.F09", "why": "F09 (geometry) at quantum scales asks whether spacetime is continuous or discrete — P07 might be an emergent property of a fundamentally discrete substrate" },

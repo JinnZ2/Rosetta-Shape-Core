@@ -9,17 +9,54 @@
     {
       "name": "Lorentz Invariance",
       "formula": "s² = -c²t² + x² + y² + z² (invariant)",
-      "why": "The spacetime interval is the same for all inertial observers — the only observer-independent quantity"
+      "why": "The spacetime interval is the same for all inertial observers — the only observer-independent quantity",
+      "rate_form": "(dτ/dt)² = 1 - v²/c², where ds² = -c²dτ²",
+      "environment": [
+        {"name": "s", "what": "interval", "unit": "m"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "t", "what": "time between events", "unit": "s"},
+        {"name": "x", "what": "distance in x", "unit": "m"},
+        {"name": "y", "what": "distance in y", "unit": "m"},
+        {"name": "z", "what": "distance in z", "unit": "m"}
+      ],
+      "zones": {"safe": "Inertial frames in flat spacetime that share one origin.", "breaks": "Large regions with gravity, where only the small step ds² keeps this role."},
+      "units_check": "s**2 ~ c**2*t**2 ~ x**2 ~ y**2 ~ z**2",
+      "correction": {"date": "2026-12-29", "note": "It is not the only quantity all observers agree on. Rest mass, electric charge and c are others."}
     },
     {
       "name": "Equivalence Principle",
       "formula": "Gravitation ≡ Acceleration",
-      "why": "Gravity and inertia are locally identical — the foundational insight of general relativity"
+      "why": "Gravity and inertia are locally identical — the foundational insight of general relativity",
+      "relation": "m_i a = m_g g with m_i = m_g, so a = g for every test body in one common field with no other force; with support F = -m_g g the acceleration is zero",
+      "rate_form": "d²x/dt² = (m_g/m_i) g = g",
+      "environment": [
+        {"name": "m_i", "what": "inertial mass", "unit": "kg"},
+        {"name": "m_g", "what": "gravitational mass", "unit": "kg"},
+        {"name": "a", "what": "acceleration", "unit": "m/s^2"},
+        {"name": "g", "what": "local gravity", "unit": "m/s^2"}
+      ],
+      "zones": {"safe": "A room small enough, for a time short enough, that tides do not show.", "breaks": "Over larger distances: two dropped balls drift toward each other, and no acceleration of the room does that."},
+      "units_check": "m_i*a ~ m_g*g",
+      "correction": {"date": "2026-12-29", "note": "The formula is a sentence with a symbol in it. The relation is the measurable part."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Scope: this is the weak, Newtonian free-fall statement. 'Every body' means test bodies in one common field with no other force; with support F = -m_g g the acceleration is zero. The rate form restates the force law without support. The units check covers the two displayed forces only. Keep the local inertial statement distinct from this weak limit."}],
+      "superseded": [{"date": "2026-12-30", "field": "relation", "text": "m_i a = m_g g with m_i = m_g, so a = g for every body"}]
     },
     {
       "name": "Light Speed Constancy",
       "formula": "c = constant in all frames",
-      "why": "The postulate that forces spacetime to warp: neither space nor time is absolute, only their combination"
+      "why": "The postulate that forces spacetime to warp: neither space nor time is absolute, only their combination",
+      "relation": "dx² + dy² + dz² = c² dt² and dx'² + dy'² + dz'² = c² dt'² for the same light",
+      "rate_form": "|dx⃗/dt| = c for light, in every inertial frame",
+      "environment": [
+        {"name": "dx", "what": "step in x", "unit": "m"},
+        {"name": "dy", "what": "step in y", "unit": "m"},
+        {"name": "dz", "what": "step in z", "unit": "m"},
+        {"name": "dt", "what": "time step", "unit": "s"},
+        {"name": "c", "what": "speed of light, exactly 299 792 458", "unit": "m/s"}
+      ],
+      "zones": {"safe": "In a vacuum, measured locally.", "breaks": "Light is slower inside matter. Far from the observer, near a mass, its coordinate speed can differ from c."},
+      "units_check": "dx**2 ~ dy**2 ~ dz**2 ~ c**2*dt**2",
+      "correction": {"date": "2026-12-29", "note": "The formula is in words. Also, a constant c mixes space and time but leaves spacetime flat. The curving comes from mass and energy."}
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P03", "FAMILY.F18", "FAMILY.F10"],
@@ -28,7 +65,20 @@
   "fourth_equation": {
     "name": "General Covariance",
     "formula": "Physical laws same in all coordinate systems",
-    "why": "The demand that physics be independent of coordinate choice is what forces us to write equations as tensor equations — general covariance is the deepest formulation of frame-independence"
+    "why": "The demand that physics be independent of coordinate choice is what forces us to write equations as tensor equations — general covariance is the deepest formulation of frame-independence",
+    "relation": "T'^αβ = (∂x'^α/∂x^μ)(∂x'^β/∂x^ν) T^μν; conservation ∇_μ T^μν = 0 is a separate dynamical law, not part of covariance",
+    "rate_form": "∇_μ T^μν = 0; in flat space this is ∂(energy)/∂t = -∇·(energy flow)",
+    "environment": [
+      {"name": "T^μν", "what": "energy and momentum density", "unit": "J/m^3"},
+      {"name": "∂x'/∂x", "what": "how new coordinates change with old ones", "unit": "1"},
+      {"name": "∇_μ", "what": "rate of change that allows for curved coordinates", "unit": "1/m"}
+    ],
+    "zones": {"safe": "Any smooth change of coordinates.", "breaks": "It is a rule for writing laws, not a law. Nearly any theory can be written this way, so it needs the equivalence principle to say something."},
+    "units_check": null,
+    "units_note": "the statement is that both sides change by the same factors",
+    "correction": {"date": "2026-12-29", "note": "The formula is in words. The relation shows what keeping the same form means."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Scope: covariance is the transformation law, not conservation. The tensor law uses two Jacobians; rescaling x¹ by 2 scales T¹¹ by 4. ∇_μ T^μν = 0 is a separate dynamical law, not a consequence of covariance. Only ν = 0 in inertial Cartesian coordinates gives ∂(energy density)/∂t = −∇·(energy flow), not total energy; spatial ν give momentum. The rate form is a selected law, not the transformation rule."}],
+      "superseded": [{"date": "2026-12-30", "field": "relation", "text": "T'^αβ = (∂x'^α/∂x^μ)(∂x'^β/∂x^ν) T^μν, and laws take forms such as ∇_μ T^μν = 0"}]
   },
   "explore_paths": [
     { "question": "What does frame-independence imply about the nature of reality?", "follow": "PRINCIPLE.P01", "why": "Lorentz invariance is a symmetry of spacetime — P03 is a specific instance of P01 applied to the transformations between inertial frames" },

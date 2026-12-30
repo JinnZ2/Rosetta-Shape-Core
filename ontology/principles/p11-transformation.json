@@ -9,17 +9,50 @@
     {
       "name": "Fourier Transform",
       "formula": "F(ω) = ∫ f(t)e^(-iωt) dt",
-      "why": "Converts time-domain signal to frequency-domain spectrum — the same information, different basis"
+      "why": "Converts time-domain signal to frequency-domain spectrum — the same information, different basis",
+      "rate_form": "df/dt in time becomes iωF(ω)",
+      "environment": [
+        {"name": "F(ω)", "what": "spectrum", "unit": "X*s"},
+        {"name": "f(t)", "what": "signal", "unit": "X"},
+        {"name": "ω", "what": "angular frequency", "unit": "rad/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A signal that dies away, or a well-behaved limit of such signals.", "breaks": "A finite recording smears the spectrum. Sampling folds high frequencies onto low ones."},
+      "units_check": "Fω ~ ft*t"
     },
     {
       "name": "Phase Transition",
       "formula": "∂G/∂T = -S; ∂²G/∂T² discontinuous",
-      "why": "Thermodynamic transformation: free energy's second derivative jumps at the transition point"
+      "why": "Thermodynamic transformation: free energy's second derivative jumps at the transition point",
+      "relation": "first order: S = -∂G/∂T jumps and dP/dT = L/(TΔv); second order: S is unbroken and ∂²G/∂T² jumps or diverges",
+      "rate_form": "dM/dt = -Γ ∂f/∂M, relaxing toward the lower free energy (M: order parameter, f: free energy per volume)",
+      "environment": [
+        {"name": "G", "what": "Gibbs free energy", "unit": "J"},
+        {"name": "T", "what": "temperature", "unit": "K"},
+        {"name": "S", "what": "entropy", "unit": "J/K"},
+        {"name": "P", "what": "pressure", "unit": "Pa"},
+        {"name": "L", "what": "latent heat", "unit": "J/kg"},
+        {"name": "Δv", "what": "change in volume per mass", "unit": "m^3/kg"}
+      ],
+      "zones": {"safe": "Large systems at balance. Clapeyron's line is for transitions with latent heat.", "breaks": "Small systems have no sharp jump. Glass is not a transition of this kind."},
+      "units_check": "G/T ~ S",
+      "correction": {"date": "2026-12-29", "note": "A break in the second derivative is the second-order case only. Ice melting is first order: the first derivative already jumps."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "The order is the lowest derivative that is singular: first order means S = −∂G/∂T jumps; second order means S is continuous while ∂²G/∂T² jumps or diverges. Higher derivatives can also fail in either case. Two-branch counterexample: G± = −a± t² ± b t with a± > 0 unequal and b > 0, t = T − T_c, has the lower envelope switch at t = 0 with jumps in both slope and one-sided curvature. Clapeyron follows from −Δs dT + Δv dP = 0 with L = T Δs. The units check covers G/T ~ S only, not curvature, Clapeyron, or kinetics. The rate form dM/dt = −Γ ∂f/∂M decreases f for Γ > 0 at fixed controls; it does not imply the equilibrium order."}]
     },
     {
       "name": "Legendre Transform",
       "formula": "G(p) = f(x) - px where p = df/dx",
-      "why": "Swaps variable and its conjugate: converts internal energy to enthalpy, Lagrangian to Hamiltonian"
+      "why": "Swaps variable and its conjugate: converts internal energy to enthalpy, Lagrangian to Hamiltonian",
+      "rate_form": "dG/dt = -x dp/dt",
+      "environment": [
+        {"name": "f", "what": "function", "unit": "J"},
+        {"name": "x", "what": "old variable", "unit": "m^3"},
+        {"name": "p", "what": "slope df/dx, the new variable", "unit": "Pa"},
+        {"name": "G", "what": "transformed function", "unit": "J"}
+      ],
+      "zones": {"safe": "f curves one way throughout, so each slope belongs to one x. The units shown are for energy and volume.", "breaks": "Where f is flat or curves back, information is lost. Use the general form with a maximum."},
+      "units_check": "f ~ p*x ~ G",
+      "correction": {"date": "2026-12-29", "note": "This sign gives enthalpy, with p = -pressure. Going from Lagrangian to Hamiltonian uses the opposite sign, H = pq̇ - L."}
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P05", "FAMILY.F05", "FAMILY.F13", "FAMILY.F08"],
@@ -28,8 +61,34 @@
   "fourth_equation": {
     "name": "Laplace Transform",
     "formula": "F(s) = ∫₀^∞ f(t)e^(-st) dt",
-    "why": "Maps time-domain differential equations to algebraic equations in complex frequency domain — transforms hard problems (differential equations) into easier ones (polynomials)"
+    "why": "Maps time-domain differential equations to algebraic equations in complex frequency domain — transforms hard problems (differential equations) into easier ones (polynomials)",
+    "rate_form": "df/dt becomes sF(s) - f(0)",
+    "environment": [
+      {"name": "F(s)", "what": "transform", "unit": "X*s"},
+      {"name": "f(t)", "what": "signal from t = 0 on", "unit": "X"},
+      {"name": "s", "what": "complex frequency", "unit": "1/s"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Signals that grow no faster than an exponential, with s large enough.", "breaks": "Growth like e^(t²). Laws whose rates change with time, or are not linear, do not become simple algebra."},
+    "units_check": "Fs ~ ft*t"
   },
+  "added_equations": [
+    {
+      "name": "Change of Variables",
+      "relation": "p_Y(y) = p_X(x) |dx/dy|",
+      "why": "What transforming does to a density; no equation covered it",
+      "added": "2026-12-29",
+      "rate_form": "∂p/∂t = -∇·(p v), when the change is a flow with velocity v",
+      "environment": [
+        {"name": "p_X(x)", "what": "density in x", "unit": "1/X"},
+        {"name": "p_Y(y)", "what": "density in y", "unit": "1/X"},
+        {"name": "x", "what": "old variable", "unit": "X"},
+        {"name": "y", "what": "new variable", "unit": "X"}
+      ],
+      "zones": {"safe": "A smooth map with a smooth inverse.", "breaks": "Where the slope dy/dx is zero, or many x go to one y: add up the branches."},
+      "units_check": "p_Yy ~ p_Xx*x/y"
+    }
+  ],
   "explore_paths": [
     { "question": "What is preserved under transformation?", "follow": "PRINCIPLE.P01", "why": "Invariants — the quantities that don't change under transformation — are symmetries; every transformation in P11 has a corresponding P01 invariant" },
     { "question": "How does transformation relate to emergence and phase change?", "follow": "PRINCIPLE.P05", "why": "Phase transitions are the most dramatic physical transformations — discontinuous changes where the system becomes qualitatively different; P11 and P05 meet at the critical point" },
