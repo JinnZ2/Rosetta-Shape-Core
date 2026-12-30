@@ -154,6 +154,7 @@
     "source_file": "Silicon/octahedral_state_encoder.json",
     "encoding": "3-bit per unit cell, tetrahedral-octahedral hybrid lattice at 109.47°",
     "read_write": "Magnetic field coupling (Zeeman basis), 0.3-5 THz",
+    "superseded_upstream": "2026-12-29: this is the v1 map. The source file was replaced on 2026-07-29 (Geometric-to-Binary c470098, v2.0): its 8 states are now the 8 face directions, and the magnetic read/write was withdrawn. The positions below use a different axis order from the state table and are kept as a record only. Do not read a state from them.",
     "states": [
       {"bits": "000", "position": "north apex", "shape_vertex": "+z"},
       {"bits": "001", "position": "south apex", "shape_vertex": "-z"},
@@ -173,7 +174,7 @@
     "SHAPE.DODECA": ["gravity_encoder", "consciousness_encoder"]
   },
   "octahedral_state_encoding": {
-    "description": "Canonical 8-state encoding on SHAPE.OCTA vertices. Each state maps to a 3-bit vertex, eigenvalue triple, Gray code, φ-coherence score, and Mandala angle. Source: mappings/octahedral_state_encoding.json.",
+    "description": "Canonical 8-state encoding on SHAPE.OCTA faces (the corners of the dual cube). Each state maps to a 3-bit corner, eigenvalue triple, Gray code, φ-coherence score, and Mandala angle. Source: mappings/octahedral_state_encoding.json.",
     "staged_at": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json",
     "constants": {
       "PHI": 1.618033988749895,

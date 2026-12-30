@@ -1,0 +1,1492 @@
+{
+ "zones_note": "SAFE means the claim holds inside these parameters. It never means that a structure is safe to stand on, under or in.",
+ "template": "shapes/cards/SCOPE_CARD.md",
+ "date": "2026-12-29",
+ "status": "PROPOSED",
+ "written_by": "Claude (Anthropic family, self-report)",
+ "sources": {
+  "hales2001": {
+   "citation": "T. C. Hales, The Honeycomb Conjecture, Discrete Comput. Geom. 25 (2001)",
+   "opened": "https://arxiv.org/abs/math/9906042",
+   "note": ""
+  },
+  "thue": {
+   "citation": "H.-C. Chang and L.-C. Wang, A Simple Proof of Thue's Theorem on Circle Packing (2010)",
+   "opened": "https://arxiv.org/pdf/1009.4322",
+   "note": ""
+  },
+  "osserman": {
+   "citation": "R. Osserman, The Isoperimetric Inequality, Bull. AMS 84(6) (1978)",
+   "opened": "https://sites.math.washington.edu/~toro/Courses/20-21/MSF/osserman.pdf",
+   "note": ""
+  },
+  "faa": {
+   "citation": "FAA Lessons Learned, De Havilland DH-106 Comet 1, G-ALYV",
+   "opened": "https://www.faa.gov/lessonslearned/transportairplane/accidents/G-ALYV",
+   "note": ""
+  },
+  "ashby2006": {
+   "citation": "M. F. Ashby, The properties of foams and lattices, Phil. Trans. R. Soc. A 364 (2006) 15-30",
+   "opened": "https://eclass.aegean.gr/modules/document/file.php/511165/projects/foams_lattices.pdf",
+   "note": "doi 10.1098/rsta.2005.1678"
+  },
+  "octet": {
+   "citation": "V. S. Deshpande, N. A. Fleck, M. F. Ashby, Effective properties of the octet-truss lattice material (2000 manuscript)",
+   "opened": "https://apps.dtic.mil/sti/pdfs/ADA411734.pdf",
+   "note": ""
+  },
+  "honeycomb_mit": {
+   "citation": "MIT 3.054 Cellular Solids, lecture 5 transcript, honeycombs out of plane (2015)",
+   "opened": "https://ocw.mit.edu/courses/3-054-cellular-solids-structure-properties-and-applications-spring-2015/9a61d6b13da64cbfe1f642e4747951eb_MIT3_054S15_L5_outpl_trans.pdf",
+   "note": "course transcript"
+  },
+  "wp": {
+   "citation": "D. Weaire and R. Phelan, A counter-example to Kelvin's conjecture on minimal surfaces, Phil. Mag. Lett. 69 (1994) 107",
+   "opened": "https://en.wikipedia.org/wiki/Weaire%E2%80%93Phelan_structure",
+   "note": "secondary: the encyclopedia page was read, not the paper"
+  },
+  "tetpack": {
+   "citation": "E. R. Chen, M. Engel, S. C. Glotzer, Dense crystalline dimer packings of regular tetrahedra (2010)",
+   "opened": "https://arxiv.org/pdf/1001.0586",
+   "note": ""
+  },
+  "solids": {
+   "citation": "S. Torquato and Y. Jiao, Dense packings of the Platonic and Archimedean solids (2009)",
+   "opened": "https://arxiv.org/pdf/0908.4107",
+   "note": ""
+  },
+  "frustration": {
+   "citation": "R. Mosseri and J.-F. Sadoc, Frustration and defects in non-periodic solids, C. R. Physique 15 (2014) 90-99",
+   "opened": "https://comptes-rendus.academie-sciences.fr/physique/item/10.1016/j.crhy.2013.09.006.pdf",
+   "note": ""
+  },
+  "diamond": {
+   "citation": "SERC, Carleton College, crystallography: diamond",
+   "opened": "https://serc.carleton.edu/research_education/crystallography/discovery/diamond.html",
+   "note": "teaching page"
+  },
+  "perovskite": {
+   "citation": "M. R. Filip and F. Giustino, The geometric blueprint of perovskites (2018)",
+   "opened": "https://ar5iv.arxiv.org/html/1805.08250",
+   "note": ""
+  },
+  "polonium": {
+   "citation": "Physics Today, Polonium's simple cubic structure",
+   "opened": "https://physicstoday.aip.org/news/poloniums-simple-cubic-structure",
+   "note": "news report"
+  },
+  "kepler": {
+   "citation": "T. Hales and others, A formal proof of the Kepler conjecture (2015)",
+   "opened": "https://arxiv.org/pdf/1501.02155",
+   "note": ""
+  },
+  "clathrate": {
+   "citation": "M. Chaplin, London South Bank University, Clathrate hydrates",
+   "opened": "https://water.lsbu.ac.uk/water/clathrate_hydrates.html",
+   "note": "reference page"
+  },
+  "capsid": {
+   "citation": "PNAS commentary on R. Zandi and others, PNAS 101 (2004) 15556, virus capsid shape",
+   "opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC524855",
+   "note": "secondary: the commentary was read, not the paper"
+  },
+  "icosadelta": {
+   "citation": "Icosadeltahedral geometry of fullerenes, viruses and geodesic domes (2007)",
+   "opened": "https://arxiv.org/pdf/0711.3527",
+   "note": ""
+  },
+  "seitz": {
+   "citation": "C. L. Seitz, The Cosmic Cube, Commun. ACM 28(1) (1985) 22-33",
+   "opened": "https://www.cs.auckland.ac.nz/courses/compsci703s1c/resources/Seitz.pdf",
+   "note": ""
+  },
+  "dally": {
+   "citation": "W. J. Dally, Performance analysis of k-ary n-cube interconnection networks, IEEE Trans. Computers (1990)",
+   "opened": "https://manuscript.isc.ac/Inventory/49/1363395.htm",
+   "note": "abstract"
+  },
+  "dim4": {
+   "citation": "Towards a proof of the 24-cell conjecture (2017)",
+   "opened": "https://arxiv.org/pdf/1712.04099",
+   "note": ""
+  },
+  "dim4b": {
+   "citation": "D. Bhattacharjee and others, The Sphere Packing Problem in Dimension 4 and the Twenty-Four-Cell Conjecture (2026)",
+   "opened": "https://arxiv.org/pdf/2609.25120",
+   "note": "preprint; its proof was not checked here"
+  },
+  "stellarator": {
+   "citation": "An Introduction to Stellarators: From magnetic fields to symmetries and optimization (2019)",
+   "opened": "https://arxiv.org/pdf/1908.05360",
+   "note": ""
+  },
+  "gridcells": {
+   "citation": "R. J. Gardner and others, Toroidal topology of population activity in grid cells, Nature 602 (2022) 123-128",
+   "opened": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8810387/",
+   "note": "doi 10.1038/s41586-021-04268-7"
+  },
+  "igloo": {
+   "citation": "R. L. Handy, The Igloo and the Natural Bridge as Ultimate Structures, Arctic 26(4) (1973) 276-281",
+   "opened": "https://journalhosting.ucalgary.ca/index.php/arctic/article/view/65978",
+   "note": "abstract; doi 10.14430/arctic2926"
+  },
+  "roofsnow": {
+   "citation": "D. A. Taylor, Sliding Snow on Sloping Roofs, Canadian Building Digest 228 (1983)",
+   "opened": "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd228_e.html",
+   "note": ""
+  },
+  "spinice": {
+   "citation": "S. T. Bramwell and M. J. P. Gingras, Spin Ice State in Frustrated Magnetic Pyrochlore Materials (2002)",
+   "opened": "https://arxiv.org/pdf/cond-mat/0201427",
+   "note": ""
+  }
+ },
+ "cards": [
+  {
+   "id": "triangle",
+   "name": "Triangle",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Frames. A triangulated frame is stiff when loaded, because the added strut carries tension.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Smooth load paths round a hole: it has three sharp corners, and sharp corners concentrate stress. The source is about squarish windows; the step to a triangle is mine.",
+     "mark": "DERIVED",
+     "sources": [
+      "faa"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "How much stiffness is lost when joints are welded or loose instead of pinned. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Keep loads at the corners, so the sides pull or push and do not bend.",
+     "mark": "DERIVED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Dividing a flat area into equal cells with the least wall: hexagon.",
+     "mark": "SOURCED",
+     "sources": [
+      "hales2001"
+     ]
+    },
+    {
+     "text": "In three dimensions: tetrahedra and octahedra together, which fill space as a rigid framework.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "load carried by pinned struts",
+     "meaningful_where": "frames, trusses, lattices whose loads arrive at the joints",
+     "not_meaningful_where": "solid plates, and anything with no load path through edges",
+     "safe": {
+      "text": "Triangulated frame, pinned joints, loaded at the joints: stiff.",
+      "mark": "SOURCED",
+      "sources": [
+       "ashby2006"
+      ]
+     },
+     "breaks": {
+      "text": "Take the bracing strut out and it is a mechanism again.",
+      "mark": "DERIVED",
+      "sources": [
+       "ashby2006"
+      ]
+     },
+     "unknown": {
+      "text": "Welded, loose or slipping joints, and struts slender enough to buckle first.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Same frame, three joint types, one load; measure how far the top corner moves."
+    }
+   ]
+  },
+  {
+   "id": "circle",
+   "name": "Circle",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Most area for a given outline length. Equality in the inequality holds only for a circle.",
+     "mark": "SOURCED",
+     "sources": [
+      "osserman"
+     ]
+    },
+    {
+     "text": "Openings in a loaded skin: no corner. The Comet's squarish windows made high stress concentrations at the corners and the fuselage failed at one.",
+     "mark": "DERIVED",
+     "sources": [
+      "faa"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Filling a flat area. The densest packing of equal circles covers 0.9069 of the plane, so about 9 percent is always left over.",
+     "mark": "SOURCED",
+     "sources": [
+      "thue"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "The gaps. The densest packing puts the centres on a hexagonal lattice, which the single circle does not predict.",
+     "mark": "DERIVED",
+     "sources": [
+      "thue"
+     ]
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Lay equal circles on the hexagonal lattice: nothing covers more.",
+     "mark": "SOURCED",
+     "sources": [
+      "thue"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Filling the plane with equal cells and least wall: hexagon.",
+     "mark": "SOURCED",
+     "sources": [
+      "hales2001"
+     ]
+    },
+    {
+     "text": "Best opening shape for a load that is not the same in all directions. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "outline length for a given area",
+     "meaningful_where": "walls, films, skins in a flat plane",
+     "not_meaningful_where": "many cells side by side, where walls are shared",
+     "safe": {
+      "text": "One closed curve in a flat plane: a circle has the most area for its length.",
+      "mark": "SOURCED",
+      "sources": [
+       "osserman"
+      ]
+     },
+     "breaks": {
+      "text": "Many equal circles: at most 0.9069 of the plane is covered.",
+      "mark": "SOURCED",
+      "sources": [
+       "thue"
+      ]
+     },
+     "unknown": {
+      "text": "A curved surface, or a wall whose cost changes with direction.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Same outline length on a ball and on a flat sheet; compare the areas."
+    }
+   ]
+  },
+  {
+   "id": "hexagon",
+   "name": "Hexagon",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Dividing the plane into equal areas with the least total wall. Proved for any partition, not only for straight-sided cells.",
+     "mark": "SOURCED",
+     "sources": [
+      "hales2001"
+     ]
+    },
+    {
+     "text": "Where equal circles pack densest, their centres lie on the hexagonal lattice.",
+     "mark": "SOURCED",
+     "sources": [
+      "thue"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Closing into a ball. A closed cage of pentagons and hexagons with three walls at each corner needs exactly twelve pentagons, so hexagons alone cannot close.",
+     "mark": "DERIVED",
+     "sources": [
+      "icosadelta"
+     ]
+    },
+    {
+     "text": "Bracing. A pin-jointed frame with no triangles is a mechanism, and a hexagon of struts has none.",
+     "mark": "DERIVED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Curvature. The proof is for a flat plane.",
+     "mark": "DERIVED",
+     "sources": [
+      "hales2001"
+     ]
+    },
+    {
+     "text": "Why a given natural honeycomb formed. A least-wall proof says what is optimal, not what made it. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "To curve it, put in pentagons. To stiffen it, add struts that make triangles.",
+     "mark": "DERIVED",
+     "sources": [
+      "icosadelta",
+      "ashby2006"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Stiff frame: triangles.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    },
+    {
+     "text": "Closed shell: hexagons with twelve pentagons.",
+     "mark": "SOURCED",
+     "sources": [
+      "icosadelta"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "shared wall length for equal areas",
+     "meaningful_where": "many equal cells in a flat plane",
+     "not_meaningful_where": "one cell alone, unequal cells, or load on a frame",
+     "safe": {
+      "text": "Equal areas in a flat plane: no partition has less wall.",
+      "mark": "SOURCED",
+      "sources": [
+       "hales2001"
+      ]
+     },
+     "breaks": {
+      "text": "A closed cage: hexagons alone cannot close it.",
+      "mark": "DERIVED",
+      "sources": [
+       "icosadelta"
+      ]
+     },
+     "unknown": {
+      "text": "Cells of unequal size, or a gently curved sheet.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Draw cells of two sizes at several mixes and measure the wall; note the mix where hexagons stop winning."
+    }
+   ]
+  },
+  {
+   "id": "hexagonal_prism",
+   "name": "Hexagonal prism (3D hexagon)",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Honeycomb cores loaded along the prism axis. Hexagonal honeycomb core panels are called the state-of-the-art choice for weight-sensitive uses.",
+     "mark": "SOURCED",
+     "sources": [
+      "octet"
+     ]
+    },
+    {
+     "text": "Loaded along the axis, the cell walls shorten or stretch and do not bend, so the honeycomb is much stiffer that way.",
+     "mark": "SOURCED",
+     "sources": [
+      "honeycomb_mit"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Loaded across the axis, the cell walls bend, and it is far softer.",
+     "mark": "SOURCED",
+     "sources": [
+      "honeycomb_mit"
+     ]
+    },
+    {
+     "text": "Least wall in three dimensions. The bees' closed cell, a hexagonal prism on three rhombuses, is not the most economical.",
+     "mark": "SOURCED",
+     "sources": [
+      "hales2001"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "How much wall the better closed cell saves. The source read gives no number.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Turn the prism axis along the load.",
+     "mark": "DERIVED",
+     "sources": [
+      "honeycomb_mit"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Least wall for equal cells in three dimensions: the Weaire-Phelan structure has 0.3 percent less surface than Kelvin's. It is not proved to be the best.",
+     "mark": "SOURCED",
+     "sources": [
+      "wp"
+     ]
+    },
+    {
+     "text": "Stiffness at low density in all directions: the octet truss, whose struts stretch and do not bend.",
+     "mark": "SOURCED",
+     "sources": [
+      "octet"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "load along the prism axis",
+     "meaningful_where": "sandwich cores and other panels loaded face-on",
+     "not_meaningful_where": "loads across the axis, or a question of least wall in three dimensions",
+     "safe": {
+      "text": "Loaded along the axis: walls stretch or shorten and do not bend.",
+      "mark": "SOURCED",
+      "sources": [
+       "honeycomb_mit"
+      ]
+     },
+     "breaks": {
+      "text": "Least wall in three dimensions: the bees' cell is not the most economical.",
+      "mark": "SOURCED",
+      "sources": [
+       "hales2001"
+      ]
+     },
+     "unknown": {
+      "text": "Loads at a slant, and walls thin enough to buckle.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Load one core at 0, 15, 30, 45 degrees to the axis; record where the stiffness falls away."
+    }
+   ]
+  },
+  {
+   "id": "tetrahedron",
+   "name": "Tetrahedron",
+   "shape_file": "SHAPE.TETRA",
+   "holds_where": [
+    {
+     "text": "Diamond: each carbon has four nearest neighbours at the corners of a tetrahedron. The source ties the bonding to diamond's hardness, 10 on the Mohs scale.",
+     "mark": "SOURCED",
+     "sources": [
+      "diamond"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Filling space. Regular tetrahedra cannot fill it completely: five fit round an edge with a gap left over.",
+     "mark": "SOURCED",
+     "sources": [
+      "frustration"
+     ]
+    },
+    {
+     "text": "The densest packing known has density 0.856.",
+     "mark": "SOURCED",
+     "sources": [
+      "tetpack"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Whether 0.856 is the best possible. The source says numerical runs suggest it may be, for small cells. That is not a proof.",
+     "mark": "SOURCED",
+     "sources": [
+      "tetpack"
+     ]
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Pair it with octahedra: together they fill space and make a rigid framework.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Filling space with one solid of the five: the cube.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "A stiff light lattice: the octet truss.",
+     "mark": "SOURCED",
+     "sources": [
+      "octet"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "bond direction in a crystal",
+     "meaningful_where": "atoms that form four equal bonds",
+     "not_meaningful_where": "loose packing of solid blocks",
+     "safe": {
+      "text": "Carbon in diamond: four nearest neighbours at tetrahedron corners.",
+      "mark": "SOURCED",
+      "sources": [
+       "diamond"
+      ]
+     },
+     "breaks": {
+      "text": "Regular tetrahedra as blocks cannot fill space.",
+      "mark": "SOURCED",
+      "sources": [
+       "frustration"
+      ]
+     },
+     "unknown": {
+      "text": "Bonds under pressure or heat that stop being four equal ones.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "List one material that has the four-fold bond at room pressure and look up at what pressure it changes."
+    },
+    {
+     "anchor": "electron spin",
+     "meaningful_where": "magnetic crystals whose spins sit on corner-sharing tetrahedra",
+     "not_meaningful_where": "anything whose behaviour is set by heat, load or outline: a frame, a shelter, a state code",
+     "safe": {
+      "text": "Ho2Ti2O7 and Dy2Ti2O7, ferromagnetic coupling, spins held to the tetrahedron's own axes, about ten kelvin or below: the lowest state is two spins in, two out.",
+      "mark": "SOURCED",
+      "sources": [
+       "spinice"
+      ]
+     },
+     "breaks": {
+      "text": "Warmer: the excited states come into reach, and above about 200 K for Ho2Ti2O7 or 300 K for Dy2Ti2O7 the source no longer holds the spins to those axes.",
+      "mark": "SOURCED",
+      "sources": [
+       "spinice"
+      ]
+     },
+     "unknown": {
+      "text": "Whether spin says anything about the tetrahedron outside such crystals.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "For any other tetrahedron, name the spin that would be measured. If there is none, choose another anchor."
+    }
+   ]
+  },
+  {
+   "id": "cube",
+   "name": "Cube",
+   "shape_file": "SHAPE.CUBE",
+   "holds_where": [
+    {
+     "text": "Filling space. It is the only one of the five regular solids that does it alone.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "Three independent yes-or-no terms: eight combinations, one per corner, and one change is one edge. This is the 8-state worked example.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Frames. None of the space-filling cell shapes in the source's set is rigid on its own.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    },
+    {
+     "text": "Packing balls. Balls on a cubic grid fill pi/6, or 0.524, against 0.74 for the densest packing.",
+     "mark": "DERIVED",
+     "sources": [
+      "kepler"
+     ]
+    },
+    {
+     "text": "Corners in a pressurised skin: see the Comet's squarish windows.",
+     "mark": "SOURCED",
+     "sources": [
+      "faa"
+     ]
+    },
+    {
+     "text": "More than three terms, or a term with a middle value. Four yes-or-no terms need 16 states; a reading with no clear sign has no corner to go to.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Why almost no element chooses it: polonium is the only one with a simple cubic crystal, and the source puts that down to relativistic effects in heavy atoms.",
+     "mark": "SOURCED",
+     "sources": [
+      "polonium"
+     ]
+    },
+    {
+     "text": "In the state code: what a zero means, and why one corner has no name in the label table. See docs/STATE_SENSOR.md section 4.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "As a frame: add diagonal struts, so it stops being a mechanism.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    },
+    {
+     "text": "As a state code: keep a separate VOID outcome for readings with no sign, and say which three terms were kept and which were dropped.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Packing balls: face-centred cubic or hexagonal close packing.",
+     "mark": "SOURCED",
+     "sources": [
+      "kepler"
+     ]
+    },
+    {
+     "text": "Four yes-or-no terms: the tesseract.",
+     "mark": "DERIVED",
+     "sources": []
+    },
+    {
+     "text": "Terms that do not all combine: use the states that really occur. relation_shape.py finds 6 for the stored readings, not 8.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "independent yes-or-no terms",
+     "meaningful_where": "sorting readings into states",
+     "not_meaningful_where": "load, heat or packing: the terms carry no weight or size",
+     "safe": {
+      "text": "Exactly three terms, each with a clear sign: eight states, one change per edge.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "breaks": {
+      "text": "A fourth term, or a reading of exactly zero.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "unknown": {
+      "text": "Terms that lean on each other, and readings close to zero, where noise flips the sign.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Add noise of known size to the 49 stored readings and count how many change state."
+    },
+    {
+     "anchor": "load on a frame",
+     "meaningful_where": "open frames",
+     "not_meaningful_where": "solid blocks, and the state code",
+     "safe": {
+      "text": "With diagonal struts added: no longer a mechanism.",
+      "mark": "SOURCED",
+      "sources": [
+       "ashby2006"
+      ]
+     },
+     "breaks": {
+      "text": "Bare, with pinned joints: not rigid.",
+      "mark": "SOURCED",
+      "sources": [
+       "ashby2006"
+      ]
+     },
+     "unknown": {
+      "text": "How few diagonals are enough when joints are partly stiff.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Remove diagonals one at a time and push sideways each time."
+    }
+   ]
+  },
+  {
+   "id": "octahedron",
+   "name": "Octahedron",
+   "shape_file": "SHAPE.OCTA",
+   "holds_where": [
+    {
+     "text": "Perovskite crystals: octahedra sharing corners in three dimensions make the network that all perovskites have in common.",
+     "mark": "SOURCED",
+     "sources": [
+      "perovskite"
+     ]
+    },
+    {
+     "text": "Three axes with two ends each: six corners for the ends, eight faces for the sign combinations.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Filling space alone. Densest known packing 0.947.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "In perovskites, when the atom sizes do not fit the rule, the lattice tends to distort towards a layered geometry.",
+     "mark": "SOURCED",
+     "sources": [
+      "perovskite"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Tilting. The network says which corners join, not how far each octahedron tilts; that depends on the atom sizes.",
+     "mark": "DERIVED",
+     "sources": [
+      "perovskite"
+     ]
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Pair it with tetrahedra: together they fill space and make a rigid framework.",
+     "mark": "SOURCED",
+     "sources": [
+      "ashby2006"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Filling space alone, among the regular and Archimedean solids: the cube or the truncated octahedron.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "bonds between a metal atom and six neighbours",
+     "meaningful_where": "crystals with six-fold coordination",
+     "not_meaningful_where": "counting states: that uses the faces, with no bond in it",
+     "safe": {
+      "text": "Perovskites: corner-sharing octahedra in three dimensions.",
+      "mark": "SOURCED",
+      "sources": [
+       "perovskite"
+      ]
+     },
+     "breaks": {
+      "text": "Atom sizes outside the fit rule: the lattice tends towards a layered geometry.",
+      "mark": "SOURCED",
+      "sources": [
+       "perovskite"
+      ]
+     },
+     "unknown": {
+      "text": "Exactly how far each octahedron tilts for a mix not yet made.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Work out the fit number for one untried mix, predict tilt or layers, then look for its measured structure."
+    }
+   ]
+  },
+  {
+   "id": "dodecahedron",
+   "name": "Dodecahedron",
+   "shape_file": "SHAPE.DODECA",
+   "holds_where": [
+    {
+     "text": "Water cages in gas hydrates: the pentagonal dodecahedron of 20 water molecules is present in all known clathrate hydrate structures.",
+     "mark": "SOURCED",
+     "sources": [
+      "clathrate"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Filling space alone. Densest known packing 0.904.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "The hydrates show it: each structure listed needs a second, larger cage beside the dodecahedron.",
+     "mark": "DERIVED",
+     "sources": [
+      "clathrate"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Whether this repo's 12 principles have any reason to be 12 beyond matching the faces. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Add cages with a few hexagons, as the hydrates do.",
+     "mark": "DERIVED",
+     "sources": [
+      "clathrate"
+     ]
+    },
+    {
+     "text": "In a curved space, the 3-sphere, regular dodecahedra do pack without gaps.",
+     "mark": "SOURCED",
+     "sources": [
+      "frustration"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Filling space alone: the cube.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "Least wall for equal cells: the Weaire-Phelan structure, which mixes an irregular dodecahedron with a 14-sided cell.",
+     "mark": "SOURCED",
+     "sources": [
+      "wp"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "cage volume round a guest molecule",
+     "meaningful_where": "water cages in gas hydrates",
+     "not_meaningful_where": "counting principles: no volume is measured there",
+     "safe": {
+      "text": "The 20-molecule water cage in every known clathrate hydrate.",
+      "mark": "SOURCED",
+      "sources": [
+       "clathrate"
+      ]
+     },
+     "breaks": {
+      "text": "As the only block in flat space: densest known packing 0.904.",
+      "mark": "SOURCED",
+      "sources": [
+       "solids"
+      ]
+     },
+     "unknown": {
+      "text": "Which guests fit, at what pressure and temperature.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Take one guest gas and look up the pressure at which its hydrate melts at three temperatures."
+    }
+   ]
+  },
+  {
+   "id": "icosahedron",
+   "name": "Icosahedron",
+   "shape_file": "SHAPE.ICOSA",
+   "holds_where": [
+    {
+     "text": "Virus shells. In the model discussed, icosahedral shells were the most stable; other forms would be very rare at equilibrium.",
+     "mark": "SOURCED",
+     "sources": [
+      "capsid"
+     ]
+    },
+    {
+     "text": "Geodesic domes: triangulations of a sphere built on it.",
+     "mark": "SOURCED",
+     "sources": [
+      "icosadelta"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Filling space. Densest known packing 0.836, the lowest of the four that do not tile.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    },
+    {
+     "text": "Long-range order in flat space: how far perfect icosahedral order can spread is limited by frustration.",
+     "mark": "SOURCED",
+     "sources": [
+      "frustration"
+     ]
+    },
+    {
+     "text": "Shells that form away from equilibrium: retrovirus shells are heterogeneous in size and not icosahedral.",
+     "mark": "SOURCED",
+     "sources": [
+      "capsid"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Papovaviruses put five-fold units where the usual count expects six-fold ones.",
+     "mark": "SOURCED",
+     "sources": [
+      "capsid"
+     ]
+    },
+    {
+     "text": "Whether this repo's 20 families have any reason to be 20 beyond matching the faces. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Go larger by adding six-fold units and keeping exactly twelve five-fold ones.",
+     "mark": "SOURCED",
+     "sources": [
+      "icosadelta"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Filling space: the cube.",
+     "mark": "SOURCED",
+     "sources": [
+      "solids"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "free energy of a closed shell of like units",
+     "meaningful_where": "virus shells and other shells built from many copies of a few parts",
+     "not_meaningful_where": "counting equation families: no shell and no energy there",
+     "safe": {
+      "text": "At equilibrium, in the model discussed: icosahedral shells are the most stable.",
+      "mark": "SOURCED",
+      "sources": [
+       "capsid"
+      ]
+     },
+     "breaks": {
+      "text": "Shells formed away from equilibrium, such as retroviruses: mixed sizes, not icosahedral.",
+      "mark": "SOURCED",
+      "sources": [
+       "capsid"
+      ]
+     },
+     "unknown": {
+      "text": "How far from equilibrium a shell can form and still come out icosahedral.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Find one virus assembled in the lab at several salt or acid levels and note where the shape changes."
+    }
+   ]
+  },
+  {
+   "id": "tesseract",
+   "name": "Tesseract (4-cube)",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Four independent yes-or-no terms: 16 corners, 32 edges, each edge one change.",
+     "mark": "DERIVED",
+     "sources": []
+    },
+    {
+     "text": "Computer networks. The Cosmic Cube linked 64 nodes as a six-dimensional cube, chosen because simulation showed very good message flow and because it contains every lower-dimensional mesh.",
+     "mark": "SOURCED",
+     "sources": [
+      "seitz"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "The same machine: paths cross different numbers of channels, so delays differ.",
+     "mark": "SOURCED",
+     "sources": [
+      "seitz"
+     ]
+    },
+    {
+     "text": "When wire is the limit: at equal bisection width, low-dimensional networks such as tori have lower latency and higher hot-spot throughput than binary n-cubes.",
+     "mark": "SOURCED",
+     "sources": [
+      "dally"
+     ]
+    },
+    {
+     "text": "Touching balls in four dimensions: the most that can touch one is 24, reached by the D4 lattice. DERIVED part: the 4-cube's own lattice gives 8.",
+     "mark": "SOURCED",
+     "sources": [
+      "dim4"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Any physical object that is a tesseract in four space dimensions. None found; the examples are counts of terms or wiring.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Wire or draw it flat and keep the extra edges as long links. The 64-node machine was laid out in one dimension.",
+     "mark": "DERIVED",
+     "sources": [
+      "seitz"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Networks limited by wire: a low-dimensional torus.",
+     "mark": "SOURCED",
+     "sources": [
+      "dally"
+     ]
+    },
+    {
+     "text": "Densest lattice packing in four dimensions: D4, proved in 1872.",
+     "mark": "SOURCED",
+     "sources": [
+      "dim4"
+     ]
+    },
+    {
+     "text": "Densest packing of any kind there: a 2026 preprint claims a proof that D4's density is the most possible. Not checked.",
+     "mark": "SOURCED",
+     "sources": [
+      "dim4b"
+     ]
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "message delay for a given amount of wire",
+     "meaningful_where": "networks of computers or sensors",
+     "not_meaningful_where": "space, load or heat: no four-dimensional object is claimed",
+     "safe": {
+      "text": "64 nodes, wired in 1985: simulation showed very good message flow for irregular work.",
+      "mark": "SOURCED",
+      "sources": [
+       "seitz"
+      ]
+     },
+     "breaks": {
+      "text": "Equal bisection width: low-dimensional networks have lower latency.",
+      "mark": "SOURCED",
+      "sources": [
+       "dally"
+      ]
+     },
+     "unknown": {
+      "text": "Where the change-over lies for today's links, which are not limited the same way.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Same node count and wire budget; simulate a 4-cube and a torus and find the message size where they swap."
+    },
+    {
+     "anchor": "independent yes-or-no terms",
+     "meaningful_where": "sorting readings into states",
+     "not_meaningful_where": "as for the cube",
+     "safe": {
+      "text": "Exactly four terms with clear signs: 16 states, 32 one-term steps.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "breaks": {
+      "text": "A fifth term, or a reading of exactly zero.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "unknown": {
+      "text": "Whether a fourth term earns its place for the stored readings.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Record the fourth term for ten readings and see whether it ever splits a state."
+    }
+   ]
+  },
+  {
+   "id": "torus",
+   "name": "Torus",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Holding hot plasma. A field that is never zero and runs along a surface cannot cover a sphere, but it can cover a torus.",
+     "mark": "SOURCED",
+     "sources": [
+      "stellarator"
+     ]
+    },
+    {
+     "text": "Two repeating coordinates. The joint activity of a module of grid cells lies on a torus, and places on it match places of the moving animal.",
+     "mark": "SOURCED",
+     "sources": [
+      "gridcells"
+     ]
+    },
+    {
+     "text": "Computer networks limited by wire: low-dimensional tori beat binary n-cubes at equal bisection width.",
+     "mark": "SOURCED",
+     "sources": [
+      "dally"
+     ]
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Plasma with only a toroidal field. That field falls off as 1/R, and both kinds of particle drift out.",
+     "mark": "SOURCED",
+     "sources": [
+      "stellarator"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "Grid cells: the finding does not exclude other mechanisms working at the same time.",
+     "mark": "SOURCED",
+     "sources": [
+      "gridcells"
+     ]
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Plasma: add a field the short way round, so that field lines twist and the drifts average out.",
+     "mark": "SOURCED",
+     "sources": [
+      "stellarator"
+     ]
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Something better than a torus for steady plasma confinement. No source held; open-ended machines were not looked up.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "magnetic field confining charged particles",
+     "meaningful_where": "hot plasma in closed devices",
+     "not_meaningful_where": "shapes with no field in them",
+     "safe": {
+      "text": "With a twist: a field the short way round added to the long way.",
+      "mark": "SOURCED",
+      "sources": [
+       "stellarator"
+      ]
+     },
+     "breaks": {
+      "text": "Long way round only: both kinds of particle drift out.",
+      "mark": "SOURCED",
+      "sources": [
+       "stellarator"
+      ]
+     },
+     "unknown": {
+      "text": "How much twist is enough, for a given size and heat.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Trace one particle in a simple model at several twists and record when it stops leaving."
+    },
+    {
+     "anchor": "two coordinates that each repeat",
+     "meaningful_where": "position codes, phases, grids whose edges wrap",
+     "not_meaningful_where": "one repeating coordinate (a circle) or none (a sheet)",
+     "safe": {
+      "text": "One module of grid cells, awake and asleep, across environments.",
+      "mark": "SOURCED",
+      "sources": [
+       "gridcells"
+      ]
+     },
+     "breaks": {
+      "text": "If one coordinate does not repeat, the surface is a tube and not a torus.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "unknown": {
+      "text": "Several modules read together.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Find a data set with two modules recorded at once and test the shape of the joint activity."
+    }
+   ]
+  },
+  {
+   "id": "dome",
+   "name": "Dome (snow shelter outline)",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Least outer surface for the room inside, among the three outlines worked out here. Surface against volume, floor left out: outer surface divided by volume to the power 2/3 is 3.84 for a half sphere, 4.19 for the best upright cone (height 1.41 times the floor radius) and 4.76 for a box half as high as it is wide.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Load in snow: the source says a snow house is not a half sphere but a catenoid of revolution, and that this shape removes ring tension and shell moments. So the half sphere that is best on surface is not the one it calls best on load.",
+     "mark": "SOURCED",
+     "sources": [
+      "igloo"
+     ]
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "How much heat leaves through the floor, the door and a vent. The surface sum leaves all three out.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "Wall thickness, snow density and size that hold up. No source held for numbers; the abstract read gives none.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Load in snow: the catenoid of revolution, at its best height for its width.",
+     "mark": "SOURCED",
+     "sources": [
+      "igloo"
+     ]
+    },
+    {
+     "text": "Bent-pole domes such as a wigwam: frame stiffness and heat loss. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "heat lost through the wall",
+     "meaningful_where": "one warm room, cold air outside, the same wall all over",
+     "not_meaningful_where": "load, and anything where floor, door or vent lose more than the wall",
+     "safe": {
+      "text": "Surface against volume, floor left out: outer surface divided by volume to the power 2/3 is 3.84 for a half sphere, 4.19 for the best upright cone (height 1.41 times the floor radius) and 4.76 for a box half as high as it is wide. Same wall and same temperature difference: heat lost goes with that surface.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "breaks": {
+      "text": "A wall of uneven thickness, or most heat leaving by floor, door or vent: the surface sum no longer decides it.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "unknown": {
+      "text": "Wall thickness and snow density that both insulate and stand.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Two small models of equal volume, half sphere and box, same snow, same warm source; log the inside temperature overnight with nobody in them."
+    },
+    {
+     "anchor": "load of its own weight",
+     "meaningful_where": "a shell of snow in compression",
+     "not_meaningful_where": "heat",
+     "safe": {
+      "text": "Catenoid of revolution at its best height for its width: no ring tension, no shell moments.",
+      "mark": "SOURCED",
+      "sources": [
+       "igloo"
+      ]
+     },
+     "breaks": {
+      "text": "The half sphere: the source sets it apart from that shape, so it does not get the claim.",
+      "mark": "DERIVED",
+      "sources": [
+       "igloo"
+      ]
+     },
+     "unknown": {
+      "text": "How the wall creeps and softens near melting, and people or snow on top.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "A small model only: mark its height, load it from outside with sand, and record sag against hours and temperature."
+    }
+   ]
+  },
+  {
+   "id": "cone",
+   "name": "Upright cone (tipi outline)",
+   "shape_file": null,
+   "holds_where": [
+    {
+     "text": "Shedding snow, wind and smoke draw. Looked for a slope that reliably sheds snow; the source opened names none.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "breaks_where": [
+    {
+     "text": "Surface against room inside: at its best height an upright cone has 9 percent more outer surface than a half sphere of the same volume; at height twice the floor radius, 12 percent.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "leaves_unexplained": [
+    {
+     "text": "A real tipi's outline and its inner lining. The upright cone here is a geometry, not a description of one.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "if_constrained": [
+    {
+     "text": "If heat is the limit, a height near 1.41 times the floor radius has the least outer surface for the volume.",
+     "mark": "DERIVED",
+     "sources": []
+    }
+   ],
+   "better_candidates": [
+    {
+     "text": "Least outer surface: the half sphere.",
+     "mark": "DERIVED",
+     "sources": []
+    },
+    {
+     "text": "Best outline for wind. No source held.",
+     "mark": "VOID",
+     "sources": []
+    }
+   ],
+   "anchors": [
+    {
+     "anchor": "heat lost through the wall",
+     "meaningful_where": "as for the dome",
+     "not_meaningful_where": "snow shedding, wind and smoke",
+     "safe": {
+      "text": "Upright cone, height near 1.41 times the floor radius, same wall all over: 9 percent more outer surface than a half sphere of the same volume.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "breaks": {
+      "text": "Much taller or much flatter: the surface for the same volume rises.",
+      "mark": "DERIVED",
+      "sources": []
+     },
+     "unknown": {
+      "text": "Whether a lining and a fire change which outline is warmer.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "Two models of equal volume, cone and half sphere, same cover; log the inside temperature."
+    },
+    {
+     "anchor": "snow sliding off",
+     "meaningful_where": "smooth covers, and a warm layer under the snow",
+     "not_meaningful_where": "dry cold snow frozen to a rough cover",
+     "safe": {
+      "text": "A slope at which snow reliably leaves. The source opened names none.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "breaks": {
+      "text": "Anything that catches: vents, gutters, valleys and the like stop or delay the slide. The source also warns that slides start at slopes as low as 10 degrees.",
+      "mark": "SOURCED",
+      "sources": [
+       "roofsnow"
+      ]
+     },
+     "unknown": {
+      "text": "The slope at which a cloth or hide cover sheds.",
+      "mark": "VOID",
+      "sources": []
+     },
+     "next_experiment": "One cover at 30, 45, 60 degrees in the same snowfall; note when each clears."
+    }
+   ]
+  }
+ ]
+}

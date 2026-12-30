@@ -42,10 +42,11 @@
       "description": "Detects unified processing across modalities — binding disparate inputs.",
       "shape_ref": "SHAPE.OCTA",
       "family_ref": "FAMILY.F03",
-      "reason": "Octahedral 3-bit encoding integrates across eight vertices."
+      "reason": "Octahedral 3-bit encoding integrates across eight faces."
     }
   ],
 
   "rosetta_principle": "PRINCIPLE.P01",
-  "constraint": "Consciousness sensors report probabilities, not certainties. IMPERFECTION axiom applies."
+  "constraint": "Consciousness sensors report probabilities, not certainties. IMPERFECTION axiom applies.",
+  "local_corrections": [{"date": "2026-12-29", "field": "ACS.INTEGRATION reason", "old": "Octahedral 3-bit encoding integrates across eight vertices.", "why": "an octahedron has 6 vertices and 8 faces"}]
 }

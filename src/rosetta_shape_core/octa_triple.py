@@ -4,7 +4,7 @@ Two modes:
   Codebook (lossless): registered triples <-> octahedral states via lookup.
   Axis classifier (lossy): 3 tokens -> binary classification per axis -> state.
 
-The 8 octahedral states carry phi-coherence scores and Gray-code adjacency,
+The 8 octahedral states carry phi-coherence scores and one-bit adjacency,
 so compressed tokens preserve geometric structure.
 """
 from __future__ import annotations
@@ -140,7 +140,7 @@ class OctaTriple:
         )
 
     def adjacent(self, state: int) -> list[int]:
-        """Return states reachable by a single Gray-code bit flip."""
+        """Return the 3 states one bit away (the cube edges, as in the staged move table)."""
         return [state ^ (1 << b) for b in range(3)]
 
     @property
