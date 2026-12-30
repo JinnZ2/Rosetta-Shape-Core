@@ -2,8 +2,8 @@
 """Equations as symbols: a relation that depends on its environment, not a fixed value.
 
 A stored number is a snapshot. ``frozen`` hands it over only for the conditions it
-was taken in, and raises ``ScopeMismatchError`` for any others, or when nobody wrote
-the conditions down. A symbol with no family or principle yet is UNPLACED, never
+was taken in. It raises ``ScopeMismatchError`` when a condition differs, is not given,
+or was never recorded with the number, and when nobody wrote any conditions down. A symbol with no family or principle yet is UNPLACED, never
 forced into one. Pattern: supply_web/gaps.py in thermodynamic-accountability-framework.
 
 Data: data/state_sensor/symbols.json. Convention: docs/STATE_SENSOR.md section 3.
@@ -34,7 +34,11 @@ def load() -> Dict[str, dict]:
 
 
 def frozen(symbol: dict, environment: Optional[dict] = None):
-    """The stored number, if ``environment`` states every condition and each one matches."""
+    """The stored number, if ``environment`` states exactly the recorded conditions.
+
+    A condition nobody recorded is refused too: how it stood when the number was
+    taken is not known. Units are the ones in the condition's own name or in the source.
+    """
     snap = symbol["frozen"]
     if snap is None:
         raise ScopeMismatchError(f"{symbol['id']} {symbol['symbol']}: no stored value, it is a relation")
@@ -42,6 +46,7 @@ def frozen(symbol: dict, environment: Optional[dict] = None):
         raise ScopeMismatchError(f"{symbol['id']} {symbol['symbol']}: conditions never recorded (VOID)")
     given = environment or {}
     off = [f"{k}={given.get(k, 'not given')}, taken at {v}" for k, v in snap["scope"].items() if given.get(k) != v]
+    off += [f"{k}={given[k]}, not recorded with the number" for k in given if k not in snap["scope"]]
     if off:
         raise ScopeMismatchError(f"{symbol['id']} {symbol['symbol']}: " + "; ".join(off))
     return snap["value"]

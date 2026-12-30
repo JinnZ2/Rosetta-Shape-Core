@@ -43,6 +43,21 @@ def test_zero_is_void_and_mixed_axes_are_refused():
         sign_states({"x": (1, 1), "y": (1, 1, 1)})
 
 
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_a_value_that_is_not_a_finite_number_has_no_sign(bad):
+    assert ss.number(bad, 1, 1) is None and ss.number(1, 1, bad) is None
+    assert ss.read_mix(["x"], inputs={"x": (0.5, bad, 0.5)})["state"] is None
+    assert sign_states({"x": (bad, 1, 1), "y": (1, 1, 1)})["void"] == ["x"]
+
+
+def test_the_shape_counts_names_not_quantities():
+    base = relation_shape({"a": ["x", "y"], "b": ["x"]})
+    again = relation_shape({"a": ["x", "x", "y", "a"], "b": ["x"]})
+    alias = relation_shape({"a": ["x", "y"], "b": ["z"]})
+    assert (base["points"], base["links"]) == (again["points"], again["links"])
+    assert (len(alias["points"]), len(alias["links"]), alias["pieces"]) == (5, 3, 2)
+
+
 def test_adding_a_relation_grows_the_shape():
     small = relation_shape({"A": ["t"]})
     grown = relation_shape({"A": ["t", "u"], "B": ["t", "u"]})

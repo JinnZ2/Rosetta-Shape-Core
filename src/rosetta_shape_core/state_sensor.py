@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from rosetta_shape_core._graph import ROOT
@@ -46,8 +47,8 @@ def corner(n: int) -> Tuple[int, int, int]:
 
 
 def number(p: float, a: float, d: float) -> Optional[int]:
-    """State number for a reading, or None when an axis is exactly zero (no sign)."""
-    if 0 in (p, a, d):
+    """State number for a reading, or None when an axis has no sign: zero, or not a finite number."""
+    if any(v == 0 or not math.isfinite(v) for v in (p, a, d)):
         return None
     return (1 if a < 0 else 0) | (2 if p < 0 else 0) | (4 if d < 0 else 0)
 

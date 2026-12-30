@@ -63,6 +63,7 @@ As a translation:
 ```
 
 - The number of corners is free. Adding a relation changes the shape. It is never a reason to refuse the relation.
+- The count is a count of names and links as they were given. Two names for one quantity count twice. Direction, repeats and a relation that depends on itself are not counted.
 - A regular solid (cube, octahedron, icosahedron, dodecahedron) is a comparison to make afterwards.
 - One part of this repo already works this way: `ontology/access/` was built on 2026-08-24 with no fixed count and no solid, on purpose (`docs/tier-separation.md`).
 - `python -m rosetta_shape_core.relation_shape` does this for any number of relations or axes (PROPOSED). Three axes with every sign combination present give the cube; four axes give 16 states and no regular solid.
@@ -131,7 +132,8 @@ The convention, from here on (PROPOSED; the wording is a translation):
 symbol        stands for a relation, written as a rate wherever one is known
 environment   every surrounding quantity the relation depends on, by name
 snapshot      a number stored for it, WITH the conditions it was taken in
-              asked for in other conditions, or with none recorded: it refuses
+              asked for in other conditions, with one missing, with one that
+              was never recorded beside it, or with none recorded: it refuses
 place         a family or a principle, or UNPLACED. Never forced into one
 VOID          a rate, a condition or a value nobody has recorded
 ```
@@ -243,6 +245,7 @@ The number 0 to 7 was carrying more than one table. That is where the sign flips
 
 - Decided 2026-12-29 by Claude, on evidence. The staged encoding file names `GEIS/octahedral_state.py` as its source, and that file holds the 8 corners. It is the older of the two (2025-11-03 against 2026-03-25). Geometric-to-Binary corrected its own text to "8 faces" in July 2026. `octa_triple.py` already steps by one bit, which is a cube edge.
 - Alternatives: two other corner numberings exist in Geometric-to-Binary, in `Engine` (`bridges/octahedral_canon.py` translates it) and in `Silicon/octahedral_state_encoder.json` v2.0. Both are cube corners too.
+- Scope: this settles which corner a number names, as a convention. The directions are the same as in GEIS; the lengths are not (0.25 per axis there, 1 here). It does not decide what any repo that reads the number should mean by it. That needs a versioned interface or a test in that repo, and is A3.
 - Go back to this if: a linked repo turns out to exchange state numbers in one of those other orders.
 
 ### A2. Settled: a step is one bit of the state's own bits
@@ -295,7 +298,7 @@ The 20-family limit is the one that stops an equation today: it can be marked UN
 - Gravity reads VOID because trust and dignity cancel exactly on arousal, so there is no sign to take.
 - The emotion encoder's list is the word "all", so it is not one reading and is left out.
 - **Limit:** 16 of 24 records read state 0, and so do 20 of the 49 stored readings. As it stands the readout separates little. The inputs lean positive, and averaging two emotions pulls towards the middle.
-- Curiosity and excitement have the same stored values, so no readout can tell them apart.
+- Curiosity and excitement have the same stored values, so no readout that uses only those three values can tell them apart. Their names, and anything else recorded about them, still can.
 
 ## 7. The linked repos as dated markers
 
@@ -318,7 +321,9 @@ As a translation: this repo is the system itself, a set of relations that move w
 | Symbolic-sensor-suite | b641e53, 2026-12-12 | none; read through its emotion lists |
 | Sovereign-Octahedral-Mandala-Substrate-SOMS- | 0195d92, 2026-12-29 | 8 states; no emotion readout found |
 
-No emotion-to-state readout found, so their state reading is VOID: Polyhedral-Intelligence 870c6f3, Symbolic-Defense-Protocol cb82e03, ai-human-audit-protocol debf82c, BioGrid2.0 80edff8, Regenerative-Intelligence-Core 3044339, Geometric-manifold- ed2980e, Fractal-Compass-Atlas 1c03aad, Fractal_Compass_Core 7871ac6, Universal-Redesign-Algorithm- adda617, Living-Intelligence-Database 53c65be, thermodynamic-accountability-framework a434d14, earth-systems-physics 772b012, PhysicsGuard fabeb56, AI-arena 4bc816e, Mathematic-economics 442a72b, The-Curriculum-of-Everything-Earth- c0d09d5, Shadow-Hunting d9f0510. (Found by keyword search, so an unusual name could be missed.) Biomachine-Ecology could not be opened.
+No emotion-to-state readout found, so their state reading is VOID: Polyhedral-Intelligence 870c6f3, Symbolic-Defense-Protocol cb82e03, ai-human-audit-protocol debf82c, BioGrid2.0 80edff8, Regenerative-Intelligence-Core 3044339, Geometric-manifold- ed2980e, Fractal-Compass-Atlas 1c03aad, Fractal_Compass_Core 7871ac6, Universal-Redesign-Algorithm- adda617, Living-Intelligence-Database 53c65be, thermodynamic-accountability-framework a434d14, earth-systems-physics 772b012, PhysicsGuard fabeb56, AI-arena 4bc816e, Mathematic-economics 442a72b, The-Curriculum-of-Everything-Earth- c0d09d5, Shadow-Hunting d9f0510. (Found by keyword search, so an unusual name could be missed.)
+
+Corrected 2026-12-29: this page first said that Biomachine-Ecology could not be opened. The link here was misspelled. The repository is biomachine_ecology, read at 43ceb6d. Its map ties one module to each of the five regular solids and lists emotion names beside each. No emotion-to-state readout found there either, so its state reading is VOID too.
 
 ### Open: links that run one way
 

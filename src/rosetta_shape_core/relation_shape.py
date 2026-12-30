@@ -19,6 +19,7 @@ Usage:
 """
 from __future__ import annotations
 
+import math
 import re
 from itertools import combinations
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
@@ -53,6 +54,10 @@ def relation_shape(relations: Mapping[str, Sequence[str]]) -> dict:
 
     A term that is itself a relation links the two. A term named by two relations is
     one point, so give two different quantities two different names.
+
+    What is counted is a simple undirected graph of the names given. It does not see
+    two names for one quantity, which way a dependence runs, how many times it is
+    listed, or a relation that depends on itself. Those need a reader of their own.
     """
     points = set(relations)
     links = []
@@ -65,14 +70,14 @@ def relation_shape(relations: Mapping[str, Sequence[str]]) -> dict:
 def sign_states(readings: Mapping[str, Sequence[float]]) -> dict:
     """States that occur in ``readings``, each a string of signs, one per axis.
 
-    ``void`` lists readings with an exact zero on some axis: no sign to take.
+    ``void`` lists readings with no sign on some axis: zero, or not a finite number.
     """
     if len({len(v) for v in readings.values()}) > 1:
         raise ValueError("every reading needs the same axes, in the same order")
     held: Dict[str, List[str]] = {}
     void = []
     for name, values in readings.items():
-        if 0 in values:
+        if any(v == 0 or not math.isfinite(v) for v in values):
             void.append(name)
         else:
             held.setdefault("".join("+" if v > 0 else "-" for v in values), []).append(name)

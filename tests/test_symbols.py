@@ -34,6 +34,10 @@ def test_snapshot_reads_only_in_its_own_conditions():
         sy.frozen(t2, dict(here, T=77))
     with pytest.raises(sy.ScopeMismatchError, match="not given"):
         sy.frozen(t2)
+    # Found by GPT, WO-ROSETTAFIX1: a condition nobody recorded used to pass unseen.
+    for extra in ({"T_units": "degC"}, {"G_readout": 999}):
+        with pytest.raises(sy.ScopeMismatchError, match="not recorded"):
+            sy.frozen(t2, {**here, **extra})
 
 
 def test_snapshot_with_no_recorded_conditions_is_refused():
