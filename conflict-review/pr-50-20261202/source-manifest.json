@@ -1,0 +1,1439 @@
+{
+  "repo": "JinnZ2/Rosetta-Shape-Core",
+  "original_pr_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/pull/50",
+  "default_branch": "main",
+  "base_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+  "head_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+  "merge_base_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+  "archive_policy": "Exact bytes; .source suffix means inactive evidence, not an executable or GitHub workflow.",
+  "files": [
+    {
+      "source_path": ".github/workflows/traffic.yml",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": ".github/workflows/traffic.yml",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": ".github/workflows/traffic.yml",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/.github/workflows/traffic.yml",
+      "archive_path": "original-head/.github/workflows/traffic.yml.source",
+      "sha256": "f243a261526adbeef6a2910b141e8be1faf2a5da45e85d6d49a47ab8c07ddcdc",
+      "git_blob_sha": "6be98147676222f71a47a59adc3208d1c14c61ba",
+      "bytes": 1316
+    },
+    {
+      "source_path": "GLYPH_METHOD_EXAMPLES.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "GLYPH_METHOD_EXAMPLES.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "GLYPH_METHOD_EXAMPLES.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/GLYPH_METHOD_EXAMPLES.md",
+      "archive_path": "original-head/GLYPH_METHOD_EXAMPLES.md.source",
+      "sha256": "b5903f107dfa58660665f0af0eee48291bd8d272c18d9a5df821a297e17608c4",
+      "git_blob_sha": "d622ecf8c4e268e511102b2ff6eac735b5593923",
+      "bytes": 2392
+    },
+    {
+      "source_path": "README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/7d60cce8a452a82a7a4ebb9d1f749b124c84001b/README.md",
+      "archive_path": "merge-base/README.md.source",
+      "sha256": "16b478ca84d7842e20abfa784f22ebf63c29b00ab7c0e953d64731f85bd58fc0",
+      "git_blob_sha": "aa5fbc7b0753a499777e4d4a7a49ff64199aca44",
+      "bytes": 7227
+    },
+    {
+      "source_path": "README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/e9fb755251253524dc9715753339baadd60aeb87/README.md",
+      "archive_path": "main/README.md.source",
+      "sha256": "c696e48481aaea46f6102f0fbe0aa90ed81e1c5f39681d0f94cbe8d374a7d2e1",
+      "git_blob_sha": "605fbdabbac4977d68be41e3336152e0cb08e03e",
+      "bytes": 8027
+    },
+    {
+      "source_path": "README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/README.md",
+      "archive_path": "original-head/README.md.source",
+      "sha256": "d88f4306155fdc3962a484932ff2b05e993f08e5434873fc9a40fadb7aa73538",
+      "git_blob_sha": "e037b48790d7ac6138d9543c63e9423cd26cecb1",
+      "bytes": 7880
+    },
+    {
+      "source_path": "scripts/traffic_pull.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "scripts/traffic_pull.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "scripts/traffic_pull.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/scripts/traffic_pull.py",
+      "archive_path": "original-head/scripts/traffic_pull.py.source",
+      "sha256": "2ff534c57a1e7d8d5cd5d4cfc14327106fc39236416f6560014c362e76407b9d",
+      "git_blob_sha": "4e5e0dbc326d115e338acdd63f2681a7af8ad639",
+      "bytes": 12006
+    },
+    {
+      "source_path": "tests/test_bin_landing_r2.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests/test_bin_landing_r2.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests/test_bin_landing_r2.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests/test_bin_landing_r2.py",
+      "archive_path": "original-head/tests/test_bin_landing_r2.py.source",
+      "sha256": "fb2cd60b44b6f5472ec694e794a0c3e277cbaf60e1a1945a723d391e8004a67b",
+      "git_blob_sha": "95bf71b8ca7d102f332a1faf7bae2081475f4839",
+      "bytes": 1429
+    },
+    {
+      "source_path": "tests/test_scope_stamp.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests/test_scope_stamp.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests/test_scope_stamp.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests/test_scope_stamp.py",
+      "archive_path": "original-head/tests/test_scope_stamp.py.source",
+      "sha256": "3d1cb2a287cee62bba540de359b0ce09320edb20576a0736fcec481608f13b9a",
+      "git_blob_sha": "522ccb79c2e3a521cdd1c4678682cdc97436bd81",
+      "bytes": 1059
+    },
+    {
+      "source_path": "tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md",
+      "archive_path": "original-head/tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md.source",
+      "sha256": "4414ffc6dc81a534c07b5d7d07249e1d36e02154ef7f665ebaaaa1bd968f1c40",
+      "git_blob_sha": "340c625eba2cd4f50830cf8efb293ac7fca2b965",
+      "bytes": 4918
+    },
+    {
+      "source_path": "tests_bin_landing/PREREG_AMENDMENT_2.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/PREREG_AMENDMENT_2.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/PREREG_AMENDMENT_2.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/PREREG_AMENDMENT_2.md",
+      "archive_path": "original-head/tests_bin_landing/PREREG_AMENDMENT_2.md.source",
+      "sha256": "f1feb37b057d37c813042e3fe6fb9bd10e702fb862469e77689773e655bd2f34",
+      "git_blob_sha": "23a67cb4696a61df79a7d2a1632e9fefaae721ba",
+      "bytes": 1741
+    },
+    {
+      "source_path": "tests_bin_landing/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/7d60cce8a452a82a7a4ebb9d1f749b124c84001b/tests_bin_landing/README.md",
+      "archive_path": "merge-base/tests_bin_landing/README.md.source",
+      "sha256": "1021263e60e0ddbb266260852cfa3fb8d64aac604dcd4cb75a1e6b8888d8ba57",
+      "git_blob_sha": "31a731f848495c32e8ef0057e1dc27270070acc8",
+      "bytes": 6113
+    },
+    {
+      "source_path": "tests_bin_landing/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/e9fb755251253524dc9715753339baadd60aeb87/tests_bin_landing/README.md",
+      "archive_path": "main/tests_bin_landing/README.md.source",
+      "sha256": "1021263e60e0ddbb266260852cfa3fb8d64aac604dcd4cb75a1e6b8888d8ba57",
+      "git_blob_sha": "31a731f848495c32e8ef0057e1dc27270070acc8",
+      "bytes": 6113
+    },
+    {
+      "source_path": "tests_bin_landing/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/README.md",
+      "archive_path": "original-head/tests_bin_landing/README.md.source",
+      "sha256": "bf641c2ea2ed18d78b08f75cd075e1d254403f7239946c22f2a5b78e920a1633",
+      "git_blob_sha": "50bbc56d091519613fb3737fde9961550d7d2ab6",
+      "bytes": 6650
+    },
+    {
+      "source_path": "tests_bin_landing/answers/deepseek_2026-11-02.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/answers/deepseek_2026-11-02.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/answers/deepseek_2026-11-02.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/answers/deepseek_2026-11-02.txt",
+      "archive_path": "original-head/tests_bin_landing/answers/deepseek_2026-11-02.txt.source",
+      "sha256": "a3eb106b2f56f8baa15c17ff995e7c50cc91a8f3fafcb62345eb7bbc0bd35b88",
+      "git_blob_sha": "0c80dba401a455501eec79db68e0783baa739f71",
+      "bytes": 41708
+    },
+    {
+      "source_path": "tests_bin_landing/blind_key.csv",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/blind_key.csv",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/blind_key.csv",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/blind_key.csv",
+      "archive_path": "original-head/tests_bin_landing/blind_key.csv.source",
+      "sha256": "b2a53d4a9c6678c2583983953468e7d66b6be783de16d6b413259cdc862193e9",
+      "git_blob_sha": "3ac45c828d72c12dd465ac5ad43ecfb72f131444",
+      "bytes": 12330
+    },
+    {
+      "source_path": "tests_bin_landing/blind_sheet.csv",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/blind_sheet.csv",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/blind_sheet.csv",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/blind_sheet.csv",
+      "archive_path": "original-head/tests_bin_landing/blind_sheet.csv.source",
+      "sha256": "c29855c1c41be186f045052c22a4fdfa89e687793c81688d0f48f10ea3912d66",
+      "git_blob_sha": "5aab3959931ea440931959552be9897386747423",
+      "bytes": 41481
+    },
+    {
+      "source_path": "tests_bin_landing/results.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/results.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing/results.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/results.json",
+      "archive_path": "original-head/tests_bin_landing/results.json.source",
+      "sha256": "d49925eb7b460d0a3b066fc21a110a6ce4a382a36a5985d0805f7bebf1d3064d",
+      "git_blob_sha": "3615a8e8052beca1e2ae54136d57bbdcd6591a7e",
+      "bytes": 137963
+    },
+    {
+      "source_path": "tests_bin_landing/score.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/7d60cce8a452a82a7a4ebb9d1f749b124c84001b/tests_bin_landing/score.py",
+      "archive_path": "merge-base/tests_bin_landing/score.py.source",
+      "sha256": "b178d3da5af01f073d43fe817043f9afa3e466e56eb148e7356f72e8dbe50589",
+      "git_blob_sha": "976e4d09f7c15f8a4ceaeddb3b0c57b1b4483392",
+      "bytes": 28261
+    },
+    {
+      "source_path": "tests_bin_landing/score.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/e9fb755251253524dc9715753339baadd60aeb87/tests_bin_landing/score.py",
+      "archive_path": "main/tests_bin_landing/score.py.source",
+      "sha256": "b178d3da5af01f073d43fe817043f9afa3e466e56eb148e7356f72e8dbe50589",
+      "git_blob_sha": "976e4d09f7c15f8a4ceaeddb3b0c57b1b4483392",
+      "bytes": 28261
+    },
+    {
+      "source_path": "tests_bin_landing/score.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing/score.py",
+      "archive_path": "original-head/tests_bin_landing/score.py.source",
+      "sha256": "6c7aeb18490e17612f8074af50b698ed7d788ec25c4c62f5d6b4f8d32ed50cb0",
+      "git_blob_sha": "8c4081b663044196ca52307d271729c58ea99032",
+      "bytes": 31060
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PILOT_R2.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PILOT_R2.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PILOT_R2.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/PILOT_R2.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/PILOT_R2.txt.source",
+      "sha256": "b67473cefa0314f2197d464caca9100148606fb37a4c264a7c552f7a805d2178",
+      "git_blob_sha": "77aaddff5d1fbc5cc888c4b6c3ac34994f505a1a",
+      "bytes": 25533
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PREREG_R2.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PREREG_R2.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/PREREG_R2.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/PREREG_R2.md",
+      "archive_path": "original-head/tests_bin_landing_r2/PREREG_R2.md.source",
+      "sha256": "d120263816db0a39b4cf709d0f3876aea324d4eb209dcb295a2c724b1b7f6afa",
+      "git_blob_sha": "38da462890b7e0d3424d01b16d67f648cdf83c73",
+      "bytes": 12831
+    },
+    {
+      "source_path": "tests_bin_landing_r2/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/README.md",
+      "archive_path": "original-head/tests_bin_landing_r2/README.md.source",
+      "sha256": "15b985ab4c0bf36183c61286466a00ac57625e1372abf07d985251924e3fbde1",
+      "git_blob_sha": "cc97f57e813468825df88075a2e53f3eec97fe38",
+      "bytes": 3311
+    },
+    {
+      "source_path": "tests_bin_landing_r2/answers/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/answers/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/answers/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/answers/README.md",
+      "archive_path": "original-head/tests_bin_landing_r2/answers/README.md.source",
+      "sha256": "a3de2b47e2c7eaa58eade57b57b541f0f45570eac3838f688a01f99ee820ada2",
+      "git_blob_sha": "1537abfd9693a589a556f330ef2cac7a7c536c41",
+      "bytes": 283
+    },
+    {
+      "source_path": "tests_bin_landing_r2/gen_r2.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/gen_r2.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/gen_r2.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/gen_r2.py",
+      "archive_path": "original-head/tests_bin_landing_r2/gen_r2.py.source",
+      "sha256": "4c9fd7c17967706ccc9737bf75c878e8604502cb491c81b7a7b4c042d2f6880e",
+      "git_blob_sha": "26977bffa23d6adcb0c98b638456a4d43d04ca14",
+      "bytes": 6582
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-06ECFF.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-06ECFF.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-06ECFF.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S1-06ECFF.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S1-06ECFF.txt.source",
+      "sha256": "1ac1845442cb439b13ce0727b554134eb58e76238bf83ac95bdf7b3924e8f99d",
+      "git_blob_sha": "d4c767385e7816e2efd25051875f070aed9791d7",
+      "bytes": 7706
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-58051F.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-58051F.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-58051F.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S1-58051F.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S1-58051F.txt.source",
+      "sha256": "7c17d858fccc3d0204898773d8e13939f5fdaaf6f39702c94cbc8f2e0ba9bb9a",
+      "git_blob_sha": "63e5670c33957bef52333273356bd7c3b8e6c438",
+      "bytes": 8832
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-E773AB.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-E773AB.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S1-E773AB.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S1-E773AB.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S1-E773AB.txt.source",
+      "sha256": "c9b0d37ed019a9f2bd0f8f609fca4bcc4cc170649524c044c9c10f8c8b31da23",
+      "git_blob_sha": "0eff212207b77dd1c0ac63f6018ba976522a4362",
+      "bytes": 8611
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-070EA4.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-070EA4.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-070EA4.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S2-070EA4.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S2-070EA4.txt.source",
+      "sha256": "66cce02ffd5e2f7a441138f0d937a41dabd3181bb4aa68bf80379d0dc422a4c8",
+      "git_blob_sha": "5c36a2e618aa06265c49a4adaf680c82f47c9640",
+      "bytes": 8614
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt.source",
+      "sha256": "5a79909e05d3e02d839979ae277740dbfd5e4025535db13d98935563951ad63a",
+      "git_blob_sha": "902d1f486265400d5cae5b626a8172b8fd04abcf",
+      "bytes": 7709
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-AF3F46.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-AF3F46.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/R2S2-AF3F46.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/R2S2-AF3F46.txt",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/R2S2-AF3F46.txt.source",
+      "sha256": "8e557181bc3e4a3cb1351d180d8cb8099aa19a7ba0dbe514ffbc1b5ed76cef09",
+      "git_blob_sha": "089024dfc52855d84fc9ff76bb0140332062d3e1",
+      "bytes": 8835
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/key.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/key.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/prompts/key.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/prompts/key.json",
+      "archive_path": "original-head/tests_bin_landing_r2/prompts/key.json.source",
+      "sha256": "2b68bc17a1eabbb5da5aca6d0d87604381083914f348dbf0cb4f9107d46b3435",
+      "git_blob_sha": "34e7460f936a80ff49dc13e51a5da328b1e88002",
+      "bytes": 1382
+    },
+    {
+      "source_path": "tests_bin_landing_r2/score_r2.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/score_r2.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/score_r2.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/score_r2.py",
+      "archive_path": "original-head/tests_bin_landing_r2/score_r2.py.source",
+      "sha256": "f4e1ef50b8196a594546865350ae28202dbc649d1509eb853db05abb7e8264cb",
+      "git_blob_sha": "05bc488c2bab99f1f2b28ab48c82ed383c62828a",
+      "bytes": 24309
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/stimuli_r2.json",
+      "archive_path": "original-head/tests_bin_landing_r2/stimuli_r2.json.source",
+      "sha256": "feedd6dabe1225bf854507d7cbad4fb134a9814b43f1868202960f5caf6ac4df",
+      "git_blob_sha": "fb8720c0de72b94126296437daef24513494ed28",
+      "bytes": 23844
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2_set2.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2_set2.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_bin_landing_r2/stimuli_r2_set2.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_bin_landing_r2/stimuli_r2_set2.json",
+      "archive_path": "original-head/tests_bin_landing_r2/stimuli_r2_set2.json.source",
+      "sha256": "914221ff511bf51b96cc29a7e728e91edbf6b77a3ad3040c0f217cd0eec110d3",
+      "git_blob_sha": "105d36b2f2614945981e94cd01c920d542fab00e",
+      "bytes": 23856
+    },
+    {
+      "source_path": "tests_scope_stamp/PILOT_SCOPE.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/PILOT_SCOPE.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/PILOT_SCOPE.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/PILOT_SCOPE.txt",
+      "archive_path": "original-head/tests_scope_stamp/PILOT_SCOPE.txt.source",
+      "sha256": "526349841fd1566e149db3d6edc782ce1f40f8782c1e483c76bb3ea60ec37350",
+      "git_blob_sha": "72ab563547a08fe6f2d17de8f52ee4979efecef2",
+      "bytes": 6394
+    },
+    {
+      "source_path": "tests_scope_stamp/PREREG_SCOPE.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/PREREG_SCOPE.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/PREREG_SCOPE.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/PREREG_SCOPE.md",
+      "archive_path": "original-head/tests_scope_stamp/PREREG_SCOPE.md.source",
+      "sha256": "53f3c2bbd221152f82d0151efee807262361e6bee0f16d5fa0db1f455b8554bc",
+      "git_blob_sha": "64cb0c92a612f72cfef947a5d8e26a5db5299bc5",
+      "bytes": 8668
+    },
+    {
+      "source_path": "tests_scope_stamp/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/README.md",
+      "archive_path": "original-head/tests_scope_stamp/README.md.source",
+      "sha256": "05d9be29958b379d418c059970dea7049210fddb5717f7f9c331a6731afa6e2b",
+      "git_blob_sha": "e7e998e09998aecb0835c2dc488f13a5cbb31ef8",
+      "bytes": 2675
+    },
+    {
+      "source_path": "tests_scope_stamp/answers/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/answers/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/answers/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/answers/README.md",
+      "archive_path": "original-head/tests_scope_stamp/answers/README.md.source",
+      "sha256": "f01d261eff379d2debbbdbae559709d52e6a917a687ec56c40d634e4ee7a851c",
+      "git_blob_sha": "0a748b7bad125ebbb3ecb290f9b1695cef390cb7",
+      "bytes": 284
+    },
+    {
+      "source_path": "tests_scope_stamp/build_items.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/build_items.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/build_items.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/build_items.py",
+      "archive_path": "original-head/tests_scope_stamp/build_items.py.source",
+      "sha256": "e327f1df2071e6e3b37169677a80b0e63d13f45c7220f3b30db63b982795b36c",
+      "git_blob_sha": "f35b93c2a6d50aa15e305571499452bced054905",
+      "bytes": 12713
+    },
+    {
+      "source_path": "tests_scope_stamp/items_scope.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/items_scope.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/items_scope.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/items_scope.json",
+      "archive_path": "original-head/tests_scope_stamp/items_scope.json.source",
+      "sha256": "da59b982e1f621b76fa3f6afb43ed40951295293c1839f3e9646206b9a2ba73e",
+      "git_blob_sha": "ac9625226903353a276bc2d2ec96a5e388e543ef",
+      "bytes": 17460
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-6A114D.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-6A114D.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-6A114D.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/prompts/SC1-6A114D.txt",
+      "archive_path": "original-head/tests_scope_stamp/prompts/SC1-6A114D.txt.source",
+      "sha256": "0d86e00bface18f6fc6661b4b9e26c847b23493f93f217c45535f59a900b6fae",
+      "git_blob_sha": "c14fa67e46a6299563a81a84a35cea9b72558ecc",
+      "bytes": 3119
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-AC7456.txt",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-AC7456.txt",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/SC1-AC7456.txt",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/prompts/SC1-AC7456.txt",
+      "archive_path": "original-head/tests_scope_stamp/prompts/SC1-AC7456.txt.source",
+      "sha256": "48a0aa4ef4735cd604ef8f082604083b4ce25f5b99bc3734be78efacfe06fa7f",
+      "git_blob_sha": "20730a977f71d4680628d1b28660bc880425bf98",
+      "bytes": 2974
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/key.json",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/key.json",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/prompts/key.json",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/prompts/key.json",
+      "archive_path": "original-head/tests_scope_stamp/prompts/key.json.source",
+      "sha256": "d6d3c214b90dc8328c6178a9737c38c7ec55842602ebd29d3a7066d0f30e4692",
+      "git_blob_sha": "736cfb0917a38acf19fb5c264f68fb1a0ad0c90a",
+      "bytes": 540
+    },
+    {
+      "source_path": "tests_scope_stamp/score_scope.py",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/score_scope.py",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "tests_scope_stamp/score_scope.py",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/tests_scope_stamp/score_scope.py",
+      "archive_path": "original-head/tests_scope_stamp/score_scope.py.source",
+      "sha256": "0c13e50e63639eba08a94ad0e947d78b3e071a7406b2f0f876ea8e1b0d9cfa3d",
+      "git_blob_sha": "2ddb08e886a21608ec12209169f334d410c501e4",
+      "bytes": 18834
+    },
+    {
+      "source_path": "traffic/README.md",
+      "source_revision": "merge-base",
+      "source_sha": "7d60cce8a452a82a7a4ebb9d1f749b124c84001b",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "traffic/README.md",
+      "source_revision": "main",
+      "source_sha": "e9fb755251253524dc9715753339baadd60aeb87",
+      "source_url": "VOID",
+      "archive_path": "VOID",
+      "sha256": "VOID",
+      "git_blob_sha": "VOID",
+      "bytes": "VOID"
+    },
+    {
+      "source_path": "traffic/README.md",
+      "source_revision": "original-head",
+      "source_sha": "dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72",
+      "source_url": "https://github.com/JinnZ2/Rosetta-Shape-Core/blob/dd27f3c7d5fae73c317aa212b67b8fcf3f52bd72/traffic/README.md",
+      "archive_path": "original-head/traffic/README.md.source",
+      "sha256": "2aa4edb9de418e0cbbaf6ec286f12b7d49bbc2fa7b375897d5f99d1b427323fe",
+      "git_blob_sha": "0e30e6e06e95f849a39c3300d74dcfaf697c6cc2",
+      "bytes": 3482
+    }
+  ],
+  "original_changes": [
+    [
+      "A",
+      ".github/workflows/traffic.yml"
+    ],
+    [
+      "A",
+      "GLYPH_METHOD_EXAMPLES.md"
+    ],
+    [
+      "M",
+      "README.md"
+    ],
+    [
+      "A",
+      "scripts/traffic_pull.py"
+    ],
+    [
+      "A",
+      "tests/test_bin_landing_r2.py"
+    ],
+    [
+      "A",
+      "tests/test_scope_stamp.py"
+    ],
+    [
+      "A",
+      "tests_bin_landing/PILOT_RESULTS_deepseek_2026-11-02.md"
+    ],
+    [
+      "A",
+      "tests_bin_landing/PREREG_AMENDMENT_2.md"
+    ],
+    [
+      "M",
+      "tests_bin_landing/README.md"
+    ],
+    [
+      "A",
+      "tests_bin_landing/answers/deepseek_2026-11-02.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing/blind_key.csv"
+    ],
+    [
+      "A",
+      "tests_bin_landing/blind_sheet.csv"
+    ],
+    [
+      "A",
+      "tests_bin_landing/results.json"
+    ],
+    [
+      "M",
+      "tests_bin_landing/score.py"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/PILOT_R2.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/PREREG_R2.md"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/README.md"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/answers/README.md"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/gen_r2.py"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S1-06ECFF.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S1-58051F.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S1-E773AB.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S2-070EA4.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S2-A6AC6C.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/R2S2-AF3F46.txt"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/prompts/key.json"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/score_r2.py"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/stimuli_r2.json"
+    ],
+    [
+      "A",
+      "tests_bin_landing_r2/stimuli_r2_set2.json"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/PILOT_SCOPE.txt"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/PREREG_SCOPE.md"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/README.md"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/answers/README.md"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/build_items.py"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/items_scope.json"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/prompts/SC1-6A114D.txt"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/prompts/SC1-AC7456.txt"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/prompts/key.json"
+    ],
+    [
+      "A",
+      "tests_scope_stamp/score_scope.py"
+    ],
+    [
+      "A",
+      "traffic/README.md"
+    ]
+  ],
+  "main_changes": [
+    [
+      "M",
+      ". github/workflows/ai.yml"
+    ],
+    [
+      "M",
+      ".github/workflows/ai.yml"
+    ],
+    [
+      "M",
+      ".github/workflows/ci.yml"
+    ],
+    [
+      "M",
+      "AI_INDEX.json"
+    ],
+    [
+      "M",
+      "AI_NOTES.md"
+    ],
+    [
+      "A",
+      "AUDIT_LINK.md"
+    ],
+    [
+      "M",
+      "DIR_LIST.md"
+    ],
+    [
+      "M",
+      "FILE_LIST.md"
+    ],
+    [
+      "M",
+      "READING_PROTOCOL.md"
+    ],
+    [
+      "M",
+      "README.md"
+    ],
+    [
+      "A",
+      "audit/PROJECT_STATUS.json"
+    ],
+    [
+      "A",
+      "audit/number-provenance-2026-12-01/README.md"
+    ],
+    [
+      "A",
+      "audit/number-provenance-2026-12-01/register.json"
+    ],
+    [
+      "M",
+      "prompts/system_prompt.txt"
+    ],
+    [
+      "M",
+      "protocols/mandala-compute-protocol.md"
+    ],
+    [
+      "M",
+      "protocols/seed-growth-protocol.md"
+    ]
+  ]
+}

@@ -1,0 +1,16 @@
+M	. github/workflows/ai.yml
+M	.github/workflows/ai.yml
+M	.github/workflows/ci.yml
+M	AI_INDEX.json
+M	AI_NOTES.md
+A	AUDIT_LINK.md
+M	DIR_LIST.md
+M	FILE_LIST.md
+M	READING_PROTOCOL.md
+M	README.md
+A	audit/PROJECT_STATUS.json
+A	audit/number-provenance-2026-12-01/README.md
+A	audit/number-provenance-2026-12-01/register.json
+M	prompts/system_prompt.txt
+M	protocols/mandala-compute-protocol.md
+M	protocols/seed-growth-protocol.md
