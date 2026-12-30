@@ -80,8 +80,10 @@
       {"name": "M_Z", "what": "Z mass", "unit": "eV"}
     ],
     "zones": {"safe": "Lowest order. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "Loop corrections shift the mass relation. The strong force is not included."},
-    "units_check": "M_W ~ g*v ~ M_Z*g/e",
-    "correction": {"date": "2026-12-29", "note": "The formula names the groups but gives no equation. Also, two separate couplings, g and g', remain: the two forces are mixed, not reduced to one."}
+    "units_check": "M_W ~ g*v ~ M_Z",
+    "correction": {"date": "2026-12-29", "note": "The formula names the groups but gives no equation. Also, two separate couplings, g and g', remain: the two forces are mixed, not reduced to one."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "The tree-level mass relation is M_W = g v / 2 = M_Z cos θ_W = M_Z e / g'. The old units line M_Z g/e = M_Z / sin θ_W is not M_Z cos θ_W. The two couplings g and g' are distinct; the checker now keeps distinct keys and rejects duplicate keys. The relation is lowest order; loop corrections and the strong force are outside it."}],
+      "superseded": [{"date": "2026-12-30", "field": "units_check", "text": "M_W ~ g*v ~ M_Z*g/e"}]
   },
   "explore_paths": [
     { "question": "What is the most unified description of all fundamental forces?", "follow": "PRINCIPLE.P01", "why": "Every unification in physics works by finding a larger symmetry group — P12 and P01 are linked by the Weinberg-Salam-Glashow pattern: bigger symmetry = more unity" },

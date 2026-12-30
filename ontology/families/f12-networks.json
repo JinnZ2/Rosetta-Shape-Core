@@ -52,7 +52,8 @@
       "zones": {"safe": "Large random networks with few short loops. The short form 1/⟨k⟩ is for evenly random (Erdős-Rényi) networks only.", "breaks": "Lattices and clustered networks. With very large hubs ⟨k²⟩ grows without end and p_c goes to zero."},
       "units_check": null,
       "units_note": "shares and counts only",
-      "correction": {"date": "2026-12-29", "note": "The formula holds for evenly random networks, not for the scale-free ones this file describes. The relation covers both.", "source": "https://arxiv.org/pdf/2101.11761"}
+      "correction": {"date": "2026-12-29", "note": "The formula holds for evenly random networks, not for the scale-free ones this file describes. The relation covers both.", "source": "https://arxiv.org/pdf/2101.11761"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Scope: the formula p_c = ⟨k⟩/(⟨k²⟩ − ⟨k⟩) assumes independent branching and uncorrelated mixing on a locally tree-like graph. Bipartite degrees 2 and 4 alternating have excess degrees 1 and 3, so the threshold is 1/√3, not 1/2. A diverging second moment alone also needs qualification about the first moment and mixing. All quantities are dimensionless; no rate is given."}]
     }
   ],
   "resonates_with": ["FAMILY.F15", "FAMILY.F03", "PRINCIPLE.P05", "PRINCIPLE.P07"],

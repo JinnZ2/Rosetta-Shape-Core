@@ -35,7 +35,8 @@
       ],
       "zones": {"safe": "Many oscillators, each coupled weakly and equally to all the others.", "breaks": "Strong coupling that changes amplitude as well as phase; sparse or delayed links."},
       "units_check": "θi/t ~ ωi ~ K/N",
-      "correction": {"date": "2026-12-29", "note": "Locking is not automatic. It starts only above a critical coupling, K_c = 2/(π g(0)), where g(0) is the density of natural frequencies at their centre.", "source": "https://www.wpi-aimr.tohoku.ac.jp/chiba/paper/kuramoto_daido.pdf"}
+      "correction": {"date": "2026-12-29", "note": "Locking is not automatic. It starts only above a critical coupling, K_c = 2/(π g(0)), where g(0) is the density of natural frequencies at their centre.", "source": "https://www.wpi-aimr.tohoku.ac.jp/chiba/paper/kuramoto_daido.pdf"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Scope of the threshold: it is the standard noiseless mean-field onset for a spread of natural frequencies, not an 'always' or 'never' lock. Two identical phases stay together even at K = 0. Two oscillators whose phases differ by δ obey δ̇ = -(K/N) sin δ at equal frequencies, fixing the sign and the factor 1/N. Partial synchrony differs from full lock. The units check covers the rate and coupling terms only; it omits the dimensionless phase and sum."}]
     },
     {
       "name": "Fourier Series",

@@ -51,8 +51,10 @@
         {"name": "χ(0)", "what": "response to a steady push", "unit": "m/N"}
       ],
       "zones": {"safe": "At balance, for small pushes, with ħω far below kT.", "breaks": "Driven, ageing or living systems. At high frequency kT is replaced by (ħω/2) coth(ħω/2kT)."},
-      "units_check": "Sω ~ k*T/ω*χω ~ x2/ω ~ k*T*χ0/ω",
-      "correction": {"date": "2026-12-29", "note": "The formula sets a function of time equal to a function of frequency. The relation keeps each on its own side: one line per frequency, one for the total.", "source": "https://en.wikipedia.org/wiki/Fluctuation%E2%80%93dissipation_theorem"}
+      "units_check": "Sω ~ k*T/ω*χppω ~ x2/ω ~ k*T*χ0/ω",
+      "correction": {"date": "2026-12-29", "note": "The formula sets a function of time equal to a function of frequency. The relation keeps each on its own side: one line per frequency, one for the total.", "source": "https://en.wikipedia.org/wiki/Fluctuation%E2%80%93dissipation_theorem"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Conventions: S(ω) is the two-sided angular-frequency spectrum of a centered x (zero mean), with a conjugate force, in classical equilibrium. Integrating S(ω)/(2π) and using χ(0) = (2/π) ∫₀^∞ χ''(ω)/ω dω gives ⟨x²⟩ = k T χ(0) under a causal, decaying response. A one-sided spectrum doubles the positive-frequency side, and a nonzero mean adds a DC term. A Fourier transform of a correlation does not by itself imply a response. The units check omits force normalization and now uses distinct environment keys for χ''(ω)."}],
+      "superseded": [{"date": "2026-12-30", "field": "units_check", "text": "Sω ~ k*T/ω*χω ~ x2/ω ~ k*T*χ0/ω"}]
     }
   ],
   "resonates_with": ["FAMILY.F05", "FAMILY.F17", "PRINCIPLE.P10", "PRINCIPLE.P02"],

@@ -67,7 +67,8 @@
     ],
     "zones": {"safe": "K = 0, flat space: the sum is π and exactly one parallel exists.", "breaks": "K above zero, no parallels, sum over π. K below zero, many parallels, sum under π."},
     "units_check": "α ~ β ~ γ ~ K*A",
-    "correction": {"date": "2026-12-29", "note": "The formula is a sentence. The angle sum of a triangle says the same thing as an equation, given Euclid's other axioms."}
+    "correction": {"date": "2026-12-29", "note": "The formula is a sentence. The angle sum of a triangle says the same thing as an equation, given Euclid's other axioms."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Scope: the angle-excess relation holds for a geodesic triangle that bounds a disk. It states the neutral-geometry assumption: local flatness alone does not specify the global Euclidean plane; removing the origin from the Euclidean plane leaves the maximal vertical and horizontal geodesics through (0,1) missing the punctured x-axis. Euclid's parallel postulate is not the only axiom whose replacement changes the geometry; the correction is to the exclusivity of 'the one axiom', not to the angle-sum equation. The units check covers angles and curvature-area, while the rate form loses the integration constant."}]
   },
   "explore_paths": [
     { "question": "What happens to geometry at quantum and cosmological scales?", "follow": "FAMILY.F18", "why": "General relativity shows geometry is dynamical — mass curves spacetime; F18 is F09 made physical and dynamic" },

@@ -231,3 +231,33 @@ RATES = {
 def test_rate_form_matches_the_slope(name):
     f, slope = RATES[name]
     assert rate(f, 0.7) == pytest.approx(slope(0.7), rel=1e-5)
+
+
+def test_relation_audit_rejects_a_false_numeric_relation():
+    eq = dict(by_name("PRINCIPLE.P12", "Einstein's Mass-Energy"), relation="0 = 1")
+    status, detail = eqs.relation_status(eq)
+    assert status == "fail" and "false" in detail
+    assert any("relation is false" in f for f in eqs.findings(eq))
+
+
+def test_relation_audit_says_when_it_did_not_read(capsys):
+    eq = by_name("PRINCIPLE.P12", "Einstein's Mass-Energy")
+    status, detail = eqs.relation_status(eq)
+    assert status in ("unchecked", "partial") and "not checked" in detail
+    assert eqs.main([]) == 0
+    summary = capsys.readouterr().out
+    assert "Unparsed relation clauses are NOT checked" in summary
+    assert "not checked" in summary
+
+
+def test_g_and_gprime_keep_distinct_keys():
+    assert eqs.key("g") == "g" and eqs.key("g'") == "gp"
+    eq = by_name("PRINCIPLE.P12", "Electroweak Unification")
+    assert eqs.check_units(eq) is None
+
+
+def test_units_rejects_two_names_colliding_with_different_units():
+    eq = {"environment": [{"name": "m", "what": "a", "unit": "m"},
+                          {"name": "m̄", "what": "b", "unit": "s"}],
+          "units_check": "m ~ m"}
+    assert "share key" in eqs.check_units(eq)

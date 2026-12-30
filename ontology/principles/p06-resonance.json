@@ -38,12 +38,14 @@
       ],
       "zones": {"safe": "Light damping, Q well above 1.", "breaks": "Heavy damping: the two definitions then differ. Loss that grows with amplitude has no single Q."},
       "units_check": "Q ~ ω0/Δω ~ ω0*E/P_loss",
-      "correction": {"date": "2026-12-29", "note": "A factor 2π is missing, and the loss has to be counted per cycle. The width form matches it closely when Q is high.", "source": "https://en.wikipedia.org/wiki/Q_factor"}
+      "correction": {"date": "2026-12-29", "note": "A factor 2π is missing, and the loss has to be counted per cycle. The width form matches it closely when Q is high.", "source": "https://en.wikipedia.org/wiki/Q_factor"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Conditions: integrating dE/dt = −(ω₀/Q)E over one cycle gives fractional loss 1 − exp(−2π/Q), approximately 2π/Q for high Q. Q = 2π(stored energy)/(energy lost per cycle) holds for weak loss; the width form ω₀/Δω requires an isolated resonance with half-power points and steady drive or weak loss. The units check omits time decay and the cycle convention."}]
     },
     {
       "name": "Orbital Resonance",
-      "formula": "T₁/T₂ = n/m (rational ratio)",
-      "why": "Planets lock orbital periods into integer ratios via gravitational resonance — structures the solar system",
+      "formula": "T₁/T₂ ≈ n/m, with φ swinging about one value (not a strict integer ratio)",
+      "why": "Orbital resonances sit near integer period ratios; precession can offset the ratio, and bounded libration of the resonant angle is the test",
+      "relation": "near-commensurability with precession: a bounded libration of φ around a fixed value implies the resonant angle's mean rate is zero; for φ = 2λ₂ − λ₁ − ϖ₁, 2n₂ − n₁ − ϖ̇₁ = 0, so with n₂ = 1 and ϖ̇₁ = 0.02 the mean n₁ is 1.98, not 2",
       "rate_form": "d²φ/dt² = -ω_L² sin φ, the pendulum form",
       "environment": [
         {"name": "T₁", "what": "first orbital period", "unit": "s"},
@@ -53,9 +55,11 @@
         {"name": "φ", "what": "resonance angle, a mix of the two positions and the direction of an ellipse", "unit": "rad"},
         {"name": "ω_L", "what": "slow swing rate of φ", "unit": "rad/s"}
       ],
-      "zones": {"safe": "A small-number ratio, and φ that swings about one value instead of circling.", "breaks": "A near ratio alone. Jupiter and Saturn are close to 5:2 and not locked. Some resonances clear orbits out."},
+      "zones": {"safe": "A near ratio, and φ that swings about one value instead of circling; an exact period ratio is neither necessary nor sufficient.", "breaks": "A near ratio alone. Jupiter and Saturn are close to 5:2 and not locked. Some resonances clear orbits out."},
       "units_check": "T1 ~ T2",
-      "correction": {"date": "2026-12-29", "note": "A whole-number ratio is needed but not enough. The test is whether φ swings or circles. In the solar system some pairs are locked and most are not."}
+      "correction": {"date": "2026-12-29", "note": "A whole-number ratio is needed but not enough. The test is whether φ swings or circles. In the solar system some pairs are locked and most are not."},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Exact commensurability is neither necessary nor sufficient. Precession can offset the period ratio; Jupiter and Saturn are near 5:2 and not locked. The test is near commensurability together with bounded libration of the resonant angle φ, not a period ratio alone. For φ = 2λ₂ − λ₁ − ϖ₁, bounded libration implies mean 2n₂ − n₁ − ϖ̇₁ = 0; with mean n₂ = 1 and ϖ̇₁ = 0.02, mean n₁ = 1.98 rather than 2. The pendulum form d²φ/dt² = −ω_L² sin φ oscillates about zero and does not enforce an exact ratio. The units check compares periods only."}],
+      "superseded": [{"date": "2026-12-30", "field": "formula", "text": "T₁/T₂ = n/m (rational ratio)"}, {"date": "2026-12-30", "field": "why", "text": "Planets lock orbital periods into integer ratios via gravitational resonance — structures the solar system"}, {"date": "2026-12-30", "field": "zones", "text": {"safe": "A small-number ratio, and φ that swings about one value instead of circling.", "breaks": "A near ratio alone. Jupiter and Saturn are close to 5:2 and not locked. Some resonances clear orbits out."}}]
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P06", "FAMILY.F01", "FAMILY.F11"],

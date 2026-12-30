@@ -36,7 +36,8 @@
       ],
       "zones": {"safe": "Large systems at balance. Clapeyron's line is for transitions with latent heat.", "breaks": "Small systems have no sharp jump. Glass is not a transition of this kind."},
       "units_check": "G/T ~ S",
-      "correction": {"date": "2026-12-29", "note": "A break in the second derivative is the second-order case only. Ice melting is first order: the first derivative already jumps."}
+      "correction": {"date": "2026-12-29", "note": "A break in the second derivative is the second-order case only. Ice melting is first order: the first derivative already jumps."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "The order is the lowest derivative that is singular: first order means S = −∂G/∂T jumps; second order means S is continuous while ∂²G/∂T² jumps or diverges. Higher derivatives can also fail in either case. Two-branch counterexample: G± = −a± t² ± b t with a± > 0 unequal and b > 0, t = T − T_c, has the lower envelope switch at t = 0 with jumps in both slope and one-sided curvature. Clapeyron follows from −Δs dT + Δv dP = 0 with L = T Δs. The units check covers G/T ~ S only, not curvature, Clapeyron, or kinetics. The rate form dM/dt = −Γ ∂f/∂M decreases f for Γ > 0 at fixed controls; it does not imply the equilibrium order."}]
     },
     {
       "name": "Legendre Transform",

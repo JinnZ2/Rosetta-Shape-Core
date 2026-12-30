@@ -41,7 +41,7 @@
       "name": "Self-Organized Criticality",
       "formula": "System → critical state without tuning",
       "why": "Sandpile model: adding grains drives system to critical slope spontaneously, avalanches of all sizes",
-      "relation": "if z ≥ 4: z → z - 4 and each of the 4 neighbours → z + 1; repeat until every z < 4, then add a grain",
+      "relation": "if z_i ≥ 4: z_i → z_i - 4 and each existing neighbour j has z_j → z_j + 1 using its own prior height; each missing neighbour at a boundary loses one grain; repeat until every z < 4, then add one grain",
       "rate_form": null,
       "rate_note": "the update moves in steps. Between grains the pile is taken to settle at once.",
       "environment": [
@@ -51,7 +51,9 @@
       "zones": {"safe": "The square-grid sandpile, fed one grain at a time, slowly, with grains lost at the edge.", "breaks": "Fast feeding, or no loss. Real sand often gives one typical avalanche size instead."},
       "units_check": null,
       "units_note": "whole-number counts",
-      "correction": {"date": "2026-12-29", "note": "The formula is in words. The relation is the full rule of the standard sandpile."}
+      "correction": {"date": "2026-12-29", "note": "The formula is in words. The relation is the full rule of the standard sandpile."},
+    "correction_addenda": [{"date": "2026-12-30", "note": "Neighbour update: each neighbour j adds 1 to its own prior height, z_j → z_j + 1, not the centre's height. A centre site with 4 zero neighbours becomes 4 ones, not 4 fives. A corner with two open edges loses two grains to the boundary. Edge loss is part of the full rule; carrying it explicitly keeps total grains plus lost grains constant. The formula line is left as written."}],
+      "superseded": [{"date": "2026-12-30", "field": "relation", "text": "if z ≥ 4: z → z - 4 and each of the 4 neighbours → z + 1; repeat until every z < 4, then add a grain"}]
     }
   ],
   "resonates_with": ["PRINCIPLE.P11", "PRINCIPLE.P05", "FAMILY.F04", "FAMILY.F12", "FAMILY.F17"],

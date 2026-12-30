@@ -23,7 +23,8 @@
       "zones": {"safe": "Small systems whose every cause and effect is known.", "breaks": "Real brains: the number of splits grows too fast to compute. Later versions of the theory define Φ differently and give other values."},
       "units_check": null,
       "units_note": "a pure number, in bits",
-      "correction": {"date": "2026-12-29", "note": "The formula is a shorthand, not the published definition. The relation is the 2008 one. \"More Φ, more conscious\" is what the theory claims. It is not established.", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2386970/"}
+      "correction": {"date": "2026-12-29", "note": "The formula is a shorthand, not the published definition. The relation is the 2008 one. \"More Φ, more conscious\" is what the theory claims. It is not established.", "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2386970/"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Version and partition: the relation is the 2008 IIT version of Φ for a specified cause-effect repertoire and the minimum-information partition (MIP); later versions define Φ differently. State the intervention distribution and the partition along with the causal links. Φ is the KL divergence from the joint repertoire to the product repertoire, not conditional mutual information alone; reversing the KL is unsafe (a diagonal binary joint against a uniform product gives 1 bit forward and infinite reverse). No rate form or units check is given, and no consciousness calibration is established."}]
     },
     {
       "name": "Free Energy Principle",
@@ -43,7 +44,8 @@
       "zones": {"safe": "A stated model m and a stated family of guesses q.", "breaks": "As a test of brains: without a stated model nearly any behaviour fits. It is not the thermodynamic free energy."},
       "units_check": null,
       "units_note": "nats only; F here is not in joules",
-      "correction": {"date": "2026-12-29", "note": "The formula leaves out the entropy term, ⟨ln q⟩. Without it F is not a bound on surprise.", "source": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf"}
+      "correction": {"date": "2026-12-29", "note": "The formula leaves out the entropy term, ⟨ln q⟩. Without it F is not a bound on surprise.", "source": "https://www.uab.edu/medicine/cinl/images/KFriston_FreeEnergy_BrainTheory.pdf"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Conditions: dμ/dt = −κ ∂F/∂μ decreases F only when κ > 0, sensory data are fixed, and F is differentiable; the rate form operationalizes minimization and does not derive the identity. The KL identity requires matching support and a consistent reference measure; q equal to the posterior gives equality. With two equiprobable states, the missing ⟨ln q⟩ term changes F by ln 2. The formula line is left as written; the relation includes the entropy term."}]
     },
     {
       "name": "Phase-Locking Value",

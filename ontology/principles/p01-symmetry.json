@@ -36,7 +36,8 @@
       ],
       "zones": {"safe": "Electromagnetism and its relatives. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "A mass term put in by hand for A_μ breaks it. Signs and the place of the charge vary between books."},
       "units_check": "A_μ ~ _μ*αx",
-      "correction": {"date": "2026-12-29", "note": "Demanding local phase freedom fixes the form of the coupling. Whether it forces the field to exist is argued over; a gauge freedom is a freedom of description."}
+      "correction": {"date": "2026-12-29", "note": "Demanding local phase freedom fixes the form of the coupling. Whether it forces the field to exist is argued over; a gauge freedom is a freedom of description."},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Scope: local phase freedom fixes the minimal-coupling form, not a field's existence in a way all agree on, and a gauge freedom is a freedom of description. Adding λ F_μν F^μν times the identity to a covariant Hamiltonian preserves covariance; the coupling form is not unique without requiring minimality. The rate form presupposes the transformation law; the units check covers the shift only."}]
     },
     {
       "name": "Group Representation",

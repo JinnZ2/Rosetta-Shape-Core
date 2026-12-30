@@ -56,7 +56,8 @@
       ],
       "zones": {"safe": "Weak coupling, pairing by phonons, the same gap in every direction.", "breaks": "Strong coupling, and cuprates and other superconductors whose gap has nodes."},
       "units_check": "Δ ~ λ*Δ*ξ/ξ ~ λ*ħω_D",
-      "correction": {"date": "2026-12-29", "note": "As written the left side is an energy and the right side is a pure number. A factor Δ is missing inside the integral. Dividing it out gives the 1 on the left. The upper limit is an energy, ħω_D.", "source": "https://arxiv.org/html/1006.0765v3"}
+      "correction": {"date": "2026-12-29", "note": "As written the left side is an energy and the right side is a pure number. A factor Δ is missing inside the integral. Dividing it out gives the 1 on the left. The upper limit is an energy, ħω_D.", "source": "https://arxiv.org/html/1006.0765v3"},
+      "correction_addenda": [{"date": "2026-12-30", "note": "Zero-cutoff limit: the relation is stated with constant interaction and Δ ≠ 0, with the upper limit a positive energy cutoff ħω_D; the linked paper uses a small positive lower cutoff ε rather than literally zero. The factor 2 in tanh is fixed by the source's Eq. 1.3. The gap equation alone does not establish zero resistance. The units check covers the undivided equation only and omits the k_BT argument."}]
     }
   ],
   "resonates_with": ["FAMILY.F05", "FAMILY.F10", "PRINCIPLE.P01", "PRINCIPLE.P05"],
