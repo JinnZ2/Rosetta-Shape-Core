@@ -133,6 +133,48 @@ class TestFailureEquationsCatalog(unittest.TestCase):
         self.assertEqual(fe.main(["--selftest"]), 0)
         self.assertEqual(fe.main(["--audit"]), 0)
 
+    def test_planted_norton_creep_flipped_sign_fails_audit(self) -> None:
+        # R4 planted error 1: Norton creep balance with its sign flipped
+        bad = copy.deepcopy(fe.get_equation("EQ.FAIL.NORTON_POWER_LAW_CREEP", self.equations))
+        bad["power_or_entropy_balance"] = (
+            "T * dS_gen/dt = -sigma * d(eps)/dt = -A * sigma^(n+1) * exp(-Q / (R * T)) >= 0"
+        )
+        errs = fe.validate_equation(bad, valid_categories=self.catalog["categories"])
+        self.assertTrue(errs, "Planted sign flip on Norton creep balance must fail audit")
+
+    def test_planted_archard_wear_multiplied_hardness_fails_audit(self) -> None:
+        # R4 planted error 2: Archard wear with hardness multiplied instead of divided
+        bad = copy.deepcopy(fe.get_equation("EQ.FAIL.ARCHARD_WEAR", self.equations))
+        bad["state_equation"] = "dV_w/dt = K * F_N * V * H"
+        errs = fe.validate_equation(bad, valid_categories=self.catalog["categories"])
+        self.assertTrue(errs, "Planted Archard wear H multiplication must fail audit")
+
+    def test_planted_r1_coussy_negative_entropy_and_r2_archard_bw_fail_audit(self) -> None:
+        # R1 regression: negative sign on Coussy cryosuction dissipation
+        bad_r1 = copy.deepcopy(fe.get_equation("EQ.FAIL.COUSSY_POROMECHANICAL_CRYOSUCTION", self.equations))
+        bad_r1["power_or_entropy_balance"] = (
+            "T * dS_gen/dt = -(k_perm / eta_l) * |nabla p_l|^2 >= 0"
+        )
+        self.assertTrue(fe.validate_equation(bad_r1, valid_categories=self.catalog["categories"]))
+
+        # R2 regression: Archard B_w missing temperature T
+        bad_r2 = copy.deepcopy(fe.get_equation("EQ.FAIL.ARCHARD_WEAR", self.equations))
+        bad_r2["power_or_entropy_balance"] = (
+            "T * dS_gen/dt = mu * F_N * V - gamma_s * dA_debris/dt >= 0; B_w = K / (mu * H)"
+        )
+        self.assertTrue(fe.validate_equation(bad_r2, valid_categories=self.catalog["categories"]))
+
+    def test_audit_catalog_lists_checked_and_unchecked_ids(self) -> None:
+        report = fe.audit_catalog(self.catalog)
+        self.assertTrue(report["clean"])
+        all_ids = {eq["id"] for eq in self.equations}
+        state_covered = set(report["checked_state_equations"]) | {x["id"] for x in report["unchecked_state_equations"]}
+        bal_covered = set(report["checked_balances"]) | {x["id"] for x in report["unchecked_balances"]}
+        self.assertEqual(state_covered, all_ids)
+        self.assertEqual(bal_covered, all_ids)
+        self.assertIn("EQ.FAIL.ARCHARD_WEAR", report["checked_state_equations"])
+        self.assertIn("EQ.FAIL.NORTON_POWER_LAW_CREEP", report["checked_balances"])
+
 
 if __name__ == "__main__":
     unittest.main()

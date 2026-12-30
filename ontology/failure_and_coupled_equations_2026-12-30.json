@@ -243,7 +243,7 @@
       "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08", "FAMILY.F05"],
       "media_coupled": ["mechanical_contact", "surface_mass_loss"],
       "state_equation": "dV_w/dt = K * F_N * V / H",
-      "power_or_entropy_balance": "T * dS_gen/dt = mu * F_N * V - gamma_s * dA_debris/dt >= 0; wear volume rate tracks frictional dissipation via degradation-entropy coefficient B_w = K / (mu * H)",
+      "power_or_entropy_balance": "T * dS_gen/dt = mu * F_N * V - gamma_s * dA_debris/dt >= 0; wear volume rate tracks frictional dissipation via degradation-entropy coefficient B_w = K * T / (mu * H) (units m^3*K/J)",
       "gauge_reading": "Mass loss Delta_m / rho or profilometer wear-track volume V_w versus sliding distance s = integral(V dt)",
       "variables_with_SI_units": [
         {"symbol": "V_w", "name": "worn material volume", "unit": "m^3", "dimension": {"L": 3}},
@@ -251,7 +251,10 @@
         {"symbol": "K", "name": "dimensionless Archard wear coefficient (probability of debris detachment)", "unit": "1", "dimension": {}},
         {"symbol": "F_N", "name": "normal contact load", "unit": "N", "dimension": {"M": 1, "L": 1, "T": -2}},
         {"symbol": "V", "name": "sliding speed", "unit": "m/s", "dimension": {"L": 1, "T": -1}},
-        {"symbol": "H", "name": "indentation hardness of softer surface", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}}
+        {"symbol": "H", "name": "indentation hardness of softer surface", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "T", "name": "contact temperature", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "mu", "name": "sliding friction coefficient", "unit": "1", "dimension": {}},
+        {"symbol": "B_w", "name": "degradation-entropy wear coefficient dV_w / dS_gen", "unit": "m^3*K/J", "dimension": {"M": -1, "L": 1, "T": 2, "Theta": 1}}
       ],
       "environment_inputs": [
         {"symbol": "F_N", "what": "applied normal load", "unit": "N"},
@@ -679,7 +682,7 @@
       "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08", "FAMILY.F12"],
       "media_coupled": ["damage_state", "local_driving_force"],
       "state_equation": "d(omega)/dt = F_rate(D_loc(omega, u_env), omega), with positive loop gain L_gain = (partial F_rate / partial D_loc) * (partial D_loc / partial omega) > 0 => d(d(omega)/dt)/d(omega) > 0",
-      "power_or_entropy_balance": "d(dS_gen/dt)/dt = (partial(dS_gen/dt) / partial omega) * d(omega)/dt > 0 during runaway; accelerating entropy production rate is the universal thermodynamic precursor across mechanisms",
+      "power_or_entropy_balance": "d(dS_gen/dt)/dt = (partial(dS_gen/dt) / partial omega) * d(omega)/dt > 0 during runaway; within the positive-feedback runaway regime (L_gain > 0 and partial(dS_gen/dt)/partial(omega) > 0), accelerating entropy production rate is a PROPOSED thermodynamic precursor (scoped; does not apply in regimes listed under breaks_when)",
       "gauge_reading": "Rising second derivative d^2X/dt^2 > 0 (Voight test) or shrinking inverse rate (dX/dt)^(-1) -> 0 across crack length, creep strain, leakage current, or fiber-bundle acoustic emission",
       "variables_with_SI_units": [
         {"symbol": "omega", "name": "normalized damage or failure-progress state (0 <= omega < 1)", "unit": "1", "dimension": {}},

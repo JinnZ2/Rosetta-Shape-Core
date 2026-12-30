@@ -5,6 +5,8 @@ Stdlib-only module providing:
   - loading of ontology/failure_and_coupled_equations_2026-12-30.json
   - schema and provenance validation
   - lookup by mechanism (category), coupled media, and feedback loop
+  - printed state_equation AST dimensional checking (listing unchecked IDs)
+  - printed power_or_entropy_balance AST sign checking (listing unchecked IDs)
   - SI dimensional consistency and thermodynamic/feedback sign checks
   - plain-text reporting of environment inputs and validity limits
 
@@ -20,8 +22,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import pathlib
+import re
 import sys
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
@@ -99,8 +103,292 @@ def _var_dims(eq: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
     }
 
 
-# Explicit algebraic dimensional identities verified per equation ID.
-# Each entry maps equation ID -> list of (description, lhs_fn(dims), rhs_fn(dims)).
+# ── Printed equation & balance AST parsers (R4) ───────────────────
+
+class _UnparseableError(Exception):
+    pass
+
+
+class _DimEvalError(Exception):
+    pass
+
+
+def _normalize_expr_text(expr: str) -> str:
+    """Normalize mathematical ASCII notation into a Python-parseable expression."""
+    s = expr.strip()
+    # Replace |...| norms with abs(...)
+    while "|" in s:
+        m = re.search(r"\|([^|]+)\|", s)
+        if not m:
+            raise _UnparseableError("unmatched '|'")
+        inner = m.group(1).strip()
+        # Replace 'nabla x' inside norm with a single token nabla_x
+        inner = re.sub(r"\bnabla\s+([A-Za-z_][A-Za-z0-9_]*)", r"nabla_\1", inner)
+        s = s[: m.start()] + f"abs({inner})" + s[m.end() :]
+    # Laplacian nabla^2(var) or nabla^2 var -> (var / (_LEN**2))
+    s = re.sub(r"\bnabla\^2\s*\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)", r"(\1 / (_LEN**2))", s)
+    s = re.sub(r"\bnabla\^2\s+([A-Za-z_][A-Za-z0-9_]*)", r"(\1 / (_LEN**2))", s)
+    # Second derivatives d^2X/dt^2 -> (X / (t**2))
+    s = re.sub(r"\bd\^2\s*([A-Za-z_][A-Za-z0-9_]*)\s*/\s*d([A-Za-z_][A-Za-z0-9_]*)\^2", r"(\1 / (\2**2))", s)
+    # First derivatives d(var)/d(t) or dvar/dt -> (var / t)
+    s = re.sub(r"\bd\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)\s*/\s*d([A-Za-z_][A-Za-z0-9_]*)", r"(\1 / \2)", s)
+    s = re.sub(r"\bd([A-Za-z_][A-Za-z0-9_]*)\s*/\s*d([A-Za-z_][A-Za-z0-9_]*)", r"(\1 / \2)", s)
+    # Caret exponent -> **
+    s = s.replace("^", "**")
+    return s
+
+
+def _eval_dim_ast(node: ast.AST, dims: Dict[str, Dict[str, float]], dimless_exponents: set[str]) -> Dict[str, float]:
+    """Evaluate the SI dimension of a parsed scalar algebraic AST node."""
+    if isinstance(node, ast.Expression):
+        return _eval_dim_ast(node.body, dims, dimless_exponents)
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, (int, float)):
+            return {}
+        raise _UnparseableError(f"unsupported constant {node.value!r}")
+    if isinstance(node, ast.Name):
+        if node.id == "_LEN":
+            return {"L": 1.0}
+        if node.id in dims:
+            return dims[node.id]
+        if node.id in ("pi", "e", "nu_k", "N"):
+            return {}
+        raise _UnparseableError(f"unknown symbol {node.id!r}")
+    if isinstance(node, ast.UnaryOp):
+        if isinstance(node.op, (ast.UAdd, ast.USub)):
+            return _eval_dim_ast(node.operand, dims, dimless_exponents)
+        raise _UnparseableError("unsupported unary op")
+    if isinstance(node, ast.BinOp):
+        if isinstance(node.op, ast.Mult):
+            return _dim_mul(_eval_dim_ast(node.left, dims, dimless_exponents), _eval_dim_ast(node.right, dims, dimless_exponents))
+        if isinstance(node.op, ast.Div):
+            return _dim_div(_eval_dim_ast(node.left, dims, dimless_exponents), _eval_dim_ast(node.right, dims, dimless_exponents))
+        if isinstance(node.op, (ast.Add, ast.Sub)):
+            dl = _eval_dim_ast(node.left, dims, dimless_exponents)
+            dr = _eval_dim_ast(node.right, dims, dimless_exponents)
+            if dl != dr:
+                raise _DimEvalError(f"incompatible dimensions in +/-: {dl} vs {dr}")
+            return dl
+        if isinstance(node.op, ast.Pow):
+            base_dim = _eval_dim_ast(node.left, dims, dimless_exponents)
+            if isinstance(node.right, ast.Constant) and isinstance(node.right.value, (int, float)):
+                return _dim_pow(base_dim, float(node.right.value))
+            if isinstance(node.right, ast.UnaryOp) and isinstance(node.right.op, ast.USub) and isinstance(node.right.operand, ast.Constant):
+                return _dim_pow(base_dim, -float(node.right.operand.value))
+            # Symbolic exponent (e.g. sigma^n, (1 - omega)^q)
+            exp_dim = _eval_dim_ast(node.right, dims, dimless_exponents)
+            if exp_dim != {}:
+                raise _DimEvalError(f"exponent must be dimensionless, got {exp_dim}")
+            if base_dim == {}:
+                return {}
+            # Base has physical dimensions raised to symbolic exponent (e.g. sigma^n in Norton creep)
+            raise _UnparseableError("symbolic exponent on dimensioned base")
+        raise _UnparseableError("unsupported binary op")
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and len(node.args) == 1:
+        fn = node.func.id
+        arg_dim = _eval_dim_ast(node.args[0], dims, dimless_exponents)
+        if fn in ("exp", "ln", "log"):
+            if arg_dim != {}:
+                raise _DimEvalError(f"{fn}() argument must be dimensionless, got {arg_dim}")
+            return {}
+        if fn == "sqrt":
+            return _dim_pow(arg_dim, 0.5)
+        if fn == "abs":
+            return arg_dim
+    raise _UnparseableError("unsupported AST construct")
+
+
+def audit_printed_state_equation(eq: Dict[str, Any]) -> Tuple[bool, List[str], Optional[str]]:
+    """
+    Parse and dimensionally verify the printed eq['state_equation'] string.
+    Returns (was_checked, errors, unchecked_reason).
+    """
+    eq_id = eq.get("id", "<unknown>")
+    raw = str(eq.get("state_equation", "")).strip()
+    # Take the primary leading equation clause before ';' or ', with' or ', where'
+    clause = re.split(r";|,\s+with\b|,\s+where\b", raw, maxsplit=1)[0].strip()
+    # Strip optional leading prose label ending in ':' (e.g. "Global load sharing (GLS): ")
+    if ":" in clause and "=" in clause and clause.index(":") < clause.index("="):
+        clause = clause.split(":", 1)[1].strip()
+    # Reject inequalities, integral/summation/partial prose, or non-Laplacian nabla
+    clause_no_lap = re.sub(r"\bnabla\^2\b", "", clause)
+    if any(tok in clause_no_lap for tok in (">=", "<=", ">", "<", "nabla", "integral", "sum_", "partial", "when ")):
+        return False, [], "contains inequality, vector operator, summation, or prose"
+    if "=" not in clause:
+        return False, [], "no top-level equality"
+
+    parts = [p.strip() for p in clause.split("=")]
+    if len(parts) < 2:
+        return False, [], "could not split LHS = RHS"
+
+    dims = _var_dims(eq)
+    # Allow S_e to share S dimension and sigma_e(T) -> sigma_e
+    if "S" in dims and "S_e" not in dims:
+        dims["S_e"] = dims["S"]
+    dimless_exps = {k for k, v in dims.items() if v == {}}
+
+    evaluated: List[Tuple[str, Dict[str, float]]] = []
+    last_reason = None
+    for part in parts:
+        part_clean = re.sub(r"\bsigma_e\(\s*T\s*\)", "sigma_e", part)
+        try:
+            norm = _normalize_expr_text(part_clean)
+            tree = ast.parse(norm, mode="eval")
+            d = _eval_dim_ast(tree, dims, dimless_exps)
+            evaluated.append((part, d))
+        except _DimEvalError as exc:
+            return True, [f"{eq_id}: printed state_equation dimensional error in {part!r}: {exc}"], None
+        except (_UnparseableError, SyntaxError) as exc:
+            last_reason = f"unparseable state_equation term {part!r}: {exc}"
+
+    if len(evaluated) < 2:
+        return False, [], last_reason or "fewer than 2 parseable sides"
+
+    errors: List[str] = []
+    lhs_str, lhs_dim = evaluated[0]
+    for rhs_str, rhs_dim in evaluated[1:]:
+        if lhs_dim != rhs_dim:
+            errors.append(
+                f"{eq_id}: printed state_equation dimensional mismatch: "
+                f"{lhs_str!r} has {lhs_dim} != {rhs_str!r} has {rhs_dim}"
+            )
+    return True, errors, None
+
+
+# Symbols treated as strictly positive physical quantities in dissipation sign checks
+_POSITIVE_SYMBOLS = frozenset((
+    "T", "sigma", "A", "B", "k_perm", "eta_l", "V_por", "mu", "sigma_n", "V",
+    "F_N", "K", "H", "tau", "eps", "omega", "t", "Y_d", "E", "sigma_e", "k",
+    "M_mob", "c", "A_rxn", "xi", "R", "Q", "m", "n", "q",
+))
+
+
+def _eval_sign_ast(node: ast.AST) -> int:
+    """
+    Evaluate guaranteed sign of an expression:
+      +1 = guaranteed positive/nonnegative
+      -1 = guaranteed negative/nonpositive (strictly negated positive form)
+       0 = indefinite (e.g. a - b difference or unknown symbol)
+    """
+    if isinstance(node, ast.Expression):
+        return _eval_sign_ast(node.body)
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, (int, float)):
+            return 1 if node.value > 0 else (-1 if node.value < 0 else 0)
+        return 0
+    if isinstance(node, ast.Name):
+        return 1 if node.id in _POSITIVE_SYMBOLS else 0
+    if isinstance(node, ast.UnaryOp):
+        s = _eval_sign_ast(node.operand)
+        if isinstance(node.op, ast.USub):
+            return -s
+        if isinstance(node.op, ast.UAdd):
+            return s
+        return 0
+    if isinstance(node, ast.BinOp):
+        sl = _eval_sign_ast(node.left)
+        sr = _eval_sign_ast(node.right)
+        if isinstance(node.op, (ast.Mult, ast.Div)):
+            return sl * sr
+        if isinstance(node.op, ast.Add):
+            if sl == 1 and sr == 1:
+                return 1
+            if sl == -1 and sr == -1:
+                return -1
+            return 0
+        if isinstance(node.op, ast.Sub):
+            if sl == 1 and sr == -1:
+                return 1
+            if sl == -1 and sr == 1:
+                return -1
+            return 0
+        if isinstance(node.op, ast.Pow):
+            # Even integer power of any real expression is >= 0
+            if isinstance(node.right, ast.Constant) and isinstance(node.right.value, int) and node.right.value % 2 == 0:
+                return 1
+            if sl == 1:
+                return 1
+            return 0
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        if node.func.id in ("exp", "abs", "sqrt"):
+            return 1
+    return 0
+
+
+def audit_printed_balance(eq: Dict[str, Any]) -> Tuple[bool, List[str], Optional[str]]:
+    """
+    Parse and verify thermodynamic sign (and embedded scalar equalities such as B_w = ...)
+    in the printed eq['power_or_entropy_balance'] string.
+    Returns (was_checked, errors, unchecked_reason).
+    """
+    eq_id = eq.get("id", "<unknown>")
+    raw = str(eq.get("power_or_entropy_balance", "")).strip()
+    errors: List[str] = []
+    checked_any = False
+
+    # 1. Catch any explicit negative-entropy claim like "dS_gen/dt <= 0" or "< 0"
+    if re.search(r"(dS_gen/dt|s_gen_dot|dS_gen/dN)[^;]*<=\s*0", raw) or re.search(
+        r"(dS_gen/dt|s_gen_dot|dS_gen/dN)[^;]*<\s*0", raw
+    ):
+        return True, [f"{eq_id}: printed power_or_entropy_balance claims non-positive entropy generation"], None
+
+    # 2. Check all "... = <expr> >= 0" dissipation chains
+    # Find the substring ending in ">= 0" in each semicolon-separated clause
+    clauses = [c.strip() for c in raw.split(";")]
+    for clause in clauses:
+        m = re.search(r"(T\s*\*\s*(?:dS_gen/dt|s_gen_dot)|dS_gen/dt|dS_gen/dN)\s*=\s*(.+?)\s*>=\s*0", clause)
+        if not m:
+            continue
+        rhs_chain = m.group(2).strip()
+        # Strip trailing parenthetical prose if any
+        rhs_parts = [p.strip() for p in rhs_chain.split("=")]
+        for part in rhs_parts:
+            if any(tok in part for tok in ("integral(", "sum_", "{", ":")):
+                continue
+            try:
+                norm = _normalize_expr_text(part)
+                tree = ast.parse(norm, mode="eval")
+                sign = _eval_sign_ast(tree)
+                checked_any = True
+                if sign == -1:
+                    errors.append(
+                        f"{eq_id}: printed power_or_entropy_balance asserts {part!r} >= 0, "
+                        f"but expression is guaranteed negative/non-positive"
+                    )
+            except (_UnparseableError, SyntaxError):
+                continue
+
+    # 3. Check any explicit secondary algebraic equality like "B_w = K * T / (mu * H)"
+    dims = _var_dims(eq)
+    dimless_exps = {k for k, v in dims.items() if v == {}}
+    for clause in clauses:
+        for m_eq in re.finditer(r"\b([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([^;,]+)", clause):
+            lhs_sym = m_eq.group(1).strip()
+            rhs_expr = re.sub(r"\s*\((?:units|where|local|integrated|within)[^)]*\)\s*$", "", m_eq.group(2)).strip()
+            if lhs_sym in dims and rhs_expr and ">=" not in rhs_expr and "<=" not in rhs_expr:
+                try:
+                    norm = _normalize_expr_text(rhs_expr)
+                    tree = ast.parse(norm, mode="eval")
+                    r_dim = _eval_dim_ast(tree, dims, dimless_exps)
+                    checked_any = True
+                    if dims[lhs_sym] != r_dim:
+                        errors.append(
+                            f"{eq_id}: printed balance identity {lhs_sym} = {rhs_expr!r} "
+                            f"dimensional mismatch: {dims[lhs_sym]} != {r_dim}"
+                        )
+                except _DimEvalError as exc:
+                    checked_any = True
+                    errors.append(f"{eq_id}: printed balance dimensional error in {rhs_expr!r}: {exc}")
+                except (_UnparseableError, SyntaxError):
+                    pass
+
+    if not checked_any:
+        return False, errors, "balance uses integral, summation, tensor/bracket notation, or prose"
+    return True, errors, None
+
+
+# ── Explicit variable-table dimensional identities ────────────────
+
 def _dimensional_identities(eq_id: str, d: Dict[str, Dict[str, float]]) -> List[Tuple[str, Dict[str, float], Dict[str, float]]]:
     if eq_id == "EQ.FAIL.GRIFFITH_ENERGY_RELEASE":
         return [
@@ -118,9 +406,12 @@ def _dimensional_identities(eq_id: str, d: Dict[str, Dict[str, float]]) -> List[
             ("V * theta / D_c == dimensionless", _dim_div(_dim_mul(d["V"], d["theta"]), d["D_c"]), {}),
         ]
     if eq_id == "EQ.FAIL.ARCHARD_WEAR":
-        return [
+        ids = [
             ("V_w / t == (F_N * V) / H", _dim_div(d["V_w"], d["t"]), _dim_div(_dim_mul(d["F_N"], d["V"]), d["H"])),
         ]
+        if all(k in d for k in ("B_w", "K", "T", "mu", "H")):
+            ids.append(("B_w == K * T / (mu * H)", d["B_w"], _dim_div(_dim_mul(d["K"], d["T"]), _dim_mul(d["mu"], d["H"]))))
+        return ids
     if eq_id == "EQ.FAIL.COUSSY_POROMECHANICAL_CRYOSUCTION":
         return [
             ("Delta_p_cryo == Delta_s_f * T", d["Delta_p_cryo"], _dim_mul(d["Delta_s_f"], d["T"])),
@@ -188,7 +479,7 @@ def _dimensional_identities(eq_id: str, d: Dict[str, Dict[str, float]]) -> List[
 # ── Validators & Auditors ─────────────────────────────────────────
 
 def check_dimensions(eq: Dict[str, Any]) -> List[str]:
-    """Validate SI dimension tags and algebraic dimensional identities."""
+    """Validate SI dimension tags, variable identities, and parsed printed state_equation."""
     eq_id = eq.get("id", "<unknown>")
     errors: List[str] = []
     vars_list = eq.get("variables_with_SI_units", [])
@@ -220,17 +511,23 @@ def check_dimensions(eq: Dict[str, Any]) -> List[str]:
     for desc, lhs, rhs in _dimensional_identities(eq_id, d):
         if lhs != rhs:
             errors.append(f"{eq_id}: dimensional mismatch in {desc}: LHS={lhs} vs RHS={rhs}")
+
+    _checked, printed_errs, _reason = audit_printed_state_equation(eq)
+    errors.extend(printed_errs)
     return errors
 
 
 def check_sign_loops(eq: Dict[str, Any]) -> List[str]:
-    """Verify thermodynamic entropy/dissipation sign and feedback-loop consistency."""
+    """Verify printed power_or_entropy_balance sign and feedback-loop consistency."""
     eq_id = eq.get("id", "<unknown>")
     errors: List[str] = []
 
     balance = str(eq.get("power_or_entropy_balance", ""))
-    if not any(tok in balance for tok in (">= 0", "dS_gen", "d_1", "dissipation")):
+    if not any(tok in balance for tok in (">= 0", "dS_gen", "s_gen_dot", "d_1", "dissipation")):
         errors.append(f"{eq_id}: power_or_entropy_balance does not state a thermodynamic sign or dissipation balance")
+
+    _checked, bal_errs, _reason = audit_printed_balance(eq)
+    errors.extend(bal_errs)
 
     fb = eq.get("feedback_loop")
     if not isinstance(fb, dict):
@@ -298,8 +595,11 @@ def validate_equation(eq: Dict[str, Any], valid_categories: Optional[Iterable[st
     return errors
 
 
-def validate_catalog(catalog: Optional[Dict[str, Any]] = None) -> List[str]:
-    """Validate the entire catalog file. Empty return = valid."""
+def audit_catalog(catalog: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """
+    Validate the entire catalog and report explicitly which printed state_equations
+    and power_or_entropy_balances were parsed vs left unchecked.
+    """
     cat = load_catalog() if catalog is None else catalog
     errors: List[str] = []
 
@@ -312,17 +612,53 @@ def validate_catalog(catalog: Optional[Dict[str, Any]] = None) -> List[str]:
     categories = cat.get("categories", [])
     equations = cat.get("equations", [])
     if not isinstance(equations, list) or not equations:
-        return errors + ["catalog: equations must be a non-empty list"]
+        return {
+            "errors": errors + ["catalog: equations must be a non-empty list"],
+            "checked_state_equations": [],
+            "unchecked_state_equations": [],
+            "checked_balances": [],
+            "unchecked_balances": [],
+            "clean": False,
+        }
+
+    checked_state: List[str] = []
+    unchecked_state: List[Dict[str, str]] = []
+    checked_bal: List[str] = []
+    unchecked_bal: List[Dict[str, str]] = []
 
     seen_ids = set()
     for eq in equations:
-        eq_id = eq.get("id")
+        eq_id = eq.get("id", "<missing-id>")
         if eq_id in seen_ids:
             errors.append(f"catalog: duplicate equation id {eq_id!r}")
         seen_ids.add(eq_id)
         errors.extend(validate_equation(eq, valid_categories=categories))
 
-    return errors
+        st_ok, _st_errs, st_reason = audit_printed_state_equation(eq)
+        if st_ok:
+            checked_state.append(eq_id)
+        else:
+            unchecked_state.append({"id": eq_id, "reason": st_reason or "unparsed"})
+
+        bal_ok, _bal_errs, bal_reason = audit_printed_balance(eq)
+        if bal_ok:
+            checked_bal.append(eq_id)
+        else:
+            unchecked_bal.append({"id": eq_id, "reason": bal_reason or "unparsed"})
+
+    return {
+        "errors": errors,
+        "checked_state_equations": checked_state,
+        "unchecked_state_equations": unchecked_state,
+        "checked_balances": checked_bal,
+        "unchecked_balances": unchecked_bal,
+        "clean": not errors,
+    }
+
+
+def validate_catalog(catalog: Optional[Dict[str, Any]] = None) -> List[str]:
+    """Validate the entire catalog file. Empty return = valid."""
+    return audit_catalog(catalog)["errors"]
 
 
 # ── Lookups ───────────────────────────────────────────────────────
@@ -436,7 +772,7 @@ def selftest() -> List[str]:
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description="Failure-physics and coupled-media equation catalog")
     ap.add_argument("--list", action="store_true", help="list all equations")
-    ap.add_argument("--audit", action="store_true", help="validate schema, dimensions, and sign loops")
+    ap.add_argument("--audit", action="store_true", help="validate schema, printed equations/balances, dimensions, and sign loops")
     ap.add_argument("--mechanism", help="lookup equations by mechanism/category")
     ap.add_argument("--media", help="lookup equations by coupled medium")
     ap.add_argument("--positive-loops", action="store_true", help="list positive-feedback equations")
@@ -453,14 +789,26 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1 if fails else 0
 
     if args.audit:
-        errs = validate_catalog()
+        report = audit_catalog()
         if args.json:
-            print(json.dumps({"errors": errs, "clean": not errs}, indent=2))
+            print(json.dumps(report, indent=2))
         else:
-            for e in errs:
+            for e in report["errors"]:
                 print(f"  ERROR  {e}")
-            print("audit: CLEAN" if not errs else f"audit: {len(errs)} error(s)")
-        return 1 if errs else 0
+            print(
+                f"printed state_equation parsed: {len(report['checked_state_equations'])} checked, "
+                f"{len(report['unchecked_state_equations'])} unchecked"
+            )
+            for item in report["unchecked_state_equations"]:
+                print(f"  UNCHECKED_STATE_EQ  {item['id']} ({item['reason']})")
+            print(
+                f"printed balance parsed: {len(report['checked_balances'])} checked, "
+                f"{len(report['unchecked_balances'])} unchecked"
+            )
+            for item in report["unchecked_balances"]:
+                print(f"  UNCHECKED_BALANCE   {item['id']} ({item['reason']})")
+            print("audit: CLEAN" if report["clean"] else f"audit: {len(report['errors'])} error(s)")
+        return 0 if report["clean"] else 1
 
     if args.mechanism:
         hits = lookup_by_mechanism(args.mechanism)
