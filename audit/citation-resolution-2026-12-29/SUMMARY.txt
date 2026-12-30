@@ -1,0 +1,92 @@
+CITATION RESOLUTION PASS - Rosetta-Shape-Core data/rosetta/entries.lid.jsonl
+Written by: Perplexity (orchestrator model GLM 5.3), 2026-12-29/30
+Channels used: Crossref, PubMed, arXiv. OpenAlex NOT used, per work order.
+Sidecar register only. No source string in entries.lid.jsonl was edited.
+Companion file: entries-lid-citations_Permalink.tsv (450 rows, one per unique
+reference string). Register: audit/citation-resolution-2026-12-29/register.json.
+
+SCOPE
+- 225 entries, 539 'cited' fields, 450 unique reference strings (the file repeats
+  the same string across a stop's limits and the sources array).
+- Every unique reference string was queried in Crossref (bibliographic search, plus
+  a second author+year+title-words query), then PubMed and arXiv when a title
+  could be parsed. 13 rows were hand-verified against the record (the five
+  Indus-flagged references plus eight borderline rows) before a final state was set.
+
+STATES (WO-SCITE vocabulary)
+- RESOLVED: 246. A work was found whose title, author and year match the printed
+  string; DOI, title, venue and year are in the TSV.
+- MISMATCH: 29. A work was found that the printed string almost certainly names,
+  but the printed title, venue, year or page details are wrong; the TSV carries
+  the correct record.
+- AMBIGUOUS(2): 2 (Denton & Gilpin-Brown 1961 cuttlefish buoyancy - two companion
+  papers; Doussan et al. 1998 root hydraulic architecture - two-part paper).
+- NOT_FOUND: 173, each after two or more searches. No work matching the printed
+  string was found in the three channels.
+- UNREACHABLE: 0 at final state (transient Crossref 429s and arXiv rate limits
+  were retried to zero; 5 NOT_FOUND rows could not get an arXiv search and are
+  marked in the register as arXiv-unsearched).
+
+THE FIVE INDUS FLAGS ARE CONFIRMED
+All five wrong references Indus found in WO-SCITE3-PREP (lines 180-185) resolve
+as MISMATCH with the same replacement works Indus proposed:
+- Boddy et al. 2010 (line 185): printed title 'Mycelial foraging and network
+  dynamics' does not exist; the work is 'Fungal network responses to grazing',
+  Fungal Genetics and Biology 47:522-530, 10.1016/j.fgb.2010.01.006.
+- Brady et al. 1999 (line 180): the work is 'Direct measurement of the combined
+  effects of lichen, rainfall, and temperature on silicate weathering',
+  Geochimica et Cosmochimica Acta 63:3293-3300, 10.1016/S0016-7037(99)00251-3.
+- Read et al. 2004 (line 184): the work is Read & Perez-Moreno 2003, 'Mycorrhizas
+  and nutrient cycling in ecosystems - a journey towards relevance?', New
+  Phytologist 157:475-492, 10.1046/j.1469-8137.2003.00704.x.
+- Simard 2018 (line 183): no Nature Plants 4:383-384 item exists; the real 2018
+  work is the Springer chapter 'Mycorrhizal Networks Facilitate Tree
+  Communication, Learning, and Memory', 10.1007/978-3-319-75596-0_10.
+- Tlalka et al. 2008 (line 185): no ISME Journal article exists; the nearest real
+  work is Fungal Genetics and Biology 45:1111-1121, 10.1016/j.fgb.2008.03.015.
+Indus's 'the file needs its own pass, not row patches' reads as correct: the same
+block yields three more mismatching mycelium/mother-tree rows on lines 183-185.
+
+WHERE ERRORS CLUSTER
+1. The plant/fungal-ecology block, file lines 177-185 (lichen, moss, mother tree,
+   mycelium x3): 7 of the 29 MISMATCH rows. All are verbatim imports from
+   JinnZ2/Living-Intelligence-Database ontology/plant/*.json. The failure shape is
+   consistent: plausible-looking titles that do not exist, wrong journals, wrong
+   years. This is the batch-written cluster; the LID ontology files carry the same
+   strings and would inherit the same errors.
+2. Older field zoology and ecology (bat echolocation, fire-beetle infrared,
+   bombardier spray, wallaby locomotion, penguin huddling, crow planning, cougar
+   ecology, whale navigation, ~lines 5-168): 12 MISMATCH rows. The works exist but
+   the printed titles are paraphrases and venues are approximated (e.g. Schnitzler
+   1968 real title 'Die Ultraschall-Ortungslaute der Hufeisen-Fledermause...',
+   Z Vergl Physiol 57:376-408; Boeckle et al. 2020 is Proc R Soc B, not eLife;
+   Bianchi et al. 2020 is ICML, not NeurIPS).
+3. The piezoelectric/pyroelectric cluster (quartz, tourmaline entries): Vig 1992
+   tutorial and Lang 2004 'A history of pyroelectricity' did not resolve to any
+   record; the Lang row matches only a same-author literature guide. These look
+   like titles composed from topic words.
+4. NOT_FOUND (173 rows, 130 distinct lines) spreads across the whole file rather
+  than clustering. Most of it is books, monographs, technical reports and
+  standards that the three channels do not index (e.g. Fogel 2006, Goldberg 1989,
+  von Frisch 1967, Seeley 1995/2010, Cady 1946, Thompson 1917). 50 of the 173
+  have a partial-title nearest neighbor at overlap >= 0.7 - a same-topic work
+  exists but not under the printed title; these are flagged, not judged. A few
+  (Bates et al. 2008 in Journal of Consciousness Studies, Bannasch 1995) were
+  verified by hand to exist exactly as printed but to have no DOI in these
+  channels; they stay NOT_FOUND with the locating URL in the note.
+
+WHAT THIS CHECK DOES NOT ESTABLISH
+- It does not check whether a cited work supports the entry's claim or its
+  numbers. RESOLVED means the bibliographic record exists and matches the printed
+  details; it is not a verdict on the 0.94, 0.85 or any other value.
+- NOT_FOUND does not mean the work does not exist. Books, report literature and
+  journals outside Crossref/PubMed/arXiv are invisible to this pass.
+- MISMATCH names the work the string most plausibly intends; for paraphrased
+  titles this is a judgment on metadata, not a sighting of the author's source.
+- Matching used title-token overlap plus author and year, with hand review of
+  the 13 borderline rows only; automated thresholds decided the rest. Some
+  RESOLVED rows carry a note where a printed year or venue did not confirm.
+- 5 NOT_FOUND rows could not be searched in arXiv (endpoint refused); their state
+  rests on Crossref and PubMed alone.
+- OpenAlex was not used, per the work order; scite tallies remain for WO-SCITE3
+  (GPT, on or after 2027-01-08).
