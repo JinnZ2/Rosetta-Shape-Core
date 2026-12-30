@@ -208,7 +208,7 @@
         "mounts": [
           { "remote": "fieldlink_atlas/rosetta/BRIDGE_MAP.json", "as": "atlas/remote/biomachine/bridge_map.json" }
         ],
-        "consent": { "license": "MIT", "share_ok": true }
+        "consent": { "license": "CC0-1.0", "license_was": "MIT", "license_note": "2026-12-29: changed from MIT to CC0-1.0 at the owner's request; biomachine_ecology LICENSE.md is CC0 1.0 at 43ceb6d.", "share_ok": true }
       },
       {
         "name": "mandala",
