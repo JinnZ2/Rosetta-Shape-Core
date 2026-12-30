@@ -9,17 +9,45 @@
     {
       "name": "Dirac Equation",
       "formula": "(iγ^μ∂_μ - m)ψ = 0",
-      "why": "Relativistic quantum equation for spin-½ particles — predicts antimatter and spin naturally"
+      "why": "Relativistic quantum equation for spin-½ particles — predicts antimatter and spin naturally",
+      "rate_form": "i ∂ψ/∂t = (-i α·∇ + βm)ψ, with β = γ⁰ and α = γ⁰γ",
+      "environment": [
+        {"name": "ψ", "what": "four-part field of the particle", "unit": "eV^(3/2)"},
+        {"name": "m", "what": "mass", "unit": "eV"},
+        {"name": "∂_μ", "what": "change in time and space", "unit": "eV"},
+        {"name": "γ^μ", "what": "4×4 matrices", "unit": "1"}
+      ],
+      "zones": {"safe": "Free spin-½ particles. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "With an electromagnetic field ∂_μ becomes D_μ. Making and destroying particles needs the full field theory."},
+      "units_check": "_μ*ψ ~ m*ψ"
     },
     {
       "name": "Higgs Mechanism",
       "formula": "V(φ) = -μ²|φ|² + λ|φ|⁴",
-      "why": "Mexican-hat potential: symmetry breaks at minimum, giving mass to W/Z bosons"
+      "why": "Mexican-hat potential: symmetry breaks at minimum, giving mass to W/Z bosons",
+      "rate_form": "∂_μ∂^μ φ = μ²φ - 2λ|φ|²φ; it rests at |φ|² = μ²/(2λ)",
+      "environment": [
+        {"name": "V", "what": "potential energy density", "unit": "eV^4"},
+        {"name": "φ", "what": "Higgs field", "unit": "eV"},
+        {"name": "μ", "what": "mass parameter", "unit": "eV"},
+        {"name": "λ", "what": "self-coupling, above zero", "unit": "1"}
+      ],
+      "zones": {"safe": "μ² above zero and λ above zero; lowest order. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "High temperature, where the symmetry returns. λ itself changes with energy."},
+      "units_check": "V ~ μ**2*φ**2 ~ λ*φ**4"
     },
     {
       "name": "Yang-Mills Field Strength",
       "formula": "F^a_μν = ∂_μA^a_ν - ∂_νA^a_μ + gf^(abc)A^b_μA^c_ν",
-      "why": "Non-Abelian gauge field: self-interacting force carriers (gluons, W/Z bosons)"
+      "why": "Non-Abelian gauge field: self-interacting force carriers (gluons, W/Z bosons)",
+      "rate_form": "D_μ F^μν = J^ν, with the coupling absorbed in J",
+      "environment": [
+        {"name": "F^a_μν", "what": "field strength", "unit": "eV^2"},
+        {"name": "A^a_μ", "what": "gauge field", "unit": "eV"},
+        {"name": "g", "what": "coupling", "unit": "1"},
+        {"name": "f^(abc)", "what": "structure constants of the group", "unit": "1"},
+        {"name": "∂_μ", "what": "change in time and space", "unit": "eV"}
+      ],
+      "zones": {"safe": "The classical field, and quantum work at weak coupling. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "Strong coupling, as in quarks held in a proton, where step-by-step expansion fails."},
+      "units_check": "Fa_μν ~ _μ*Aa_μ ~ g*fabc*Aa_μ**2"
     }
   ],
   "resonates_with": ["FAMILY.F08", "FAMILY.F18", "PRINCIPLE.P01", "PRINCIPLE.P04"],
@@ -29,7 +57,16 @@
   "fourth_equation": {
     "name": "Klein-Gordon Equation",
     "formula": "(∂²/∂t² - ∇² + m²)φ = 0",
-    "why": "Relativistic wave equation for spin-0 particles (bosons) — simpler than Dirac but predicts negative probabilities, the crack that led to full quantum field theory"
+    "why": "Relativistic wave equation for spin-0 particles (bosons) — simpler than Dirac but predicts negative probabilities, the crack that led to full quantum field theory",
+    "rate_form": "∂²φ/∂t² = ∇²φ - m²φ",
+    "environment": [
+      {"name": "φ", "what": "field", "unit": "eV"},
+      {"name": "m", "what": "mass", "unit": "eV"},
+      {"name": "∂", "what": "change in time or space", "unit": "eV"}
+    ],
+    "zones": {"safe": "Free spin-0 particles. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "Read as a one-particle probability, which can come out negative. Read as a field it is fine."},
+    "units_check": null,
+    "units_note": "the box operator has no name to check on its own; term by term it is energy² × φ throughout"
   },
   "explore_paths": [
     { "question": "What deeper symmetry unifies all the forces?", "follow": "PRINCIPLE.P12", "why": "The Standard Model partially unifies electromagnetism and weak force (electroweak); grand unification and quantum gravity remain open — P12 is the horizon" },

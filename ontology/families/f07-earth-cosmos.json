@@ -9,17 +9,45 @@
     {
       "name": "Newton's Gravitation",
       "formula": "F = G(m₁m₂)/r²",
-      "why": "Universal attraction: every mass pulls every other; falls off as distance squared"
+      "why": "Universal attraction: every mass pulls every other; falls off as distance squared",
+      "rate_form": "d²r⃗/dt² = -G(m₁ + m₂) r⃗/r³ for the separation r⃗",
+      "environment": [
+        {"name": "F", "what": "pull between the bodies", "unit": "N"},
+        {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+        {"name": "m₁", "what": "first mass", "unit": "kg"},
+        {"name": "m₂", "what": "second mass", "unit": "kg"},
+        {"name": "r", "what": "distance between centres", "unit": "m"}
+      ],
+      "zones": {"safe": "Weak gravity, slow motion, round bodies or bodies far apart.", "breaks": "Close to a neutron star or black hole. Mercury's orbit already shows a small drift."},
+      "units_check": "F ~ G*m1*m2/r**2"
     },
     {
       "name": "Kepler's Third Law",
       "formula": "T² = (4π²/GM)a³",
-      "why": "Orbital period locked to semi-major axis — the cosmic clock equation"
+      "why": "Orbital period locked to semi-major axis — the cosmic clock equation",
+      "rate_form": "(1/T) dT/dt = (3/2)(1/a) da/dt, at fixed M",
+      "environment": [
+        {"name": "T", "what": "orbital period", "unit": "s"},
+        {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+        {"name": "M", "what": "mass of the central body", "unit": "kg"},
+        {"name": "a", "what": "half the long axis of the orbit", "unit": "m"}
+      ],
+      "zones": {"safe": "Two bodies, with the orbiting one much lighter. Otherwise M becomes M + m.", "breaks": "A third body, drag, or a central body that is not round."},
+      "units_check": "T**2 ~ a**3/(G*M)"
     },
     {
       "name": "Orbital Velocity",
       "formula": "v = √(GM/r)",
-      "why": "Speed needed to stay in circular orbit — balance between gravity and centrifugal tendency"
+      "why": "Speed needed to stay in circular orbit — balance between gravity and centrifugal tendency",
+      "rate_form": "(1/v) dv/dt = -(1/2r) dr/dt, while the orbit stays nearly circular",
+      "environment": [
+        {"name": "v", "what": "speed on a circular orbit", "unit": "m/s"},
+        {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+        {"name": "M", "what": "central mass", "unit": "kg"},
+        {"name": "r", "what": "distance from the centre, not the surface", "unit": "m"}
+      ],
+      "zones": {"safe": "A circular orbit around a round mass.", "breaks": "On an oval orbit v changes along the path: v² = GM(2/r - 1/a)."},
+      "units_check": "v ~ (G*M/r)**(1/2)"
     }
   ],
   "resonates_with": ["FAMILY.F18", "FAMILY.F08", "PRINCIPLE.P02", "PRINCIPLE.P09"],
@@ -29,7 +57,19 @@
   "fourth_equation": {
     "name": "Tidal Force",
     "formula": "ΔF ∝ (2GMm/r³)Δr",
-    "why": "Differential gravity across an extended body — the same mechanism raises ocean tides, tears apart comets, and stretches galaxies in close encounters"
+    "why": "Differential gravity across an extended body — the same mechanism raises ocean tides, tears apart comets, and stretches galaxies in close encounters",
+    "relation": "ΔF ≈ 2GMmΔr/r³",
+    "rate_form": "(1/ΔF) dΔF/dt = -(3/r) dr/dt, for a body of fixed size",
+    "environment": [
+      {"name": "ΔF", "what": "difference in pull across the body", "unit": "N"},
+      {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+      {"name": "M", "what": "mass that raises the tide", "unit": "kg"},
+      {"name": "m", "what": "mass of the stretched part", "unit": "kg"},
+      {"name": "r", "what": "distance to M", "unit": "m"},
+      {"name": "Δr", "what": "size of the body along the line to M", "unit": "m"}
+    ],
+    "zones": {"safe": "Δr much smaller than r, along the line to M.", "breaks": "Close in. Sideways the effect is a squeeze of half the size."},
+    "units_check": "ΔF ~ G*M*m*Δr/r**3"
   },
   "explore_paths": [
     { "question": "What is spacetime actually made of at the deepest level?", "follow": "FAMILY.F18", "why": "F07 describes gravity phenomenologically; F18 (relativity) reveals gravity is spacetime curvature — the same phenomena, different depth of description" },

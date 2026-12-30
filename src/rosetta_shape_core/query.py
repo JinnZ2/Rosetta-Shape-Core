@@ -23,6 +23,8 @@ import re
 import textwrap
 from typing import Optional
 
+from rosetta_shape_core.equations import equations, format_equation
+
 ROOT     = pathlib.Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "ontology"
 
@@ -144,8 +146,8 @@ def format_node_full(node: dict) -> str:
         "",
         "  KEY EQUATIONS",
     ]
-    for eq in node.get("key_equations", []):
-        lines.append(f"    {eq.get('name','')}: {eq.get('formula','')}")
+    for eq in equations(node):
+        lines += format_equation(eq)
         lines.append(_wrap(f"    why: {eq.get('why','')}", indent="      "))
     lines += ["", "  OPEN QUESTIONS"]
     for oq in node.get("open_questions", []):

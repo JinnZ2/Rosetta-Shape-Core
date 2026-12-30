@@ -9,17 +9,50 @@
     {
       "name": "Power Law Degree Distribution",
       "formula": "P(k) ∝ k^(-γ)",
-      "why": "Scale-free topology: hubs exist because rich nodes attract more connections (preferential attachment)"
+      "why": "Scale-free topology: hubs exist because rich nodes attract more connections (preferential attachment)",
+      "rate_form": "dkᵢ/dt = kᵢ/(2t), growth by preferential attachment (t counts added nodes), which gives γ = 3",
+      "environment": [
+        {"name": "P(k)", "what": "share of nodes with k links", "unit": "1"},
+        {"name": "k", "what": "number of links", "unit": "1"},
+        {"name": "γ", "what": "exponent", "unit": "1"}
+      ],
+      "zones": {"safe": "Above some lowest k, when a tail test backs it.", "breaks": "Small networks have a cutoff. Many networks called scale-free fit a log-normal as well or better."},
+      "units_check": null,
+      "units_note": "counts and shares only",
+      "correction": {"date": "2026-12-29", "note": "Preferential attachment is one way to get this law, not the reason for all of them, and \"most real networks\" is disputed.", "source": "https://www.nature.com/articles/s41467-019-08746-5"}
     },
     {
       "name": "Laplacian Matrix",
       "formula": "L = D - A",
-      "why": "Degree minus adjacency: eigenvalues encode connectivity, diffusion rates, and community structure"
+      "why": "Degree minus adjacency: eigenvalues encode connectivity, diffusion rates, and community structure",
+      "rate_form": "dx/dt = -κ L x, spreading over the network",
+      "environment": [
+        {"name": "L", "what": "Laplacian", "unit": "1"},
+        {"name": "D", "what": "diagonal matrix of link counts", "unit": "1"},
+        {"name": "A", "what": "who is linked to whom", "unit": "1"},
+        {"name": "x", "what": "a quantity held at each node", "unit": "X"},
+        {"name": "κ", "what": "spreading rate per link", "unit": "1/s"}
+      ],
+      "zones": {"safe": "Links that work the same in both directions, with weights not below zero.", "breaks": "One-way links: there are then two versions, and eigenvalues can be complex."},
+      "units_check": null,
+      "units_note": "L, D and A are counts"
     },
     {
       "name": "Percolation Threshold",
       "formula": "p_c ≈ 1/⟨k⟩",
-      "why": "Minimum edge probability for a giant connected component to span the network"
+      "why": "Minimum edge probability for a giant connected component to span the network",
+      "relation": "p_c = ⟨k⟩/(⟨k²⟩ - ⟨k⟩); for an evenly random network this is 1/⟨k⟩",
+      "rate_form": null,
+      "rate_note": "it marks a threshold and has no motion of its own.",
+      "environment": [
+        {"name": "p_c", "what": "share of links that must be present", "unit": "1"},
+        {"name": "⟨k⟩", "what": "mean number of links per node", "unit": "1"},
+        {"name": "⟨k²⟩", "what": "mean of the squared number", "unit": "1"}
+      ],
+      "zones": {"safe": "Large random networks with few short loops. The short form 1/⟨k⟩ is for evenly random (Erdős-Rényi) networks only.", "breaks": "Lattices and clustered networks. With very large hubs ⟨k²⟩ grows without end and p_c goes to zero."},
+      "units_check": null,
+      "units_note": "shares and counts only",
+      "correction": {"date": "2026-12-29", "note": "The formula holds for evenly random networks, not for the scale-free ones this file describes. The relation covers both.", "source": "https://arxiv.org/pdf/2101.11761"}
     }
   ],
   "resonates_with": ["FAMILY.F15", "FAMILY.F03", "PRINCIPLE.P05", "PRINCIPLE.P07"],
@@ -29,7 +62,17 @@
   "fourth_equation": {
     "name": "Clustering Coefficient",
     "formula": "C = (3 × # triangles)/(# connected triples)",
-    "why": "Measures local cohesion — how likely are two neighbors of a node to also be neighbors of each other? High C means clustered communities; low C means tree-like structure"
+    "why": "Measures local cohesion — how likely are two neighbors of a node to also be neighbors of each other? High C means clustered communities; low C means tree-like structure",
+    "rate_form": null,
+    "rate_note": "it changes only when links are added or removed.",
+    "environment": [
+      {"name": "C", "what": "share of connected triples that close into triangles", "unit": "1"},
+      {"name": "# triangles", "what": "number of triangles", "unit": "1"},
+      {"name": "# connected triples", "what": "paths of two links", "unit": "1"}
+    ],
+    "zones": {"safe": "Comparing networks of like size and density.", "breaks": "It needs a random network with the same link counts to compare against. The average of local values is another number."},
+    "units_check": null,
+    "units_note": "counts only"
   },
   "explore_paths": [
     { "question": "How does information propagate through networks?", "follow": "FAMILY.F03", "why": "Network topology determines channel capacity, bottlenecks, and broadcast reach — the structure of F12 sets the limits of F03" },

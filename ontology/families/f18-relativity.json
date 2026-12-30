@@ -9,17 +9,50 @@
     {
       "name": "Einstein Field Equations",
       "formula": "Rμν - ½Rgμν + Λgμν = (8πG/c⁴)Tμν",
-      "why": "Curvature of spacetime (left) equals energy-momentum content (right) — gravity as geometry"
+      "why": "Curvature of spacetime (left) equals energy-momentum content (right) — gravity as geometry",
+      "rate_form": "For an even universe of size a: (1/a²)(da/dt)² = 8πGρ/3 - kc²/a² + Λc²/3",
+      "environment": [
+        {"name": "R_μν", "what": "Ricci curvature", "unit": "1/m^2"},
+        {"name": "R", "what": "scalar curvature", "unit": "1/m^2"},
+        {"name": "g_μν", "what": "metric", "unit": "1"},
+        {"name": "Λ", "what": "cosmological constant", "unit": "1/m^2"},
+        {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "T_μν", "what": "energy and momentum density", "unit": "J/m^3"}
+      ],
+      "zones": {"safe": "From falling apples to colliding black holes, as far as tested.", "breaks": "At the centre of a black hole and the first instant, where quantum gravity is needed."},
+      "units_check": "R_μν ~ R*g_μν ~ Λ*g_μν ~ G/c**4*T_μν"
     },
     {
       "name": "Lorentz Transformation",
       "formula": "t' = γ(t - vx/c²); x' = γ(x - vt)",
-      "why": "How space and time coordinates transform between inertial frames moving at relative velocity v"
+      "why": "How space and time coordinates transform between inertial frames moving at relative velocity v",
+      "rate_form": "dτ/dt = √(1 - v²/c²), the rate of a moving clock",
+      "environment": [
+        {"name": "t", "what": "time in the first frame", "unit": "s"},
+        {"name": "x", "what": "place in the first frame", "unit": "m"},
+        {"name": "v", "what": "relative speed", "unit": "m/s"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "γ", "what": "1/√(1 - v²/c²)", "unit": "1"}
+      ],
+      "zones": {"safe": "Two frames in steady relative motion along x, gravity negligible.", "breaks": "Across large regions with gravity. v has to stay below c."},
+      "units_check": "t ~ γ*v*x/c**2"
     },
     {
       "name": "Minkowski Metric",
       "formula": "ds² = -c²dt² + dx² + dy² + dz²",
-      "why": "Spacetime interval: invariant under all Lorentz boosts — the geometry of flat spacetime"
+      "why": "Spacetime interval: invariant under all Lorentz boosts — the geometry of flat spacetime",
+      "rate_form": "(dτ/dt)² = 1 - v²/c², where ds² = -c²dτ²",
+      "environment": [
+        {"name": "ds", "what": "interval", "unit": "m"},
+        {"name": "dt", "what": "time step", "unit": "s"},
+        {"name": "dx", "what": "step in x", "unit": "m"},
+        {"name": "dy", "what": "step in y", "unit": "m"},
+        {"name": "dz", "what": "step in z", "unit": "m"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"}
+      ],
+      "zones": {"safe": "Flat spacetime, or a small enough patch of a curved one.", "breaks": "Near mass, over distances where tides show. Some books use the opposite overall sign."},
+      "units_check": "ds**2 ~ c**2*dt**2 ~ dx**2 ~ dy**2 ~ dz**2"
     }
   ],
   "resonates_with": ["FAMILY.F07", "FAMILY.F10", "FAMILY.F20", "PRINCIPLE.P03", "PRINCIPLE.P01"],
@@ -29,7 +62,17 @@
   "fourth_equation": {
     "name": "Gravitational Wave Equation",
     "formula": "□h̄μν = -(16πG/c⁴)Tμν",
-    "why": "Linearized gravity: small perturbations to flat spacetime propagate as waves at speed c — confirmed by LIGO detection in 2015"
+    "why": "Linearized gravity: small perturbations to flat spacetime propagate as waves at speed c — confirmed by LIGO detection in 2015",
+    "rate_form": "(∇² - (1/c²)∂²/∂t²) h̄_μν = -(16πG/c⁴) T_μν",
+    "environment": [
+      {"name": "h̄_μν", "what": "small ripple in the metric, trace-reversed", "unit": "1"},
+      {"name": "T_μν", "what": "energy and momentum density", "unit": "J/m^3"},
+      {"name": "G", "what": "gravitational constant", "unit": "N*m^2/kg^2"},
+      {"name": "c", "what": "speed of light", "unit": "m/s"},
+      {"name": "L", "what": "length over which the ripple changes", "unit": "m"}
+    ],
+    "zones": {"safe": "Ripples far smaller than 1, in the Lorenz (harmonic) gauge.", "breaks": "Next to the merging bodies, where gravity is strong."},
+    "units_check": "h_μν/L**2 ~ G/c**4*T_μν"
   },
   "explore_paths": [
     { "question": "What is spacetime made of at the Planck scale?", "follow": "FAMILY.F09", "why": "GR treats spacetime as smooth geometry (F09); quantum gravity asks what that geometry is built from at the smallest scales — the deepest question in F18" },

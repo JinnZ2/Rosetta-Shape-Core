@@ -9,17 +9,48 @@
     {
       "name": "Planck Relation",
       "formula": "E = hf = ℏω",
-      "why": "The fundamental quantum: energy proportional to frequency. Light comes in photons of exactly this energy."
+      "why": "The fundamental quantum: energy proportional to frequency. Light comes in photons of exactly this energy.",
+      "rate_form": "iħ ∂ψ/∂t = Eψ, which turns the phase at ω = E/ħ",
+      "environment": [
+        {"name": "E", "what": "energy of one quantum", "unit": "J"},
+        {"name": "h", "what": "Planck constant", "unit": "J*s"},
+        {"name": "f", "what": "frequency", "unit": "Hz"},
+        {"name": "ħ", "what": "h/2π", "unit": "J*s"},
+        {"name": "ω", "what": "angular frequency", "unit": "rad/s"}
+      ],
+      "zones": {"safe": "One photon of one frequency.", "breaks": "A pulse has a spread of frequencies, so a spread of energies."},
+      "units_check": "E ~ h*f ~ ħ*ω"
     },
     {
       "name": "Quantum Harmonic Oscillator",
       "formula": "E_n = ℏω(n + ½)",
-      "why": "Equally spaced energy ladder with zero-point energy ℏω/2 — no system can be truly at rest"
+      "why": "Equally spaced energy ladder with zero-point energy ℏω/2 — no system can be truly at rest",
+      "rate_form": "iħ ∂ψ/∂t = [-(ħ²/2m) ∂²/∂x² + ½mω²x²]ψ",
+      "environment": [
+        {"name": "E_n", "what": "energy of level n", "unit": "J"},
+        {"name": "n", "what": "level, 0, 1, 2 and up", "unit": "1"},
+        {"name": "ħ", "what": "reduced Planck constant", "unit": "J*s"},
+        {"name": "ω", "what": "natural angular frequency", "unit": "rad/s"},
+        {"name": "m", "what": "mass", "unit": "kg"},
+        {"name": "x", "what": "position", "unit": "m"}
+      ],
+      "zones": {"safe": "A restoring force proportional to distance.", "breaks": "Real bonds at high n: the steps shrink and in the end the bond breaks."},
+      "units_check": "E_n ~ ħ*ω ~ m*ω**2*x**2 ~ ħ**2/(m*x**2)"
     },
     {
       "name": "Angular Momentum Quantization",
       "formula": "L = ℏ√(l(l+1)); L_z = mℏ",
-      "why": "Angular momentum magnitude and projection are discrete — defines the orbital structure of atoms"
+      "why": "Angular momentum magnitude and projection are discrete — defines the orbital structure of atoms",
+      "rate_form": "d⟨L⟩/dt = ⟨torque⟩, which is 0 for a central force",
+      "environment": [
+        {"name": "L", "what": "size of orbital angular momentum", "unit": "J*s"},
+        {"name": "l", "what": "0, 1, 2 and up", "unit": "1"},
+        {"name": "L_z", "what": "part along a chosen axis", "unit": "J*s"},
+        {"name": "m", "what": "whole number from -l to l", "unit": "1"},
+        {"name": "ħ", "what": "reduced Planck constant", "unit": "J*s"}
+      ],
+      "zones": {"safe": "Orbital motion around a centre with the same pull in all directions. m here is not a mass.", "breaks": "Spin also allows halves. Outside fields that break the symmetry mix the values of l."},
+      "units_check": "L ~ ħ ~ L_z"
     }
   ],
   "resonates_with": ["PRINCIPLE.P04", "PRINCIPLE.P10", "FAMILY.F10", "FAMILY.F08"],
@@ -28,7 +59,15 @@
   "fourth_equation": {
     "name": "Charge Quantization",
     "formula": "Q = ne (n ∈ ℤ)",
-    "why": "All observable charges are integer multiples of the elementary charge e — a fundamental discreteness that Dirac showed follows if magnetic monopoles exist anywhere in the universe"
+    "why": "All observable charges are integer multiples of the elementary charge e — a fundamental discreteness that Dirac showed follows if magnetic monopoles exist anywhere in the universe",
+    "rate_form": "dQ/dt = 0 for a closed system; charge moves in whole steps of e",
+    "environment": [
+      {"name": "Q", "what": "charge of a free particle", "unit": "C"},
+      {"name": "n", "what": "whole number", "unit": "1"},
+      {"name": "e", "what": "elementary charge, 1.602×10⁻¹⁹", "unit": "C"}
+    ],
+    "zones": {"safe": "Every free particle seen so far.", "breaks": "Quarks carry thirds of e but are never seen alone. Some solids act as if they carry fractions, for a crowd of electrons."},
+    "units_check": "Q ~ e"
   },
   "explore_paths": [
     { "question": "Why is energy quantized — what is the deeper reason for discreteness?", "follow": "PRINCIPLE.P07", "why": "Quantization often arises from boundary conditions imposed on continuous waves — standing wave conditions force integer multiples; P07 (continuity) with closed boundary → P08 (quantization)" },

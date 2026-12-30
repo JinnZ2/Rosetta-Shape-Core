@@ -9,17 +9,46 @@
     {
       "name": "Uncertainty Propagation",
       "formula": "δf = √[Σᵢ(∂f/∂xᵢ)²(δxᵢ)²]",
-      "why": "How input errors combine to bound the error in derived quantities — essential for any model validation"
+      "why": "How input errors combine to bound the error in derived quantities — essential for any model validation",
+      "rate_form": "dP/dt = F P + P Fᵀ + Q, the same rule carried along in time for a linear system (P: covariance, F: dynamics, Q: added noise)",
+      "environment": [
+        {"name": "δf", "what": "uncertainty of the result", "unit": "X"},
+        {"name": "xᵢ", "what": "input i", "unit": "X"},
+        {"name": "δxᵢ", "what": "its uncertainty", "unit": "X"},
+        {"name": "∂f/∂xᵢ", "what": "how strongly the result follows input i", "unit": "1"}
+      ],
+      "zones": {"safe": "Small, independent errors, and a function close to straight over their range.", "breaks": "Inputs whose errors move together need covariance terms. Strong curvature needs sampling."},
+      "units_check": "δf ~ fxi*δxi"
     },
     {
       "name": "Signal-to-Noise Ratio",
       "formula": "SNR = P_signal/P_noise",
-      "why": "Universal quality index: determines the minimum detectable signal in any sensing or communication system"
+      "why": "Universal quality index: determines the minimum detectable signal in any sensing or communication system",
+      "rate_form": "(1/SNR) dSNR/dt = (1/P_signal) dP_signal/dt - (1/P_noise) dP_noise/dt",
+      "environment": [
+        {"name": "SNR", "what": "signal over noise", "unit": "1"},
+        {"name": "P_signal", "what": "signal power", "unit": "W"},
+        {"name": "P_noise", "what": "noise power in the same band", "unit": "W"}
+      ],
+      "zones": {"safe": "Both powers measured in the same bandwidth.", "breaks": "Quoted without its bandwidth or averaging time. With amplitudes, square the ratio first."},
+      "units_check": "SNR ~ P_signal/P_noise"
     },
     {
       "name": "Buckingham Pi Theorem",
       "formula": "n - k independent dimensionless groups",
-      "why": "Reduces n variables with k fundamental dimensions to minimal dimensionless governing parameters"
+      "why": "Reduces n variables with k fundamental dimensions to minimal dimensionless governing parameters",
+      "relation": "Φ(π₁, …, π_p) = 0 with p = n - k",
+      "rate_form": null,
+      "rate_note": "it counts groups and has no motion.",
+      "environment": [
+        {"name": "n", "what": "number of quantities", "unit": "1"},
+        {"name": "k", "what": "rank of their unit table", "unit": "1"},
+        {"name": "πᵢ", "what": "a product of the quantities with no unit left", "unit": "1"}
+      ],
+      "zones": {"safe": "The list of quantities is complete.", "breaks": "A missing quantity gives a wrong answer with no warning. It never gives the function Φ; an experiment does."},
+      "units_check": null,
+      "units_note": "counts only",
+      "correction": {"date": "2026-12-29", "note": "k is the rank of the unit table. Usually that equals the number of base units, but not always."}
     }
   ],
   "resonates_with": ["FAMILY.F03", "FAMILY.F19", "PRINCIPLE.P10", "PRINCIPLE.P09"],
@@ -29,7 +58,18 @@
   "fourth_equation": {
     "name": "Standard Deviation",
     "formula": "σ = √[Σ(xᵢ - μ)²/N]",
-    "why": "RMS deviation from the mean — the fundamental measure of spread; all of statistical inference is built on top of this"
+    "why": "RMS deviation from the mean — the fundamental measure of spread; all of statistical inference is built on top of this",
+    "rate_form": "dσ²/dt = 2D, for a free random walk",
+    "environment": [
+      {"name": "σ", "what": "typical distance from the mean", "unit": "X"},
+      {"name": "xᵢ", "what": "value i", "unit": "X"},
+      {"name": "μ", "what": "true mean", "unit": "X"},
+      {"name": "N", "what": "number of values", "unit": "1"},
+      {"name": "D", "what": "spreading rate", "unit": "X^2/s"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "The whole population is known, with its true mean.", "breaks": "For a sample with an estimated mean, divide by N - 1. With very heavy tails σ may not exist."},
+    "units_check": "σ ~ xi ~ μ ~ (D*t)**(1/2)"
   },
   "explore_paths": [
     { "question": "Is there a fundamental quantum limit to how precisely anything can be measured?", "follow": "PRINCIPLE.P10", "why": "The Heisenberg uncertainty principle is the ultimate floor on measurement precision for conjugate pairs — F14 hits its hard limit in P10" },

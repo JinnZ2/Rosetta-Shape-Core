@@ -9,17 +9,46 @@
     {
       "name": "PID Controller",
       "formula": "u(t) = K_p e(t) + K_i∫e(τ)dτ + K_d(de/dt)",
-      "why": "Universal feedback law: proportional corrects now, integral corrects drift, derivative anticipates"
+      "why": "Universal feedback law: proportional corrects now, integral corrects drift, derivative anticipates",
+      "rate_form": "du/dt = K_p de/dt + K_i e + K_d d²e/dt²",
+      "environment": [
+        {"name": "u", "what": "control output", "unit": "U"},
+        {"name": "e", "what": "error, target minus reading", "unit": "X"},
+        {"name": "K_p", "what": "proportional gain", "unit": "U/X"},
+        {"name": "K_i", "what": "integral gain", "unit": "U/(X*s)"},
+        {"name": "K_d", "what": "derivative gain", "unit": "U*s/X"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A process that is close to linear around its target.", "breaks": "An actuator at its limit makes the integral wind up. Noise is amplified by K_d. Long delays make it unstable."},
+      "units_check": "u ~ K_p*e ~ K_i*e*t ~ K_d*e/t"
     },
     {
       "name": "Hooke's Law",
       "formula": "σ = Eε",
-      "why": "Stress proportional to strain in elastic regime — the linear response foundation of all structural analysis"
+      "why": "Stress proportional to strain in elastic regime — the linear response foundation of all structural analysis",
+      "rate_form": "dσ/dt = E dε/dt, at constant temperature",
+      "environment": [
+        {"name": "σ", "what": "stress", "unit": "Pa"},
+        {"name": "E", "what": "Young's modulus", "unit": "Pa"},
+        {"name": "ε", "what": "strain, stretch over original length", "unit": "1"}
+      ],
+      "zones": {"safe": "Small strain, pulled along one direction, below the yield point, same in all directions.", "breaks": "Past yield, rubber at large stretch, creep, and grained material such as wood."},
+      "units_check": "σ ~ E*ε"
     },
     {
       "name": "Ohm's Law",
       "formula": "V = IR",
-      "why": "Voltage, current, resistance: the circuit analog of all linear dissipative systems"
+      "why": "Voltage, current, resistance: the circuit analog of all linear dissipative systems",
+      "rate_form": "V = IR + L dI/dt",
+      "environment": [
+        {"name": "V", "what": "voltage", "unit": "V"},
+        {"name": "I", "what": "current", "unit": "A"},
+        {"name": "R", "what": "resistance, which depends on temperature", "unit": "ohm"},
+        {"name": "L", "what": "inductance of the loop", "unit": "H"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Metals and resistors at a steady temperature.", "breaks": "Diodes, arcs, or a lamp filament heating up. When the current changes, inductance adds to V."},
+      "units_check": "V ~ I*R ~ L*I/t"
     }
   ],
   "resonates_with": ["FAMILY.F02", "FAMILY.F12", "PRINCIPLE.P07", "PRINCIPLE.P06"],
@@ -29,7 +58,19 @@
   "fourth_equation": {
     "name": "Euler-Bernoulli Beam",
     "formula": "EI(∂⁴w/∂x⁴) = q(x)",
-    "why": "Beam deflection under distributed load — the structural workhorse: stiffness (EI) resists the fourth spatial derivative of displacement"
+    "why": "Beam deflection under distributed load — the structural workhorse: stiffness (EI) resists the fourth spatial derivative of displacement",
+    "rate_form": "EI ∂⁴w/∂x⁴ + μ ∂²w/∂t² = q(x,t)",
+    "environment": [
+      {"name": "w", "what": "sideways deflection", "unit": "m"},
+      {"name": "x", "what": "place along the beam", "unit": "m"},
+      {"name": "E", "what": "Young's modulus", "unit": "Pa"},
+      {"name": "I", "what": "second moment of the cross-section", "unit": "m^4"},
+      {"name": "q(x)", "what": "load per length", "unit": "N/m"},
+      {"name": "μ", "what": "mass per length", "unit": "kg/m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "A long thin beam, small deflection, elastic material, same section all along.", "breaks": "Short deep beams, where shear matters (Timoshenko), and large bending."},
+    "units_check": "E*I*w/x**4 ~ qx ~ μ*w/t**2"
   },
   "explore_paths": [
     { "question": "What is the information-theoretic limit on computational efficiency?", "follow": "FAMILY.F03", "why": "Landauer's principle and reversible computing ask whether engineering can approach zero-energy computation — thermodynamics bounds all engineering" },

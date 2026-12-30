@@ -9,17 +9,53 @@
     {
       "name": "Resonance Condition",
       "formula": "ω_drive = ω_natural",
-      "why": "The matching condition: driving at natural frequency causes amplitude to grow without bound in undamped case"
+      "why": "The matching condition: driving at natural frequency causes amplitude to grow without bound in undamped case",
+      "rate_form": "m d²x/dt² + c dx/dt + mω₀² x = F₀ cos(ω_drive t)",
+      "environment": [
+        {"name": "ω_drive", "what": "driving angular frequency", "unit": "rad/s"},
+        {"name": "ω_natural", "what": "natural angular frequency", "unit": "rad/s"},
+        {"name": "x", "what": "displacement", "unit": "m"},
+        {"name": "F₀", "what": "driving force", "unit": "N"},
+        {"name": "m", "what": "mass", "unit": "kg"},
+        {"name": "c", "what": "damping", "unit": "kg/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Light damping. The undamped swing grows in step with time, x = F₀t sin(ωt)/(2mω).", "breaks": "With damping c the amplitude peak sits lower, at √(ω₀² - c²/2m²), and it is finite."},
+      "units_check": "m*x/t**2 ~ c*x/t ~ m*ω_natural**2*x ~ F0 ~ m*ω_drive**2*x"
     },
     {
       "name": "Q Factor",
       "formula": "Q = ω₀/Δω = stored energy/dissipated energy",
-      "why": "Higher Q = narrower bandwidth and longer ring-down time; quantifies resonance sharpness"
+      "why": "Higher Q = narrower bandwidth and longer ring-down time; quantifies resonance sharpness",
+      "relation": "Q = 2π × (energy stored)/(energy lost per cycle) = ω₀E/P_loss ≈ ω₀/Δω",
+      "rate_form": "dE/dt = -(ω₀/Q)E",
+      "environment": [
+        {"name": "Q", "what": "sharpness of the resonance", "unit": "1"},
+        {"name": "ω₀", "what": "natural angular frequency", "unit": "rad/s"},
+        {"name": "Δω", "what": "full width at half power", "unit": "rad/s"},
+        {"name": "E", "what": "stored energy", "unit": "J"},
+        {"name": "P_loss", "what": "power lost", "unit": "W"}
+      ],
+      "zones": {"safe": "Light damping, Q well above 1.", "breaks": "Heavy damping: the two definitions then differ. Loss that grows with amplitude has no single Q."},
+      "units_check": "Q ~ ω0/Δω ~ ω0*E/P_loss",
+      "correction": {"date": "2026-12-29", "note": "A factor 2π is missing, and the loss has to be counted per cycle. The width form matches it closely when Q is high.", "source": "https://en.wikipedia.org/wiki/Q_factor"}
     },
     {
       "name": "Orbital Resonance",
       "formula": "T₁/T₂ = n/m (rational ratio)",
-      "why": "Planets lock orbital periods into integer ratios via gravitational resonance — structures the solar system"
+      "why": "Planets lock orbital periods into integer ratios via gravitational resonance — structures the solar system",
+      "rate_form": "d²φ/dt² = -ω_L² sin φ, the pendulum form",
+      "environment": [
+        {"name": "T₁", "what": "first orbital period", "unit": "s"},
+        {"name": "T₂", "what": "second orbital period", "unit": "s"},
+        {"name": "n", "what": "small whole number", "unit": "1"},
+        {"name": "m", "what": "small whole number", "unit": "1"},
+        {"name": "φ", "what": "resonance angle, a mix of the two positions and the direction of an ellipse", "unit": "rad"},
+        {"name": "ω_L", "what": "slow swing rate of φ", "unit": "rad/s"}
+      ],
+      "zones": {"safe": "A small-number ratio, and φ that swings about one value instead of circling.", "breaks": "A near ratio alone. Jupiter and Saturn are close to 5:2 and not locked. Some resonances clear orbits out."},
+      "units_check": "T1 ~ T2",
+      "correction": {"date": "2026-12-29", "note": "A whole-number ratio is needed but not enough. The test is whether φ swings or circles. In the solar system some pairs are locked and most are not."}
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P06", "FAMILY.F01", "FAMILY.F11"],
@@ -28,7 +64,17 @@
   "fourth_equation": {
     "name": "NMR Resonance",
     "formula": "ω = γB₀",
-    "why": "Nuclear spin precession frequency proportional to magnetic field strength — the basis of MRI; each atomic nucleus has a characteristic frequency fingerprint"
+    "why": "Nuclear spin precession frequency proportional to magnetic field strength — the basis of MRI; each atomic nucleus has a characteristic frequency fingerprint",
+    "rate_form": "dM/dt = γ M × B",
+    "environment": [
+      {"name": "ω", "what": "precession angular frequency", "unit": "rad/s"},
+      {"name": "γ", "what": "gyromagnetic ratio of the nucleus", "unit": "rad/(s*T)"},
+      {"name": "B₀", "what": "steady magnetic field", "unit": "T"},
+      {"name": "M", "what": "magnetization", "unit": "A/m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Field at the nucleus equal to B₀.", "breaks": "Electrons shield the nucleus by parts per million; that shift is what chemists read. M also decays (T₁, T₂)."},
+    "units_check": "ω ~ γ*B0 ~ M/(t*M)"
   },
   "explore_paths": [
     { "question": "What is the family-level mathematical description of resonance phenomena?", "follow": "FAMILY.F01", "why": "F01 is the equation-domain version of P06 — P06 is the principle, F01 gives the specific mathematical machinery for resonance as a domain" },

@@ -9,17 +9,48 @@
     {
       "name": "Logistic Growth",
       "formula": "dN/dt = rN(1 - N/K)",
-      "why": "Intrinsic growth rate tempered by carrying capacity — the fundamental bounded-growth law"
+      "why": "Intrinsic growth rate tempered by carrying capacity — the fundamental bounded-growth law",
+      "rate_form": "dN/dt = r N (1 - N/K)",
+      "environment": [
+        {"name": "N", "what": "population", "unit": "count"},
+        {"name": "r", "what": "growth rate when rare", "unit": "1/s"},
+        {"name": "K", "what": "carrying capacity", "unit": "count"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "One well-mixed population, steady surroundings, crowding felt at once.", "breaks": "Seasons, delays, age structure, or a population too small to find mates."},
+      "units_check": "N/t ~ r*N ~ r*N*N/K"
     },
     {
       "name": "Lotka-Volterra Equations",
       "formula": "dx/dt = αx - βxy; dy/dt = δxy - γy",
-      "why": "Predator-prey oscillation: populations cycle endlessly without equilibrium"
+      "why": "Predator-prey oscillation: populations cycle endlessly without equilibrium",
+      "rate_form": "dx/dt = αx - βxy; dy/dt = δxy - γy",
+      "environment": [
+        {"name": "x", "what": "prey", "unit": "count"},
+        {"name": "y", "what": "predators", "unit": "count"},
+        {"name": "α", "what": "prey growth rate", "unit": "1/s"},
+        {"name": "β", "what": "loss of prey per predator", "unit": "1/(s*count)"},
+        {"name": "δ", "what": "predator growth per prey", "unit": "1/(s*count)"},
+        {"name": "γ", "what": "predator death rate", "unit": "1/s"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Unlimited prey food, predators that never fill up, no space, no chance events.", "breaks": "Almost any added detail, such as prey crowding, turns the closed cycles into spirals."},
+      "units_check": "x/t ~ α*x ~ β*x*y ~ δ*x*y*x/y",
+      "correction": {"date": "2026-12-29", "note": "\"Without equilibrium\" is not right. There is a balance point, x = γ/δ and y = α/β. The cycles go around it and do not settle onto it."}
     },
     {
       "name": "Michaelis-Menten Kinetics",
       "formula": "v = (V_max[S])/(K_m + [S])",
-      "why": "Enzyme saturation: rate plateaus when substrate floods — reveals catalytic architecture"
+      "why": "Enzyme saturation: rate plateaus when substrate floods — reveals catalytic architecture",
+      "rate_form": "d[P]/dt = -d[S]/dt = V_max[S]/(K_m + [S])",
+      "environment": [
+        {"name": "v", "what": "reaction rate", "unit": "mol/(m^3*s)"},
+        {"name": "V_max", "what": "rate with every enzyme busy", "unit": "mol/(m^3*s)"},
+        {"name": "[S]", "what": "substrate concentration", "unit": "mol/m^3"},
+        {"name": "K_m", "what": "concentration that gives half of V_max", "unit": "mol/m^3"}
+      ],
+      "zones": {"safe": "Far more substrate than enzyme, a steady intermediate, little product yet, one binding site.", "breaks": "Cooperative enzymes, strong back reaction, or enzyme as plentiful as substrate."},
+      "units_check": "v ~ V_max*S/K_m"
     }
   ],
   "resonates_with": ["FAMILY.F13", "FAMILY.F05", "PRINCIPLE.P05", "PRINCIPLE.P02"],
@@ -29,7 +60,19 @@
   "fourth_equation": {
     "name": "Hill Equation",
     "formula": "θ = [L]ⁿ/(K_d + [L]ⁿ)",
-    "why": "Cooperative binding: the steepness exponent n measures how sharply a molecular switch flips — the basis of biological threshold responses"
+    "why": "Cooperative binding: the steepness exponent n measures how sharply a molecular switch flips — the basis of biological threshold responses",
+    "rate_form": "dθ/dt = k_on[L]ⁿ(1 - θ) - k_off θ, with K_d = k_off/k_on",
+    "environment": [
+      {"name": "θ", "what": "fraction of sites filled", "unit": "1"},
+      {"name": "[L]", "what": "ligand concentration", "unit": "mol/m^3"},
+      {"name": "n", "what": "Hill coefficient, how sharp the switch is", "unit": "1"},
+      {"name": "K_d", "what": "dissociation constant, in concentration to the power n", "unit": "(mol/m^3)^1"},
+      {"name": "k_on", "what": "binding rate constant", "unit": "1/s"},
+      {"name": "k_off", "what": "release rate constant", "unit": "1/s"}
+    ],
+    "zones": {"safe": "Binding at equilibrium, over the middle of the curve.", "breaks": "Read as a mechanism. n is a fitted steepness, not a count of sites, and K_d is not the half-filling concentration unless n = 1."},
+    "units_check": null,
+    "units_note": "the exponent n is a symbol, so the units of K_d and k_on change with it; those listed are for n = 1 and [L] in units of 1 mol/m³"
   },
   "explore_paths": [
     { "question": "What distinguishes life from chemistry?", "follow": "FAMILY.F13", "why": "Autocatalytic reaction networks are the chemical precondition for life — the boundary between F13 and F04 is where life begins" },

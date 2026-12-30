@@ -9,17 +9,50 @@
     {
       "name": "Navier-Stokes (Incompressible)",
       "formula": "∂u/∂t + (u·∇)u = -∇p/ρ + ν∇²u + f; ∇·u = 0",
-      "why": "The master equation of fluid motion: inertia balanced by pressure gradient and viscous diffusion"
+      "why": "The master equation of fluid motion: inertia balanced by pressure gradient and viscous diffusion",
+      "rate_form": "∂u/∂t = -(u·∇)u - ∇p/ρ + ν∇²u + f, with ∇·u = 0",
+      "environment": [
+        {"name": "u", "what": "flow velocity", "unit": "m/s"},
+        {"name": "p", "what": "pressure", "unit": "Pa"},
+        {"name": "ρ", "what": "density", "unit": "kg/m^3"},
+        {"name": "ν", "what": "kinematic viscosity", "unit": "m^2/s"},
+        {"name": "f", "what": "outside force per unit mass", "unit": "N/kg"},
+        {"name": "L", "what": "length over which the flow changes", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A fluid that acts as a continuum, at constant density, with stress proportional to strain rate.", "breaks": "Speeds near sound, very thin gas, or fluids such as blood or mud whose viscosity depends on shear."},
+      "units_check": "u/t ~ u*u/L ~ p/(ρ*L) ~ ν*u/L**2 ~ f"
     },
     {
       "name": "Reynolds Number",
       "formula": "Re = ρvL/μ = vL/ν",
-      "why": "Single dimensionless number predicting laminar vs turbulent regime — the character of the flow"
+      "why": "Single dimensionless number predicting laminar vs turbulent regime — the character of the flow",
+      "rate_form": "(1/Re) dRe/dt = (1/v) dv/dt - (1/ν) dν/dt, at fixed L",
+      "environment": [
+        {"name": "Re", "what": "inertia over viscosity", "unit": "1"},
+        {"name": "ρ", "what": "density", "unit": "kg/m^3"},
+        {"name": "v", "what": "typical speed", "unit": "m/s"},
+        {"name": "L", "what": "chosen length, such as pipe width", "unit": "m"},
+        {"name": "μ", "what": "dynamic viscosity", "unit": "Pa*s"},
+        {"name": "ν", "what": "kinematic viscosity, μ/ρ", "unit": "m^2/s"}
+      ],
+      "zones": {"safe": "Comparing flows of the same shape.", "breaks": "The number where flow turns turbulent is not universal. It depends on the shape, the walls and how quiet the inflow is."},
+      "units_check": "Re ~ ρ*v*L/μ ~ v*L/ν"
     },
     {
       "name": "Bernoulli's Equation",
       "formula": "p + ½ρv² + ρgh = constant",
-      "why": "Energy conservation along a streamline: speed up, pressure drops"
+      "why": "Energy conservation along a streamline: speed up, pressure drops",
+      "rate_form": "∂v/∂t + ∂/∂s(½v² + p/ρ + gh) = 0 along a streamline s; the steady case gives the formula",
+      "environment": [
+        {"name": "p", "what": "pressure", "unit": "Pa"},
+        {"name": "ρ", "what": "density", "unit": "kg/m^3"},
+        {"name": "v", "what": "speed", "unit": "m/s"},
+        {"name": "g", "what": "gravity", "unit": "m/s^2"},
+        {"name": "h", "what": "height", "unit": "m"}
+      ],
+      "zones": {"safe": "Steady flow along one streamline, constant density, no friction, no pump.", "breaks": "Boundary layers, wakes, pumps, long pipes with loss, fast gas."},
+      "units_check": "p ~ ρ*v**2 ~ ρ*g*h"
     }
   ],
   "resonates_with": ["FAMILY.F01", "FAMILY.F17", "PRINCIPLE.P07", "PRINCIPLE.P02"],
@@ -29,8 +62,35 @@
   "fourth_equation": {
     "name": "Vorticity Equation",
     "formula": "∂ω/∂t + (u·∇)ω = (ω·∇)u + ν∇²ω",
-    "why": "Vorticity (rotation) is stretched and tilted by the flow itself — the mechanism behind energy cascade in turbulence"
+    "why": "Vorticity (rotation) is stretched and tilted by the flow itself — the mechanism behind energy cascade in turbulence",
+    "rate_form": "∂ω/∂t = -(u·∇)ω + (ω·∇)u + ν∇²ω",
+    "environment": [
+      {"name": "ω", "what": "vorticity, the curl of u", "unit": "1/s"},
+      {"name": "u", "what": "velocity", "unit": "m/s"},
+      {"name": "ν", "what": "kinematic viscosity", "unit": "m^2/s"},
+      {"name": "L", "what": "length over which the flow changes", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Constant density, with outside forces that have no curl.", "breaks": "Density layers or a rotating frame add terms. In two dimensions the stretching term is zero."},
+    "units_check": "ω/t ~ u*ω/L ~ ω*u/L ~ ν*ω/L**2"
   },
+  "added_equations": [
+    {
+      "name": "Boundary Layer Thickness",
+      "relation": "δ ≈ 5.0 √(νx/U) = 5.0 x/√Re_x",
+      "why": "The domain names boundary layers; no equation covered them",
+      "added": "2026-12-29",
+      "rate_form": "dδ/dx = δ/(2x); steady, so it changes along the wall and not in time",
+      "environment": [
+        {"name": "δ", "what": "distance from the wall where speed reaches 99% of the outer flow", "unit": "m"},
+        {"name": "x", "what": "distance from the leading edge", "unit": "m"},
+        {"name": "U", "what": "outer flow speed", "unit": "m/s"},
+        {"name": "ν", "what": "kinematic viscosity", "unit": "m^2/s"}
+      ],
+      "zones": {"safe": "Smooth flat plate, steady laminar flow, no pressure gradient.", "breaks": "After the layer turns turbulent or separates, or on a curved wall."},
+      "units_check": "δ ~ (ν*x/U)**(1/2)"
+    }
+  ],
   "explore_paths": [
     { "question": "What happens when flow loses its order entirely?", "follow": "FAMILY.F17", "why": "Turbulence is high-Re flow past the breakdown point — F02 sets up the transition, F17 lives in the chaos beyond" },
     { "question": "What conservation law underlies flow continuity?", "follow": "PRINCIPLE.P07", "why": "The continuity equation is the conservation-of-mass backbone of all fluid dynamics" },

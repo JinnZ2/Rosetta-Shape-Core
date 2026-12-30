@@ -9,17 +9,54 @@
     {
       "name": "Ising Model",
       "formula": "H = -J Σ_⟨i,j⟩ sᵢsⱼ - h Σᵢ sᵢ",
-      "why": "Simplest model of phase transition: local spin alignment creates long-range order at critical T"
+      "why": "Simplest model of phase transition: local spin alignment creates long-range order at critical T",
+      "rate_form": "τ d⟨sᵢ⟩/dt = -⟨sᵢ⟩ + ⟨tanh[(J Σⱼ sⱼ + h)/k_BT]⟩, one added choice of motion (Glauber)",
+      "environment": [
+        {"name": "H", "what": "energy of a spin pattern", "unit": "J"},
+        {"name": "J", "what": "coupling between neighbours, above zero when they align", "unit": "J"},
+        {"name": "h", "what": "outside field times moment", "unit": "J"},
+        {"name": "sᵢ", "what": "spin, +1 or -1", "unit": "1"},
+        {"name": "τ", "what": "time between flips", "unit": "s"},
+        {"name": "k_BT", "what": "thermal energy", "unit": "J"}
+      ],
+      "zones": {"safe": "Magnets with one easy axis, and other yes-or-no systems with short-range links.", "breaks": "Spins free to point anywhere. In one dimension it has no ordered phase above zero temperature."},
+      "units_check": "H ~ J ~ h ~ k_BT"
     },
     {
       "name": "Drude Model",
       "formula": "σ = ne²τ/m",
-      "why": "Conductivity from electron density and collision time — classical picture of metallic conduction"
+      "why": "Conductivity from electron density and collision time — classical picture of metallic conduction",
+      "rate_form": "dp/dt = -eE - p/τ",
+      "environment": [
+        {"name": "σ", "what": "conductivity", "unit": "1/(ohm*m)"},
+        {"name": "n", "what": "density of free electrons", "unit": "1/m^3"},
+        {"name": "e", "what": "electron charge", "unit": "C"},
+        {"name": "τ", "what": "mean time between collisions", "unit": "s"},
+        {"name": "m", "what": "electron mass, or effective mass", "unit": "kg"},
+        {"name": "p", "what": "mean electron momentum", "unit": "kg*m/s"},
+        {"name": "E", "what": "electric field", "unit": "V/m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Simple metals, steady or slowly changing fields.", "breaks": "Heat capacity, magnetic and low-temperature behaviour need quantum theory. Superconductors do not obey it."},
+      "units_check": "σ ~ n*e**2*τ/m ~ n*e*p/(m*E)"
     },
     {
       "name": "BCS Gap Equation",
       "formula": "Δ = λ∫₀^(ω_D) tanh(√(ξ² + Δ²)/(2k_BT))/√(ξ² + Δ²) dξ",
-      "why": "Self-consistent pairing gap in superconductors — collective quantum state that expels all resistance"
+      "why": "Self-consistent pairing gap in superconductors — collective quantum state that expels all resistance",
+      "relation": "1 = λ∫₀^(ħω_D) tanh(√(ξ² + Δ²)/(2k_BT))/√(ξ² + Δ²) dξ, for T below T_c",
+      "rate_form": null,
+      "rate_note": "it fixes the gap at balance. Motion of the gap needs time-dependent BCS or Ginzburg-Landau theory.",
+      "environment": [
+        {"name": "Δ", "what": "energy gap", "unit": "J"},
+        {"name": "λ", "what": "coupling strength, density of states times attraction", "unit": "1"},
+        {"name": "ξ", "what": "electron energy measured from the Fermi level", "unit": "J"},
+        {"name": "ħω_D", "what": "highest phonon energy that pairs electrons", "unit": "J"},
+        {"name": "k_BT", "what": "thermal energy", "unit": "J"}
+      ],
+      "zones": {"safe": "Weak coupling, pairing by phonons, the same gap in every direction.", "breaks": "Strong coupling, and cuprates and other superconductors whose gap has nodes."},
+      "units_check": "Δ ~ λ*Δ*ξ/ξ ~ λ*ħω_D",
+      "correction": {"date": "2026-12-29", "note": "As written the left side is an energy and the right side is a pure number. A factor Δ is missing inside the integral. Dividing it out gives the 1 on the left. The upper limit is an energy, ħω_D.", "source": "https://arxiv.org/html/1006.0765v3"}
     }
   ],
   "resonates_with": ["FAMILY.F05", "FAMILY.F10", "PRINCIPLE.P01", "PRINCIPLE.P05"],
@@ -29,8 +66,42 @@
   "fourth_equation": {
     "name": "London Equation",
     "formula": "∇×J_s = -(n_s e²/m)B",
-    "why": "Perfect diamagnetism in superconductors — the Meissner effect: superconducting currents spontaneously arise to expel all magnetic flux"
+    "why": "Perfect diamagnetism in superconductors — the Meissner effect: superconducting currents spontaneously arise to expel all magnetic flux",
+    "rate_form": "∂J_s/∂t = (n_s e²/m) E",
+    "environment": [
+      {"name": "J_s", "what": "supercurrent density", "unit": "A/m^2"},
+      {"name": "n_s", "what": "density of superconducting electrons", "unit": "1/m^3"},
+      {"name": "e", "what": "electron charge", "unit": "C"},
+      {"name": "m", "what": "electron mass", "unit": "kg"},
+      {"name": "B", "what": "magnetic field", "unit": "T"},
+      {"name": "E", "what": "electric field", "unit": "V/m"},
+      {"name": "L", "what": "length over which J_s changes", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "Fields that change slowly over the size of a pair.", "breaks": "Near the critical field, inside vortex cores, and in very pure metals, where the link is not local."},
+    "units_check": "J_s/L ~ n_s*e**2*B/m"
   },
+  "added_equations": [
+    {
+      "name": "Landau Free Energy",
+      "relation": "f(M) = a(T - T_c)M² + bM⁴",
+      "why": "Symmetry breaking at a transition is this family's core insight; no equation showed it",
+      "added": "2026-12-29",
+      "rate_form": "dM/dt = -Γ ∂f/∂M = -Γ[2a(T - T_c)M + 4bM³]",
+      "environment": [
+        {"name": "f", "what": "free energy per volume", "unit": "J/m^3"},
+        {"name": "M", "what": "order parameter, here scaled to a pure number", "unit": "1"},
+        {"name": "a", "what": "slope constant", "unit": "J/(m^3*K)"},
+        {"name": "T", "what": "temperature", "unit": "K"},
+        {"name": "T_c", "what": "critical temperature", "unit": "K"},
+        {"name": "b", "what": "above zero, stops M from growing without end", "unit": "J/m^3"},
+        {"name": "Γ", "what": "relaxation rate per energy density", "unit": "m^3/(J*s)"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Close to T_c, but not too close, with M small.", "breaks": "Very near T_c in three dimensions or fewer, where fluctuations change the exponents."},
+      "units_check": "f ~ a*T*M**2 ~ b*M**4 ~ M/(t*Γ)"
+    }
+  ],
   "explore_paths": [
     { "question": "What causes phase transitions at a deeper level?", "follow": "PRINCIPLE.P01", "why": "Phase transitions are symmetry-breaking events — the ordered phase has less symmetry than the disordered one; Noether connects this to what is gained and lost" },
     { "question": "How does matter transition relate to emergence?", "follow": "PRINCIPLE.P05", "why": "Superconductivity, magnetism, and superfluidity are all emergent collective states — none exists in individual particles" },

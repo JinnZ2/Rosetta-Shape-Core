@@ -9,17 +9,43 @@
     {
       "name": "Second Law (Entropy)",
       "formula": "dS ≥ δQ/T",
-      "why": "Entropy cannot decrease in isolation — the universe's ratchet that defines past from future"
+      "why": "Entropy cannot decrease in isolation — the universe's ratchet that defines past from future",
+      "rate_form": "dS/dt = Q̇/T + Ṡ_made, with Ṡ_made ≥ 0",
+      "environment": [
+        {"name": "S", "what": "entropy", "unit": "J/K"},
+        {"name": "Q", "what": "heat taken in", "unit": "J"},
+        {"name": "T", "what": "temperature at the boundary where the heat crosses", "unit": "K"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "Large systems. Equality holds only for a reversible change.", "breaks": "Very small systems over short times, where entropy can briefly fall. The average still holds."},
+      "units_check": "S ~ Q/T"
     },
     {
       "name": "First Law of Thermodynamics",
       "formula": "dU = δQ - δW",
-      "why": "Energy bookkeeping: internal energy changes by heat in minus work done"
+      "why": "Energy bookkeeping: internal energy changes by heat in minus work done",
+      "rate_form": "dU/dt = Q̇ - Ẇ",
+      "environment": [
+        {"name": "U", "what": "internal energy", "unit": "J"},
+        {"name": "Q", "what": "heat into the system", "unit": "J"},
+        {"name": "W", "what": "work done by the system", "unit": "J"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A closed system: no matter crosses the boundary.", "breaks": "Open systems need an enthalpy flow term. If W means work done on the system, the sign flips."},
+      "units_check": "U ~ Q ~ W"
     },
     {
       "name": "Carnot Efficiency",
       "formula": "η = 1 - T_c/T_h",
-      "why": "Maximum work extractable from a heat engine — depends only on temperature ratio"
+      "why": "Maximum work extractable from a heat engine — depends only on temperature ratio",
+      "rate_form": "dη/dt = (T_c/T_h²) dT_h/dt - (1/T_h) dT_c/dt",
+      "environment": [
+        {"name": "η", "what": "work out over heat in, at best", "unit": "1"},
+        {"name": "T_c", "what": "cold reservoir temperature", "unit": "K"},
+        {"name": "T_h", "what": "hot reservoir temperature", "unit": "K"}
+      ],
+      "zones": {"safe": "A reversible engine between two steady reservoirs. Temperatures in kelvin.", "breaks": "Any engine that delivers real power falls below it. Celsius values give nonsense."},
+      "units_check": "η ~ T_c/T_h"
     }
   ],
   "resonates_with": ["FAMILY.F19", "FAMILY.F08", "PRINCIPLE.P02", "PRINCIPLE.P11"],
@@ -29,8 +55,52 @@
   "fourth_equation": {
     "name": "Heat Equation",
     "formula": "∂T/∂t = α∇²T",
-    "why": "Temperature diffuses from hot to cold at a rate proportional to the Laplacian — spatial curvature of temperature drives temporal change"
+    "why": "Temperature diffuses from hot to cold at a rate proportional to the Laplacian — spatial curvature of temperature drives temporal change",
+    "rate_form": "∂T/∂t = α∇²T",
+    "environment": [
+      {"name": "T", "what": "temperature", "unit": "K"},
+      {"name": "α", "what": "thermal diffusivity, k/(ρ c_p)", "unit": "m^2/s"},
+      {"name": "L", "what": "length over which T changes", "unit": "m"},
+      {"name": "t", "what": "time", "unit": "s"}
+    ],
+    "zones": {"safe": "A solid or still fluid with uniform properties and no heat source inside.", "breaks": "Moving fluid, a melting front, or very short times and lengths."},
+    "units_check": "T/t ~ α*T/L**2"
   },
+  "added_equations": [
+    {
+      "name": "Stefan-Boltzmann Law",
+      "relation": "P = εσA(T⁴ - T_env⁴)",
+      "why": "family_map.json names it as a governing equation of F05; it was not listed here",
+      "added": "2026-12-29",
+      "rate_form": "C dT/dt = -εσA(T⁴ - T_env⁴)",
+      "environment": [
+        {"name": "P", "what": "power radiated", "unit": "W"},
+        {"name": "ε", "what": "emissivity, 0 to 1", "unit": "1"},
+        {"name": "σ", "what": "Stefan-Boltzmann constant, 5.670×10⁻⁸", "unit": "W/(m^2*K^4)"},
+        {"name": "A", "what": "surface area", "unit": "m^2"},
+        {"name": "T", "what": "surface temperature", "unit": "K"},
+        {"name": "T_env", "what": "temperature of the surroundings", "unit": "K"},
+        {"name": "C", "what": "heat capacity of the body", "unit": "J/K"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "A surface that sees surroundings at one temperature, across a gap wider than the thermal wavelength.", "breaks": "Gaps of a few micrometres, or strongly coloured surfaces, where ε depends on T."},
+      "units_check": "P ~ ε*σ*A*T**4 ~ C*T/t"
+    },
+    {
+      "name": "Landauer Limit",
+      "relation": "E ≥ k_B T ln 2",
+      "why": "FAMILY.F03 points here for it; no equation covered it",
+      "added": "2026-12-29",
+      "rate_form": "dE/dt ≥ k_B T ln 2 × (bits erased per second)",
+      "environment": [
+        {"name": "E", "what": "heat released per erased bit, at least", "unit": "J"},
+        {"name": "k_B", "what": "Boltzmann constant", "unit": "J/K"},
+        {"name": "T", "what": "temperature of the surroundings", "unit": "K"}
+      ],
+      "zones": {"safe": "Erasing one random bit slowly, next to a bath at T.", "breaks": "It is a floor, not a typical cost. Computing that can be undone need not pay it."},
+      "units_check": "E ~ k_B*T"
+    }
+  ],
   "explore_paths": [
     { "question": "Why does time only go forward in thermodynamics when all other physical laws are time-reversible?", "follow": "PRINCIPLE.P11", "why": "Transformation and phase transitions are time-symmetric at the micro level; the arrow of time is an emergent statistical phenomenon" },
     { "question": "Is information the same thing as thermodynamic entropy?", "follow": "FAMILY.F03", "why": "Landauer's principle and Maxwell's Demon connect erasing information to heat generation — entropy in F05 and entropy in F03 are the same quantity" },

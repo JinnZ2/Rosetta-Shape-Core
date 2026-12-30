@@ -9,17 +9,52 @@
     {
       "name": "Einstein's Mass-Energy",
       "formula": "E = mc²",
-      "why": "Mass and energy are the same conserved quantity — the deepest unification in classical physics"
+      "why": "Mass and energy are the same conserved quantity — the deepest unification in classical physics",
+      "relation": "E² = (pc)² + (mc²)²; at rest E = mc²",
+      "rate_form": "dE/dt = c² dm/dt, for a body at rest that gives off or takes in energy",
+      "environment": [
+        {"name": "E", "what": "energy", "unit": "J"},
+        {"name": "m", "what": "rest mass", "unit": "kg"},
+        {"name": "c", "what": "speed of light", "unit": "m/s"},
+        {"name": "p", "what": "momentum", "unit": "kg*m/s"}
+      ],
+      "zones": {"safe": "The formula is for a body at rest.", "breaks": "A moving body, or light, which has no mass. Use the full relation."},
+      "units_check": "E ~ m*c**2 ~ p*c",
+      "correction": {"date": "2026-12-29", "note": "mc² is the energy at rest. The relation covers motion and light too."}
     },
     {
       "name": "Maxwell's Unification",
       "formula": "∇·E = ρ/ε₀; ∇×B - ∂E/∂t = μ₀J; etc.",
-      "why": "Four equations unify electricity and magnetism — two forces become one field"
+      "why": "Four equations unify electricity and magnetism — two forces become one field",
+      "relation": "∇·E = ρ/ε₀; ∇·B = 0; ∇×E = -∂B/∂t; ∇×B = μ₀J + μ₀ε₀ ∂E/∂t",
+      "rate_form": "∂E/∂t = (1/μ₀ε₀)∇×B - J/ε₀; ∂B/∂t = -∇×E",
+      "environment": [
+        {"name": "E", "what": "electric field", "unit": "V/m"},
+        {"name": "B", "what": "magnetic field", "unit": "T"},
+        {"name": "ρ", "what": "charge density", "unit": "C/m^3"},
+        {"name": "J", "what": "current density", "unit": "A/m^2"},
+        {"name": "ε₀", "what": "permittivity of vacuum", "unit": "F/m"},
+        {"name": "μ₀", "what": "permeability of vacuum", "unit": "H/m"},
+        {"name": "L", "what": "length over which the fields change", "unit": "m"},
+        {"name": "t", "what": "time", "unit": "s"}
+      ],
+      "zones": {"safe": "All charge and current counted, classical fields.", "breaks": "Single photons, and fields strong enough to pull particles out of the vacuum."},
+      "units_check": "B/L ~ μ0*J ~ μ0*ε0*E/t ~ μ0*ε0*ρ*L/(ε0*t)",
+      "correction": {"date": "2026-12-29", "note": "\"etc.\" stood for two of the four equations. Beside μ₀J, the ∂E/∂t term needs the factor μ₀ε₀."}
     },
     {
       "name": "Identity Element",
       "formula": "a · e = e · a = a",
-      "why": "Every group has a unity: the operation that leaves all elements unchanged — the definition of wholeness in algebra"
+      "why": "Every group has a unity: the operation that leaves all elements unchanged — the definition of wholeness in algebra",
+      "rate_form": "dD/ds = X D starts from D(0) = e: every smooth move grows out of the identity",
+      "environment": [
+        {"name": "a", "what": "any element of the group", "unit": "1"},
+        {"name": "e", "what": "the element that changes nothing, not the number 2.718", "unit": "1"},
+        {"name": "'·'", "what": "the group's operation", "unit": "1"}
+      ],
+      "zones": {"safe": "Any group.", "breaks": "It is a definition. Sets with an operation but no such element are not groups."},
+      "units_check": null,
+      "units_note": "group elements, not quantities"
     }
   ],
   "resonates_with": ["PRINCIPLE.P01", "PRINCIPLE.P02", "FAMILY.F10", "FAMILY.F18", "FAMILY.F20"],
@@ -28,7 +63,25 @@
   "fourth_equation": {
     "name": "Electroweak Unification",
     "formula": "SU(2) × U(1) → electromagnetic + weak",
-    "why": "Glashow-Salam-Weinberg unification: two apparently different forces are one force described by a larger symmetry group — broken at low energies into the two forces we observe"
+    "why": "Glashow-Salam-Weinberg unification: two apparently different forces are one force described by a larger symmetry group — broken at low energies into the two forces we observe",
+    "relation": "A = B cos θ_W + W³ sin θ_W; Z = W³ cos θ_W - B sin θ_W; e = g sin θ_W = g' cos θ_W; M_W = gv/2 = M_Z cos θ_W",
+    "rate_form": "∂_μF^μν = J^ν for the photon, with no mass term; W and Z keep one, M² times the field",
+    "environment": [
+      {"name": "A", "what": "photon field", "unit": "eV"},
+      {"name": "Z", "what": "Z field", "unit": "eV"},
+      {"name": "W³", "what": "third weak field", "unit": "eV"},
+      {"name": "B", "what": "hypercharge field", "unit": "eV"},
+      {"name": "θ_W", "what": "mixing angle", "unit": "rad"},
+      {"name": "g", "what": "weak coupling", "unit": "1"},
+      {"name": "g'", "what": "hypercharge coupling", "unit": "1"},
+      {"name": "e", "what": "electric coupling", "unit": "1"},
+      {"name": "v", "what": "resting value of the Higgs field, about 246 GeV", "unit": "eV"},
+      {"name": "M_W", "what": "W mass", "unit": "eV"},
+      {"name": "M_Z", "what": "Z mass", "unit": "eV"}
+    ],
+    "zones": {"safe": "Lowest order. natural units, ħ = c = 1: every quantity is a power of energy.", "breaks": "Loop corrections shift the mass relation. The strong force is not included."},
+    "units_check": "M_W ~ g*v ~ M_Z*g/e",
+    "correction": {"date": "2026-12-29", "note": "The formula names the groups but gives no equation. Also, two separate couplings, g and g', remain: the two forces are mixed, not reduced to one."}
   },
   "explore_paths": [
     { "question": "What is the most unified description of all fundamental forces?", "follow": "PRINCIPLE.P01", "why": "Every unification in physics works by finding a larger symmetry group — P12 and P01 are linked by the Weinberg-Salam-Glashow pattern: bigger symmetry = more unity" },

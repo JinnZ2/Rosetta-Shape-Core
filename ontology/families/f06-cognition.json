@@ -9,17 +9,49 @@
     {
       "name": "Hebbian Learning",
       "formula": "Δwᵢⱼ = η xᵢ xⱼ",
-      "why": "Co-activation strengthens connection — the molecular basis of associative memory"
+      "why": "Co-activation strengthens connection — the molecular basis of associative memory",
+      "rate_form": "dwᵢⱼ/dt = η xᵢ xⱼ, with η then a rate per second",
+      "environment": [
+        {"name": "wᵢⱼ", "what": "strength of the link from j to i", "unit": "1"},
+        {"name": "η", "what": "learning rate, per step", "unit": "1"},
+        {"name": "xᵢ", "what": "activity of unit i", "unit": "1"},
+        {"name": "xⱼ", "what": "activity of unit j", "unit": "1"}
+      ],
+      "zones": {"safe": "A few updates with small η.", "breaks": "On its own the weights grow without limit. A decay or normalizing term is needed."},
+      "units_check": null,
+      "units_note": "activities and weights are pure numbers in this model",
+      "correction": {"date": "2026-12-29", "note": "\"The molecular basis\" is too strong. This is a rule about activity. The molecular candidate is NMDA-dependent strengthening of synapses."}
     },
     {
       "name": "Hopfield Network Energy",
       "formula": "E = -½ΣᵢΣⱼ wᵢⱼsᵢsⱼ + Σᵢ θᵢsᵢ",
-      "why": "Memory as energy minimum: recall is downhill flow to a learned attractor"
+      "why": "Memory as energy minimum: recall is downhill flow to a learned attractor",
+      "rate_form": "ΔE = -Δsᵢ(Σⱼ wᵢⱼsⱼ - θᵢ) ≤ 0 at each single update",
+      "environment": [
+        {"name": "E", "what": "network energy", "unit": "1"},
+        {"name": "wᵢⱼ", "what": "link strength, with wᵢⱼ = wⱼᵢ and wᵢᵢ = 0", "unit": "1"},
+        {"name": "sᵢ", "what": "state of unit i, +1 or -1", "unit": "1"},
+        {"name": "θᵢ", "what": "threshold of unit i", "unit": "1"}
+      ],
+      "zones": {"safe": "Symmetric links, units updated one at a time.", "breaks": "Links that differ by direction, or all units updated at once: E can then rise and the state can cycle. Too many stored patterns mix."},
+      "units_check": null,
+      "units_note": "a pure number in this model, not joules"
     },
     {
       "name": "Backpropagation",
       "formula": "∂E/∂wᵢⱼ = (∂E/∂oⱼ)(∂oⱼ/∂netⱼ)(∂netⱼ/∂wᵢⱼ)",
-      "why": "Chain rule applied to layered networks: credit assignment across depth"
+      "why": "Chain rule applied to layered networks: credit assignment across depth",
+      "rate_form": "dwᵢⱼ/dt = -η ∂E/∂wᵢⱼ, gradient descent in the small-step limit",
+      "environment": [
+        {"name": "E", "what": "error on the training examples", "unit": "1"},
+        {"name": "wᵢⱼ", "what": "weight into unit j", "unit": "1"},
+        {"name": "oⱼ", "what": "output of unit j", "unit": "1"},
+        {"name": "netⱼ", "what": "summed input to unit j", "unit": "1"},
+        {"name": "η", "what": "learning rate", "unit": "1"}
+      ],
+      "zones": {"safe": "Every step from weight to error has a derivative.", "breaks": "Hard thresholds. In deep or long chains the product can shrink to nothing or blow up."},
+      "units_check": null,
+      "units_note": "activities, weights and error are pure numbers in this model"
     }
   ],
   "resonates_with": ["FAMILY.F03", "FAMILY.F16", "PRINCIPLE.P05", "PRINCIPLE.P06"],
@@ -29,7 +61,15 @@
   "fourth_equation": {
     "name": "Sigmoid Activation",
     "formula": "σ(x) = 1/(1 + e⁻ˣ)",
-    "why": "Smooth threshold function: maps any real input to (0,1), making soft decisions possible — the nonlinearity that separates neural computation from linear algebra"
+    "why": "Smooth threshold function: maps any real input to (0,1), making soft decisions possible — the nonlinearity that separates neural computation from linear algebra",
+    "rate_form": "dσ/dt = σ(1 - σ) dx/dt",
+    "environment": [
+      {"name": "σ", "what": "output, between 0 and 1", "unit": "1"},
+      {"name": "x", "what": "summed input", "unit": "1"}
+    ],
+    "zones": {"safe": "Inputs near zero, where the curve is steep.", "breaks": "Large inputs either way: the slope goes to zero and learning stalls."},
+    "units_check": null,
+    "units_note": "pure numbers"
   },
   "explore_paths": [
     { "question": "Does learning require consciousness, or are they separable?", "follow": "FAMILY.F16", "why": "Deep networks learn without any awareness; F16 asks what additional structure produces subjective experience on top of cognitive computation" },

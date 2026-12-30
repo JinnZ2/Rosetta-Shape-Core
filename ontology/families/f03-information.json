@@ -9,17 +9,44 @@
     {
       "name": "Shannon Entropy",
       "formula": "H(X) = -Σᵢ p(xᵢ) log₂ p(xᵢ)",
-      "why": "Baseline measure of uncertainty in a distribution — how many bits are needed on average"
+      "why": "Baseline measure of uncertainty in a distribution — how many bits are needed on average",
+      "rate_form": "dH/dt = -Σᵢ (dpᵢ/dt) log₂ pᵢ, while the pᵢ sum to 1 and none is zero",
+      "environment": [
+        {"name": "H", "what": "average surprise", "unit": "bit"},
+        {"name": "p(xᵢ)", "what": "probability of outcome i", "unit": "1"}
+      ],
+      "zones": {"safe": "A known, fixed distribution over separate outcomes.", "breaks": "Probabilities estimated from few samples: the plain estimate comes out too low."},
+      "units_check": null,
+      "units_note": "probabilities and bits only: no physical unit to balance"
     },
     {
       "name": "Channel Capacity",
       "formula": "C = B log₂(1 + S/N)",
-      "why": "Hard ceiling on reliable communication rate; more bandwidth or better signal/noise expands it"
+      "why": "Hard ceiling on reliable communication rate; more bandwidth or better signal/noise expands it",
+      "rate_form": "dC/dt = (dB/dt) log₂(1 + S/N) + (B/ln 2) d(S/N)/dt / (1 + S/N)",
+      "environment": [
+        {"name": "C", "what": "highest reliable rate", "unit": "bit/s"},
+        {"name": "B", "what": "bandwidth", "unit": "Hz"},
+        {"name": "S", "what": "signal power", "unit": "W"},
+        {"name": "N", "what": "noise power inside the band", "unit": "W"}
+      ],
+      "zones": {"safe": "White Gaussian noise, an average power limit, and long codes.", "breaks": "Fading, interference or bursty noise. Short messages cannot reach C."},
+      "units_check": "C ~ B"
     },
     {
       "name": "Mutual Information",
       "formula": "I(X;Y) = H(X) + H(Y) - H(X,Y)",
-      "why": "Measures how much knowing Y reduces uncertainty about X — quantifies dependency"
+      "why": "Measures how much knowing Y reduces uncertainty about X — quantifies dependency",
+      "rate_form": "dI/dt = dH(X)/dt + dH(Y)/dt - dH(X,Y)/dt",
+      "environment": [
+        {"name": "I(X;Y)", "what": "information shared by X and Y", "unit": "bit"},
+        {"name": "H(X)", "what": "entropy of X", "unit": "bit"},
+        {"name": "H(Y)", "what": "entropy of Y", "unit": "bit"},
+        {"name": "H(X,Y)", "what": "entropy of the pair", "unit": "bit"}
+      ],
+      "zones": {"safe": "The joint distribution is known.", "breaks": "Few samples: the estimate comes out too high. It never says which one causes the other."},
+      "units_check": null,
+      "units_note": "all terms are bits"
     }
   ],
   "resonates_with": ["FAMILY.F06", "FAMILY.F16", "PRINCIPLE.P10", "PRINCIPLE.P03"],
@@ -29,7 +56,16 @@
   "fourth_equation": {
     "name": "Kullback-Leibler Divergence",
     "formula": "D_KL(P‖Q) = Σᵢ P(i) log[P(i)/Q(i)]",
-    "why": "Measures how much information is lost when approximating distribution P with Q — the cost of being wrong about the world's distribution"
+    "why": "Measures how much information is lost when approximating distribution P with Q — the cost of being wrong about the world's distribution",
+    "rate_form": "dD/dt = Σᵢ (dPᵢ/dt) log(Pᵢ/Qᵢ) - Σᵢ (Pᵢ/Qᵢ) dQᵢ/dt",
+    "environment": [
+      {"name": "D_KL", "what": "extra cost of using Q when P is true", "unit": "nat"},
+      {"name": "P(i)", "what": "true probability", "unit": "1"},
+      {"name": "Q(i)", "what": "model probability", "unit": "1"}
+    ],
+    "zones": {"safe": "Q is above zero wherever P is.", "breaks": "It is infinite if Q calls something impossible that happens. It is not a distance: swapping P and Q changes it."},
+    "units_check": null,
+    "units_note": "a pure number: nats with ln, bits with log₂"
   },
   "explore_paths": [
     { "question": "Is information physical — does it have mass or energy?", "follow": "FAMILY.F05", "why": "Landauer's principle connects erasing one bit to a minimum heat release kT ln2 — thermodynamics and information are the same thing" },
