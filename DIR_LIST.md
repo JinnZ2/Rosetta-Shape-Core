@@ -36,6 +36,7 @@
 ./atlas/remote/universal-redesign
 ./atlas/remote/voice-integrity
 ./audit
+./audit/citation-resolution-2026-12-29
 ./audit/number-provenance-2026-12-01
 ./bridges
 ./data

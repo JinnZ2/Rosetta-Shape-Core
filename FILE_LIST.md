@@ -112,6 +112,10 @@
 ./atlas/remote/voice-integrity/modes.json
 ./atlas/remote/voice-integrity/protocol.json
 ./audit/PROJECT_STATUS.json
+./audit/citation-resolution-2026-12-29/README.md
+./audit/citation-resolution-2026-12-29/SUMMARY.txt
+./audit/citation-resolution-2026-12-29/entries-lid-citations.tsv
+./audit/citation-resolution-2026-12-29/register.json
 ./audit/number-provenance-2026-12-01/README.md
 ./audit/number-provenance-2026-12-01/register.json
 ./balance.json
