@@ -148,7 +148,9 @@ def kind(name):
 def repo(text):
     name = text.rstrip("/").split("/")[-1].removesuffix(".git")
     same = {"symbolic-sensor-suite": "Symbolic-sensor-suite", "rosetta-shape-core": HUB,
-            "regenerative-intelligence-core": "Regenerative-Intelligence-Core"}
+            "regenerative-intelligence-core": "Regenerative-Intelligence-Core",
+            # two .fieldlink.json files spell this one with a hyphen; the repo has an underscore
+            "biomachine-ecology": "biomachine_ecology"}
     return "REPO." + same.get(name.lower(), name)
 
 

@@ -151,3 +151,19 @@ Standard term: VOID. The solids join topics across fields in the records, but th
 - Biomachine-Ecology: the repository was not found.
 - 15 repos named only in other repos' fieldlinks were not opened, because no Rosetta bridge or fieldlink points to them.
 - Skipped on purpose: blind, sealed and held folders, `tests_bin_landing/`, copied files under `atlas/remote/` when counting links, and archived outside reviews.
+
+---
+
+## 8. Dated correction, 2026-12-29, evening
+
+Section 7 says Biomachine-Ecology was not found. That was my error. The repo is public as `biomachine_ecology`, with an underscore. I followed the misspelled link in `.fieldlink.json:201` and did not check the repo list. Sections 1 to 7 are left as written.
+
+The full run was repeated with it included (commit 43ceb6d of that repo, the same 500 random graphs per control). The other repos were read as they stood in the first run.
+- Graph B is now 944 nodes and 3,036 links, from 28 opened repos. Graph A does not use sibling repos and is unchanged.
+- No measure in sections 4 or 5 changed its result against the controls. For B, T1 is 0.310 against 0.451 to 0.850 (N1) and 0.420 to 0.597 (N2). Triangles stay at 3,179.
+- The repo links back to Rosetta (`.fieldlink.json:10` there), so it is not one of the one-way links in 5.5.
+- One file there names all five solids: `fieldlink_atlas/rosetta/BRIDGE_MAP.json`, lines 10, 21, 33, 45 and 56.
+- Still not opened: 15 repos named only in other repos' fieldlinks.
+- Printed group membership can shift by one or two borderline members between runs, because the grouping step is not fully fixed by the seed. The measures and controls for A came out identical.
+
+The link itself is corrected in a separate draft, pull request 65.
