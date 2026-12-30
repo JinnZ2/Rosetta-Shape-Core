@@ -280,7 +280,7 @@
       "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F08", "FAMILY.F02"],
       "media_coupled": ["thermal", "pore_fluid_ice_phase", "porous_solid"],
       "state_equation": "p_c - p_l = Delta_p_cryo = Delta_s_f * (T_m - T); in rate form under cooling d(Delta_p_cryo)/dt = -Delta_s_f * dT/dt",
-      "power_or_entropy_balance": "Chemical potential equilibrium mu_c(p_c, T) = mu_l(p_l, T) yields d(p_c - p_l) = -Delta_s_f * dT; irreversible liquid migration down cryosuction gradient produces T * dS_gen/dt = -(k_perm / eta_l) * |nabla p_l|^2 >= 0",
+      "power_or_entropy_balance": "Chemical potential equilibrium mu_c(p_c, T) = mu_l(p_l, T) yields d(p_c - p_l) = -Delta_s_f * dT; irreversible liquid migration down cryosuction gradient produces local volumetric dissipation T * s_gen_dot = +(k_perm / eta_l) * |nabla p_l|^2 >= 0 (integrated over pore volume gives T * dS_gen/dt >= 0)",
       "gauge_reading": "Pore-pressure transducer reading liquid suction p_l < p_c, frost-heave dilatometry, and differential scanning calorimetry (DSC) ice fraction vs undercooling (T_m - T)",
       "variables_with_SI_units": [
         {"symbol": "Delta_p_cryo", "name": "cryosuction pressure difference p_c - p_l between pore ice and unfrozen liquid", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
