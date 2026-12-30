@@ -14,7 +14,7 @@
       },
       "capabilities": ["CAP.GEOMETRIC_ENCODING", "CAP.OCTAHEDRAL_STATE"],
       "links": [
-        { "rel": "OPERATES_IN", "to": "SHAPE.OCTA", "meta": { "why": "8 octahedral vertices = 3-bit encoding basis" } },
+        { "rel": "OPERATES_IN", "to": "SHAPE.OCTA", "meta": { "why": "8 octahedral faces = 3-bit encoding basis" } },
         { "rel": "USES", "to": "CONST.PHI", "meta": { "why": "eigenvalue scaling: λ_i = PHI^i / Σ(PHI^k)" } }
       ],
       "provenance": { "source": "Geometric-to-Binary-Computational-Bridge", "note": "GEIS/geometric_encoder.py" }

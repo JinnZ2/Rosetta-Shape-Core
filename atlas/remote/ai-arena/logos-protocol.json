@@ -48,7 +48,7 @@
       "type": "RESOLUTION",
       "description": "Concludes a debate with measured outcome",
       "required_fields": ["outcome", "error_measurement", "trust_updates", "lessons"],
-      "rosetta_analog": "Final merge gate verdict — CLEAN, SUSPECT, or CORRUPTED"
+      "rosetta_analog": "How far the prediction landed from what was measured, and under which scope (PROPOSED)"
     }
   ],
 
@@ -72,5 +72,9 @@
       "We believe in our people (no measurable claim)"
     ],
     "rosetta_link": "Same as physics_grounded_protection — reject claims that violate conservation laws. If you can't measure it, it's not physics."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "RESOLUTION.rosetta_analog", "old": "Final merge gate verdict — CLEAN, SUSPECT, or CORRUPTED", "source": "AI-arena arena/trust.py:145-164 @e8402bea", "status": "PROPOSED", "reason": "Same overlay as in the bridge."}
+  ]
 }

@@ -48,10 +48,11 @@ IMMUTABLE_AXIOMS = [
         "required_in": [
             "atlas/remote/physics-guard/laws.json",
             "atlas/remote/seed-physics/constraints.json",
-            "atlas/remote/ai-arena/trust-mechanics.json",
         ],
-        "check_keys": ["first_law", "SEED.ENERGY_CONSERVATION", "zero_sum_transfer"],
-        "violation_meaning": "Something claims to create or destroy energy/trust/information from nothing.",
+        # Arena trust left this list on 2026-12-29: its total is not conserved
+        # in AI-arena's code. See docs/LINKED_REPO_UPDATES.md.
+        "check_keys": ["first_law", "SEED.ENERGY_CONSERVATION"],
+        "violation_meaning": "Something claims to create or destroy energy/information from nothing.",
     },
     {
         "id": "AXIOM.CAUSALITY",

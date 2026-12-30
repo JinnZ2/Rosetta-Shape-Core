@@ -171,6 +171,8 @@ Homepage = "https://github.com/JinnZ2/Rosetta-Shape-Core"
 - **Atlas (staged)** → after running `./fieldlink-pull.sh`, see [`.fieldlink/merge_stage`](.fieldlink/merge_stage)
 - **Protocols** → [`/protocols`](protocols)
 - **Rosetta operator (T1–T5)** → [`docs/rosetta-operator.md`](docs/rosetta-operator.md) (cross-domain constraint-solution transfer; schemas: `schema/rosetta_entry.schema.json`, `schema/gate_log.schema.json`)
+- **State sensor** → [`docs/STATE_SENSOR.md`](docs/STATE_SENSOR.md) (what the 8-state code is for, read across the linked repos; settled and open parts)
+- **Linked repo updates** → [`docs/LINKED_REPO_UPDATES.md`](docs/LINKED_REPO_UPDATES.md) (what changed in the descriptions of eleven linked repos, from what, and why)
 - **Shape reads (implementation)** → [`docs/shape-reads.md`](docs/shape-reads.md)
 - **Membership probe** → [`docs/membership-probe.md`](docs/membership-probe.md) — a runnable test of whether a responder judges category membership by geometry or by constraint set
 - **Tier separation** → [`docs/tier-separation.md`](docs/tier-separation.md) (domains of the world f01–f20 vs ways of knowing a01…; schema: `schema/access.schema.json`)

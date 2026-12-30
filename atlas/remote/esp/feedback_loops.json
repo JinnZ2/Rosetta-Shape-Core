@@ -2,7 +2,7 @@
   "schema": "earth-systems-physics/feedback_loops@1.0",
   "extracted_from": "JinnZ2/earth-systems-physics",
   "extraction_date": "2026-03-27",
-  "description": "8 self-amplifying feedback loops from cascade_engine.py plus the cascade signal propagation map. These are the Earth system's positive feedback circuits — once triggered, they accelerate their own drivers.",
+  "description": "Feedback loops from cascade_engine.py plus its signal map. This file holds the 8 loops copied in March 2026; the repo now names 10. Each loop has a gain that moves with conditions: below 1 it damps, at 1 it is neutral, above 1 it amplifies.",
 
   "feedback_loops": [
     {
@@ -113,5 +113,9 @@
       {"from": 6, "to": 3, "mechanism": "permafrost_GHG", "effect": "amplifying"},
       {"from": 6, "to": 4, "mechanism": "permafrost_warming_coupling", "effect": "amplifying"}
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "8 self-amplifying feedback loops from cascade_engine.py plus the cascade signal propagation map. These are the Earth system's positive feedback circuits — once triggered, they accelerate their own drivers.", "source": "earth-systems-physics cascade_engine.py:799-899, :901-909", "status": "OBSERVED", "reason": "Loops were described as one-way triggers."}
+  ]
 }

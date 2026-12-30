@@ -75,6 +75,10 @@
     "all_pass": "CLEAN — growth is valid",
     "soft_violation": "SUSPECT — growth allowed but flagged for review",
     "hard_violation": "CORRUPTED — growth rejected, roll back to last valid shell",
-    "rosetta_link": "Same CLEAN/SUSPECT/CORRUPTED verdicts as physics-guard/laws.json"
-  }
+    "rosetta_link": "The words resemble PhysicsGuard's, but PhysicsGuard's name ranges of a severity score; these are Rosetta's three states for seed growth (PROPOSED)"
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "constraint verdicts rosetta_link", "old": "Same CLEAN/SUSPECT/CORRUPTED verdicts as physics-guard/laws.json", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22)", "status": "OBSERVED", "reason": "The two were called the same and are not."}
+  ]
 }

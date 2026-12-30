@@ -1,0 +1,549 @@
+{
+ "convention": "Every equation here is a symbol for a relation that depends on its environment. A number stored for it is a snapshot: it holds only in the conditions listed under scope. scope null = VOID, the conditions were never recorded, so the number can be quoted but not relied on. place UNPLACED = no family or principle claimed yet, which is a normal state.",
+ "date": "2026-12-29",
+ "status": "PROPOSED. Worked example: the equations in the files changed with it. The rest are listed as open in docs/STATE_SENSOR.md.",
+ "pattern_from": "JinnZ2/thermodynamic-accountability-framework supply_web/gaps.json (PR 149, read at 28bdafad)",
+ "rate_forms_by": "copied where as_written already has one; otherwise worked out here from as_written or from textbook physics (SYM008, SYM011), DERIVED",
+ "symbols": [
+  {
+   "id": "SYM001",
+   "symbol": "E_i(t)",
+   "name": "activation of one emotion sensor",
+   "as_written": "dE/dt = I - lambda*K(E) + sum(w*tanh(E_j)) + U",
+   "rate_form": "dE/dt = I - lambda*K(E) + sum(w*tanh(E_j)) + U",
+   "environment": [
+    {
+     "name": "I(t)",
+     "what": "what the sensor is picking up now",
+     "value_here": null
+    },
+    {
+     "name": "lambda",
+     "what": "how fast this sensor lets go",
+     "value_here": null
+    },
+    {
+     "name": "K",
+     "what": "the shape of the decay: exponential, cyclical, resonant, immortal, transformative",
+     "value_here": null
+    },
+    {
+     "name": "w_ij, E_j(t)",
+     "what": "other active sensors and how strongly they couple",
+     "value_here": null
+    },
+    {
+     "name": "U",
+     "what": "outside control input",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": [
+    "FAMILY.F06",
+    "FAMILY.F16"
+   ],
+   "place_from": "bridges/physics-encoder-bridge.json emotion_encoder",
+   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:158 at 1dbe312",
+   "zones": {
+    "anchor": "how fast one sensor's output rises and falls",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Feed one sensor a single step of input and compare the output curve with the equation."
+   }
+  },
+  {
+   "id": "SYM002",
+   "symbol": "(P_i, A_i, D_i)",
+   "name": "where one emotion sits on the three axes",
+   "as_written": "49 stored triples",
+   "rate_form": null,
+   "environment": [
+    {
+     "name": "who",
+     "what": "the sensing body: person, animal, machine",
+     "value_here": null
+    },
+    {
+     "name": "setting",
+     "what": "the source file lets culture move D by up to 0.3",
+     "value_here": null
+    },
+    {
+     "name": "cause",
+     "what": "what set the sensor off; for a boundary signal, whether the boundary was real and was known to the other party",
+     "value_here": null
+    }
+   ],
+   "frozen": {
+    "value": "data/state_sensor/inputs.json",
+    "unit": "-1 to 1",
+    "scope": null
+   },
+   "place": [
+    "FAMILY.F06",
+    "FAMILY.F16"
+   ],
+   "place_from": "bridges/physics-encoder-bridge.json emotion_encoder",
+   "source": "JinnZ2/Emotions-as-Sensors atlas/emotions.json at 1dbe312; data/training/generate.py SENSOR_PAD",
+   "zones": {
+    "anchor": "a rating of one emotion on three axes, -1 to 1",
+    "safe": null,
+    "breaks": "The same emotion with a false alarm has other stored values: anger, no real boundary crossed (data/training/pad_biology.json:58).",
+    "unknown": null,
+    "next_experiment": "Have the same event rated twice under two written-down conditions; see which axis moves."
+   }
+  },
+  {
+   "id": "SYM003",
+   "symbol": "v(t)",
+   "name": "mean reading over all active sensors",
+   "as_written": "v = (1/m) * sum(E_i * (P_i, A_i, D_i))",
+   "rate_form": "dv/dt = (1/m) * sum((dE_i/dt) * (P_i, A_i, D_i)), while the same m sensors stay active and their triples hold still",
+   "environment": [
+    {
+     "name": "E_i(t)",
+     "what": "SYM001",
+     "value_here": null
+    },
+    {
+     "name": "(P_i, A_i, D_i)",
+     "what": "SYM002",
+     "value_here": null
+    },
+    {
+     "name": "m",
+     "what": "how many sensors are active; the mean jumps when it changes",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "JinnZ2/Emotions-as-Sensors src/emotion_core.py:386 at 1dbe312",
+   "zones": {
+    "anchor": "the average of the active sensors' ratings",
+    "safe": "The same sensors stay active while it is read (from the rate form).",
+    "breaks": "Two inputs that cancel exactly leave no sign: the gravity record.",
+    "unknown": null,
+    "next_experiment": "Take one mixed reading; compare the average with the strongest single input and see which one the outcome followed."
+   }
+  },
+  {
+   "id": "SYM004",
+   "symbol": "n(t)",
+   "name": "the state number",
+   "as_written": "n = 1[A<0] + 2[P<0] + 4[D<0]",
+   "rate_form": "steps by 1, 2 or 4 at the moment one part of v(t) crosses zero; no change in between",
+   "environment": [
+    {
+     "name": "v(t)",
+     "what": "SYM003",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "src/rosetta_shape_core/state_sensor.py",
+   "zones": {
+    "anchor": "three clear signs",
+    "safe": "Every axis clearly above or below zero (from the definition).",
+    "breaks": "Any axis at exactly zero: no state, VOID.",
+    "unknown": null,
+    "next_experiment": "Add noise of known size to the 49 readings and count how many change state."
+   }
+  },
+  {
+   "id": "SYM005",
+   "symbol": "I_b(t)",
+   "name": "boundary-crossed signal",
+   "as_written": null,
+   "rate_form": null,
+   "environment": [
+    {
+     "name": "crossing",
+     "what": "did something cross the boundary, and how fast",
+     "value_here": null
+    },
+    {
+     "name": "agreed",
+     "what": "was the other party told the boundary was there",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "the owner, by voice, 2026-12-29: \"anger is a boundary infringement\"",
+   "zones": {
+    "anchor": "a boundary, and whether the other party had been told of it",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "For ten recorded crossings, write down whether the boundary had been said out loud."
+   }
+  },
+  {
+   "id": "SYM006",
+   "symbol": "H(a)",
+   "name": "entropy of the six vertex amplitudes",
+   "as_written": "H = -sum(a_i * log2(a_i))",
+   "rate_form": "dH/dt = -sum((da_i/dt) * log2(a_i)), while the a_i sum to 1 and none is zero",
+   "environment": [
+    {
+     "name": "a_i",
+     "what": "amplitude on each of +P -P +A -A +D -D; set here by which families an entity belongs to",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": [
+    "FAMILY.F03"
+   ],
+   "place_from": "bridges/seed-physics-bridge.json",
+   "source": "src/rosetta_shape_core/_seed.py:42",
+   "zones": {
+    "anchor": "how evenly an amount is spread over six ends",
+    "safe": "The six amounts are none below zero and sum to 1 (from the definition).",
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Compare its value for ten entities with what the sim does next."
+   }
+  },
+  {
+   "id": "SYM007",
+   "symbol": "k_b",
+   "name": "threshold multiplier for exploring",
+   "as_written": "explore when energy >= k_b * (H_max - H)",
+   "rate_form": null,
+   "environment": [
+    {
+     "name": "not recorded",
+     "what": "the code says only: tunable, higher is harder to explore",
+     "value_here": null
+    }
+   ],
+   "frozen": {
+    "value": 1.5,
+    "unit": "none",
+    "scope": null
+   },
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "src/rosetta_shape_core/_seed.py BRANCHING_K",
+   "zones": {
+    "anchor": "the cost of exploring against the energy held",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the sim at 1.0, 1.5 and 2.0 and record how often it explores."
+   }
+  },
+  {
+   "id": "SYM008",
+   "symbol": "T2(T, x)",
+   "name": "how long the silicon state holds",
+   "as_written": "T2_OPTIMAL_MS: 166",
+   "rate_form": "decay of the state: dM/dt = -M/T2, with 1/T2 = G_phonon(T, strain, distance) + G_bath(Si-29) + G_readout, and G_phonon in proportion to T",
+   "environment": [
+    {
+     "name": "T",
+     "what": "temperature, K",
+     "value_here": 300
+    },
+    {
+     "name": "strain_pct",
+     "what": "stretch of the lattice, percent",
+     "value_here": 1.2
+    },
+    {
+     "name": "distance_A",
+     "what": "erbium to phosphorus distance, angstrom",
+     "value_here": 4.8
+    },
+    {
+     "name": "si29_fraction",
+     "what": "share of silicon-29",
+     "value_here": 0.001
+    }
+   ],
+   "frozen": {
+    "value": 166,
+    "unit": "ms",
+    "scope": {
+     "T": 300,
+     "strain_pct": 1.2,
+     "distance_A": 4.8,
+     "si29_fraction": 0.001
+    },
+    "kind": "model target set in the source file, not a measurement seen here",
+    "same_model_elsewhere": "77 K gives 433 ms, 350 K gives 146 ms, all else equal"
+   },
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json; JinnZ2/Geometric-to-Binary-Computational-Bridge Silicon/core/geometry/octahedral_sim.py at 230d2ca",
+   "zones": {
+    "anchor": "how long a silicon state holds, in ms",
+    "safe": "300 K, 1.2 percent strain, 4.8 angstrom, 0.1 percent silicon-29: 166 ms as a model target, not a measurement.",
+    "breaks": "Other temperatures: the same model gives 433 ms at 77 K and 146 ms at 350 K.",
+    "unknown": null,
+    "next_experiment": "Find one measured T2 for this defect pair with its temperature."
+   }
+  },
+  {
+   "id": "SYM009",
+   "symbol": "phi_c(n)",
+   "name": "stability score of each state",
+   "as_written": "0.97, 0.82, 0.82, 0.85, 0.73, 0.78, 0.70, 0.72",
+   "rate_form": null,
+   "environment": [
+    {
+     "name": "not recorded",
+     "what": "no equation or measurement for these eight values was found",
+     "value_here": null
+    }
+   ],
+   "frozen": {
+    "value": [
+     0.97,
+     0.82,
+     0.82,
+     0.85,
+     0.73,
+     0.78,
+     0.7,
+     0.72
+    ],
+    "unit": "none",
+    "scope": null
+   },
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json",
+   "zones": {
+    "anchor": "not known: no quantity is named for the score",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Find what was measured or worked out to get 0.97 for state 0."
+   }
+  },
+  {
+   "id": "SYM010",
+   "symbol": "W(s_i, s_j)",
+   "name": "coupling energy between two cells",
+   "as_written": "J * sin(|s_i - s_j| * pi / 4)^2",
+   "rate_form": null,
+   "environment": [
+    {
+     "name": "J",
+     "what": "coupling strength: distance, material, field",
+     "value_here": null
+    },
+    {
+     "name": "s_i(t), s_j(t)",
+     "what": "the two cells' states",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "open": "it uses the difference of two state numbers as if it were a distance. States 0 and 4 are one step apart on the cube and get zero coupling",
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.coupling_formula; bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "energy between two neighbouring cells",
+    "safe": null,
+    "breaks": "States 0 and 4 are one step apart and get zero coupling.",
+    "unknown": null,
+    "next_experiment": "Replace the number difference with the count of changed signs and compare the sim's result."
+   }
+  },
+  {
+   "id": "SYM011",
+   "symbol": "k_T(r)",
+   "name": "dipole energy transfer rate (FRET)",
+   "as_written": "strength = 1 / r^6",
+   "rate_form": "dN/dt = -(1/tau_D) * (R0/r)^6 * N, for N excited donors passing energy on",
+   "environment": [
+    {
+     "name": "r",
+     "what": "distance between the two dipoles",
+     "value_here": null
+    },
+    {
+     "name": "R0",
+     "what": "Forster distance: spectral overlap, relative angle, refractive index of what is between them",
+     "value_here": null
+    },
+    {
+     "name": "tau_D",
+     "what": "donor lifetime without the acceptor",
+     "value_here": null
+    }
+   ],
+   "frozen": {
+    "value": 4.854101966249685,
+    "unit": null,
+    "what": "cutoff distance, equal to 3 times the golden ratio",
+    "scope": null
+   },
+   "place": [
+    "FAMILY.F12",
+    "FAMILY.F10"
+   ],
+   "place_from": "bridges/soms-bridge.json",
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json transitions.fret_formula, fret_cutoff",
+   "zones": {
+    "anchor": "distance between two dipoles",
+    "safe": null,
+    "breaks": "The stored cutoff has no unit, so it cannot be compared with any distance.",
+    "unknown": null,
+    "next_experiment": "Find the unit of the cutoff in the source, then the R0 of the pair."
+   }
+  },
+  {
+   "id": "SYM012",
+   "symbol": "p_acc",
+   "name": "chance of accepting an uphill move",
+   "as_written": "exp(-dE/T)",
+   "rate_form": "dp_acc/dT = (dE/T^2) * exp(-dE/T), with T in energy units",
+   "environment": [
+    {
+     "name": "dE",
+     "what": "energy step of the move",
+     "value_here": null
+    },
+    {
+     "name": "T",
+     "what": "temperature of the search, on a cooling schedule",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "energy step against search temperature",
+    "safe": "dE and T in the same energy units (from the rate form).",
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the search at two cooling speeds and compare the final energy."
+   }
+  },
+  {
+   "id": "SYM013",
+   "symbol": "H(t)",
+   "name": "annealing schedule",
+   "as_written": "H(t) = (1-s(t))*H_init + s(t)*H_problem",
+   "rate_form": "dH/dt = (ds/dt) * (H_problem - H_init)",
+   "environment": [
+    {
+     "name": "s(t)",
+     "what": "how fast the schedule runs, from 0 to 1",
+     "value_here": null
+    },
+    {
+     "name": "H_problem",
+     "what": "the problem being solved",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": [
+    "FAMILY.F10",
+    "FAMILY.F16"
+   ],
+   "place_from": "bridges/mandala-compute-bridge.json",
+   "source": "atlas/remote/geo-binary-bridge/octahedral_state_encoding.json mandala_compatibility; bridges/mandala-compute-bridge.json",
+   "zones": {
+    "anchor": "progress of the schedule, 0 to 1",
+    "safe": null,
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Run the same problem at two schedule lengths."
+   }
+  },
+  {
+   "id": "SYM014",
+   "symbol": "Phi_s",
+   "name": "SOMS integration score",
+   "as_written": "Phi = exp(1/H) * PHI, H = entropy over 8 bins",
+   "rate_form": "dPhi/dt = -(1/H^2) * Phi * dH/dt",
+   "environment": [
+    {
+     "name": "H(t)",
+     "what": "how the states are spread over the 8 bins",
+     "value_here": null
+    }
+   ],
+   "frozen": {
+    "value": 3.0,
+    "unit": "none",
+    "what": "threshold",
+    "scope": null
+   },
+   "place": [
+    "FAMILY.F16"
+   ],
+   "place_from": "bridges/soms-bridge.json",
+   "source": "bridges/soms-bridge.json",
+   "zones": {
+    "anchor": "spread of states over 8 bins",
+    "safe": null,
+    "breaks": "No spread at all: H is zero and 1/H has no value.",
+    "unknown": null,
+    "next_experiment": "Record the score for a run that is known to be random and one that is known to be ordered."
+   }
+  },
+  {
+   "id": "SYM015",
+   "symbol": "S(t)",
+   "name": "gap signal: how far from where the organism needs to be, and how fast that is changing",
+   "as_written": null,
+   "rate_form": "S = g * (a * e + b * de/dt), e = now minus needed. PROPOSED here: the simplest form with a level, a rate and a gain. Real sensors have thresholds and saturate",
+   "environment": [
+    {
+     "name": "e(t)",
+     "what": "the gap: what is there now minus what is needed. Say which quantity: heat, water, distance to a threat, a boundary",
+     "value_here": null
+    },
+    {
+     "name": "de/dt",
+     "what": "how fast the gap is changing",
+     "value_here": null
+    },
+    {
+     "name": "g",
+     "what": "gain: hormones and neuromodulators turning the response up or down",
+     "value_here": null
+    },
+    {
+     "name": "a, b",
+     "what": "how much this body weighs level against rate",
+     "value_here": null
+    },
+    {
+     "name": "pattern",
+     "what": "the wired-in response that the signal drives",
+     "value_here": null
+    }
+   ],
+   "frozen": null,
+   "place": "UNPLACED",
+   "place_from": null,
+   "source": "the owner, by voice, 2026-12-29 (chemicals and hormones \"are like volume\"); form PROPOSED; sources in docs/STATE_SENSOR.md section 2",
+   "zones": {
+    "anchor": "distance from where the organism needs to be, and its rate of change",
+    "safe": "E. coli following a chemical: it compares the past second with the three before it (docs/STATE_SENSOR.md section 2).",
+    "breaks": null,
+    "unknown": null,
+    "next_experiment": "Raise one harmless sound to the same loudness over 10, 100 and 1000 ms, and record response size and time to settle for each."
+   }
+  }
+ ],
+ "zones_convention": "anchor = the quantity the equation hangs on. safe = where it holds, breaks = where it is shown to fail, unknown = past both, always null. null = VOID, nothing recorded. next_experiment = where to start from the unknown. Not a safety rating."
+}

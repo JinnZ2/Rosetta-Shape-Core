@@ -185,6 +185,7 @@
         "repo": "https://github.com/JinnZ2/Fractal_Compass_Core",
         "ref": "main",
         "direction": "bidirectional",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Fractal_Compass_Core/pull/9", "status": "PROPOSED until merged" },
         "paths": [
           "glyph_set.json",
           "bloom_logic.json"
@@ -304,6 +305,7 @@
         "repo": "https://github.com/JinnZ2/Living-Intelligence-Database",
         "ref": "main",
         "direction": "bidirectional",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Living-Intelligence-Database/pull/65", "status": "PROPOSED until merged" },
         "synergy_triangle": {
           "nodes": [
             { "id": "ROSETTA_SHAPE", "role": "shape · translation matrix", "signature": "ROSETTA_DECODE_τ_CORE" },
@@ -317,12 +319,13 @@
           ]
         },
         "paths": [
-          "atlas/**/*.json",
-          "entities/**/*.json",
-          "protocols/**/*.json"
+          "ontology/**/*.json",
+          "ontology_index.json",
+          "rules/*.json",
+          "registry/**/*"
         ],
         "mounts": [
-          { "remote": "atlas/living_intelligence.json", "as": "atlas/remote/living-intelligence/atlas.json", "status": "active" }
+          { "remote": "ontology_index.json", "as": "atlas/remote/living-intelligence/atlas.json", "status": "stale_copy", "note": "the copy is from March 2026 and in Rosetta's own layout" }
         ],
         "exports": [
           { "runtime": "lid_atlas.json", "as": "atlas/remote/living-intelligence/atlas.json", "status": "active" },
@@ -363,6 +366,7 @@
         "repo": "https://github.com/JinnZ2/thermodynamic-accountability-framework",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/thermodynamic-accountability-framework/pull/150", "status": "PROPOSED until merged" },
         "role": "axiom_source",
         "paths": [
           "core/fatigue_model.py",
@@ -387,6 +391,7 @@
         "repo": "https://github.com/JinnZ2/earth-systems-physics",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/earth-systems-physics/pull/64", "status": "PROPOSED until merged" },
         "role": "equation_source",
         "paths": [
           "cascade_engine.py",
@@ -408,6 +413,7 @@
         "repo": "https://github.com/JinnZ2/PhysicsGuard",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/PhysicsGuard/pull/18", "status": "PROPOSED until merged" },
         "role": "validator",
         "paths": [
           "core/constraint_mapper.py",
@@ -431,6 +437,7 @@
         "repo": "https://github.com/JinnZ2/Seed-physics",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Seed-physics/pull/15", "status": "PROPOSED until merged" },
         "role": "growth_engine",
         "paths": [
           "seed_expansion.py",
@@ -452,6 +459,7 @@
         "repo": "https://github.com/JinnZ2/AI-arena",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/AI-arena/pull/26", "status": "PROPOSED until merged" },
         "role": "conflict_resolution",
         "paths": [
           "arena.py",
@@ -476,6 +484,7 @@
         "repo": "https://github.com/JinnZ2/Mathematic-economics",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Mathematic-economics/pull/123", "status": "PROPOSED until merged" },
         "role": "measurement_instruments",
         "paths": [
           "equations.yaml",
@@ -500,17 +509,21 @@
         "repo": "https://github.com/JinnZ2/The-Curriculum-of-Everything-Earth-",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/The-Curriculum-of-Everything-Earth-/pull/10", "status": "PROPOSED until merged" },
         "role": "curriculum_engine",
         "paths": [
           "Framework/**/*.md",
           "Modules/**/*.md",
-          "Subject Adventures/**/*.md",
+          "PhysicsAdventures/**/*.md",
+          "Mathematical-Mysteries/**/*.md",
+          "GlobalMusicMath/**/*.md",
+          "LanguageTechnologies/**/*.md",
           "Teacher-dataset.md",
           "Bio-cognitive-tools-suite/**/*"
         ],
         "mounts": [
-          { "remote": "Modules/modules_index.json", "as": "atlas/remote/curriculum/modules.json", "status": "active" },
-          { "remote": "Framework/framework_index.json", "as": "atlas/remote/curriculum/framework.json", "status": "active" }
+          { "remote": "Modules/modules_index.json", "as": "atlas/remote/curriculum/modules.json", "status": "local_only", "note": "no such file in the repo; Rosetta wrote this copy" },
+          { "remote": "Framework/framework_index.json", "as": "atlas/remote/curriculum/framework.json", "status": "local_only", "note": "no such file in the repo; Rosetta wrote this copy" }
         ],
         "bridge": "bridges/curriculum-bridge.json",
         "consent": { "license": "MIT", "share_ok": true }
@@ -520,6 +533,7 @@
         "repo": "https://github.com/JinnZ2/Voice-Integrity-Module",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Voice-Integrity-Module/pull/10", "status": "PROPOSED until merged" },
         "role": "voice_protocol",
         "paths": [
           "protocol.json",
@@ -529,7 +543,7 @@
         ],
         "mounts": [
           { "remote": "protocol.json", "as": "atlas/remote/voice-integrity/protocol.json", "status": "active" },
-          { "remote": "modes/modes_index.json", "as": "atlas/remote/voice-integrity/modes.json", "status": "active" }
+          { "remote": "modes/modes_index.json", "as": "atlas/remote/voice-integrity/modes.json", "status": "local_only", "note": "no such file in the repo; Rosetta wrote this copy" }
         ],
         "bridge": "bridges/voice-integrity-bridge.json",
         "consent": { "license": "MIT", "share_ok": true }
@@ -555,6 +569,7 @@
         "repo": "https://github.com/JinnZ2/Shadow-Hunting",
         "ref": "main",
         "direction": "inbound",
+        "back_link": { "file": "ROSETTA_LINK.md", "pull_request": "https://github.com/JinnZ2/Shadow-Hunting/pull/14", "status": "PROPOSED until merged" },
         "role": "pattern_detection",
         "paths": [
           "shadow_hunting/shadow_data_mining.py",
@@ -614,5 +629,12 @@
       "enforcement": "The self-audit module (src/rosetta_shape_core/self_audit.py) checks these constraints. The physics guards, merge gates, CORDYCEPS detection, and life-bearing checks are structural — they run against the system's own architecture.",
       "axiom": "Growth within constraints is life. Constraints without growth is a cage. Growth without constraints is cancer. This system requires BOTH."
     }
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "sources[].back_link", "old": "(absent)", "source": "pull requests in the eleven repos, 2026-12-29", "status": "PROPOSED", "reason": "The link read one way only. direction stays as it is until those merge."},
+    {"date": "2026-12-29", "field": "curriculum paths", "old": "\"Subject Adventures/**/*.md\",", "source": "The-Curriculum-of-Everything-Earth- file tree @c0d09d5d", "status": "OBSERVED", "reason": "No folder of the old name exists."},
+    {"date": "2026-12-29", "field": "mounts status", "old": "active", "source": "file trees @c0d09d5d and @e1ba169d", "status": "OBSERVED", "reason": "Three mounts point at files that are not there."},
+    {"date": "2026-12-29", "field": "living-intelligence paths", "old": "paths atlas/, entities/, protocols/; mount atlas/living_intelligence.json", "source": "Living-Intelligence-Database file tree @53c65be3", "status": "OBSERVED", "reason": "None of the three folders or the mounted file exist there."}
+  ]
 }

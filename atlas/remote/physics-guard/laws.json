@@ -2,7 +2,7 @@
   "schema": "physics-guard/laws@1.0",
   "extracted_from": "JinnZ2/PhysicsGuard",
   "extraction_date": "2026-03-27",
-  "description": "Conservation law constraints used by PhysicsGuard's constraint_mapper and flag_engine. Each law defines lhs/rhs balance conditions with tolerance thresholds. Verdicts: CLEAN (delta < tolerance), SUSPECT (tolerance < delta < 2×tolerance), CORRUPTED (delta > 2×tolerance).",
+  "description": "Conservation law constraints used by PhysicsGuard's constraint_mapper and flag_engine. Each check compares lhs with rhs and returns a severity from 0 to 1 that rises with the size of the gap. The score is the average severity over the checks that apply; the words CLEAN, SUSPECT and CORRUPTED only name ranges of that score. Where nothing was compared the result is OUT_OF_SCOPE, which is not a pass. Read size from the score and certainty from confidence.",
 
   "laws": [
     {
@@ -14,11 +14,7 @@
       "rhs": "energy_output + delta_storage",
       "tolerance": 0.05,
       "units": "Joules (or Joule-equivalent)",
-      "verdict_logic": {
-        "CLEAN": "abs(lhs - rhs) / lhs < 0.05",
-        "SUSPECT": "0.05 ≤ abs(lhs - rhs) / lhs < 0.10",
-        "CORRUPTED": "abs(lhs - rhs) / lhs ≥ 0.10"
-      },
+      "severity_rule": "see verdict_pipeline.severity_scoring",
       "rosetta_family": "FAMILY.F05",
       "rosetta_principle": "PRINCIPLE.P02",
       "rosetta_shape": "SHAPE.TETRA",
@@ -35,11 +31,7 @@
       "tolerance": 0.0,
       "constraint": "lhs >= rhs (entropy cannot decrease in isolated system)",
       "units": "J/K",
-      "verdict_logic": {
-        "CLEAN": "entropy_final >= entropy_initial",
-        "SUSPECT": "entropy_final < entropy_initial AND abs(delta) < 0.01",
-        "CORRUPTED": "entropy_final < entropy_initial AND abs(delta) >= 0.01"
-      },
+      "severity_rule": "see verdict_pipeline.severity_scoring",
       "rosetta_family": "FAMILY.F05",
       "rosetta_principle": "PRINCIPLE.P02",
       "rosetta_shape": "SHAPE.OCTA",
@@ -55,11 +47,7 @@
       "rhs": "mass_output + mass_stored_final",
       "tolerance": 0.01,
       "units": "kg",
-      "verdict_logic": {
-        "CLEAN": "abs(lhs - rhs) / lhs < 0.01",
-        "SUSPECT": "0.01 ≤ abs(lhs - rhs) / lhs < 0.05",
-        "CORRUPTED": "abs(lhs - rhs) / lhs ≥ 0.05"
-      },
+      "severity_rule": "see verdict_pipeline.severity_scoring",
       "rosetta_family": "FAMILY.F08",
       "rosetta_principle": "PRINCIPLE.P02",
       "rosetta_shape": "SHAPE.CUBE"
@@ -75,10 +63,8 @@
           "formal": "E_erase ≥ kT ln 2 per bit",
           "value_at_300K_J": 2.87e-21,
           "constraint": "Information erasure has minimum energy cost",
-          "verdict_logic": {
-            "CLEAN": "energy_per_bit_erased >= kT_ln2",
-            "CORRUPTED": "energy_per_bit_erased < kT_ln2 (violates thermodynamics)"
-          }
+          "bound": "energy_per_bit_erased >= kT_ln2",
+          "distance_from_bound": "report how far inside or outside, with the conditions (PROPOSED)"
         },
         {
           "id": "data_processing_inequality",
@@ -86,30 +72,24 @@
           "formal": "I(X;Z) ≤ I(X;Y) for Markov chain X→Y→Z",
           "constraint": "output ≤ input × 1.01",
           "tolerance": 0.01,
-          "verdict_logic": {
-            "CLEAN": "output_information ≤ input_information × 1.01",
-            "CORRUPTED": "output_information > input_information × 1.01"
-          }
+          "bound": "output_information ≤ input_information × 1.01",
+          "distance_from_bound": "report how far inside or outside, with the conditions (PROPOSED)"
         },
         {
           "id": "no_free_lunch",
           "name": "No-Free-Lunch Theorem (NFL)",
           "formal": "∀ learner L, E[performance(L)] = constant over all distributions",
           "constraint": "learning requires data (minimum 0.01 bits)",
-          "verdict_logic": {
-            "CLEAN": "training_data_bits >= 0.01",
-            "CORRUPTED": "training_data_bits < 0.01 (claims learning from nothing)"
-          }
+          "bound": "training_data_bits >= 0.01",
+          "distance_from_bound": "report how far inside or outside, with the conditions (PROPOSED)"
         },
         {
           "id": "shannon_noise_bound",
           "name": "Shannon Noise Bound",
           "formal": "C = B log₂(1 + S/N)",
           "constraint": "accuracy ≤ 1 - (noise × 0.5)",
-          "verdict_logic": {
-            "CLEAN": "claimed_accuracy ≤ 1 - (noise_level × 0.5)",
-            "CORRUPTED": "claimed_accuracy > 1 - (noise_level × 0.5)"
-          }
+          "bound": "claimed_accuracy ≤ 1 - (noise_level × 0.5)",
+          "distance_from_bound": "report how far inside or outside, with the conditions (PROPOSED)"
         }
       ],
       "rosetta_family": "FAMILY.F03",
@@ -126,11 +106,7 @@
       "lhs": "dQ/dt + ∮ J·dA",
       "rhs": "S (source/sink terms)",
       "tolerance": "domain_specific",
-      "verdict_logic": {
-        "CLEAN": "residual < domain_tolerance",
-        "SUSPECT": "domain_tolerance ≤ residual < 2 × domain_tolerance",
-        "CORRUPTED": "residual ≥ 2 × domain_tolerance"
-      },
+      "severity_rule": "see verdict_pipeline.severity_scoring",
       "rosetta_principle": "PRINCIPLE.P02",
       "note": "Template used by constraint_mapper.py to generate domain-specific conservation checks"
     }
@@ -142,18 +118,20 @@
       {"stage": 1, "name": "parse", "description": "Extract claim structure and identify referenced quantities"},
       {"stage": 2, "name": "constrain", "description": "Map claim to applicable conservation laws from laws registry"},
       {"stage": 3, "name": "check", "description": "Evaluate lhs/rhs balance for each applicable law"},
-      {"stage": 4, "name": "flag", "description": "Assign CLEAN/SUSPECT/CORRUPTED per law"},
-      {"stage": 5, "name": "score", "description": "Aggregate flags into final verdict with severity score 0.0-1.0"}
+      {"stage": 4, "name": "flag", "description": "Give each applicable check its severity, 0 to 1. Checks marked default are kept in the audit and left out of the score."},
+      {"stage": 5, "name": "score", "description": "Average the severities into one score, 0 to 1, and report it with confidence and scope"}
     ],
     "severity_scoring": {
-      "all_CLEAN": {"score": 0.0, "verdict": "CLEAN"},
-      "any_SUSPECT_no_CORRUPTED": {"score": "0.3-0.6", "verdict": "SUSPECT"},
-      "any_CORRUPTED": {"score": "0.8-1.0", "verdict": "CORRUPTED"}
+      "severity": "0 when abs(lhs - rhs) ≤ the check's tolerance; otherwise r / (r + 0.5) with r = abs(lhs - rhs) / max(|lhs|, |rhs|, 1); 1 when the claim is infinite",
+      "score": "average severity over the checks that apply",
+      "names_for_ranges_of_the_score": {"CLEAN": "0", "SUSPECT": "above 0 and below 0.3", "CORRUPTED": "0.3 and up"},
+      "OUT_OF_SCOPE": "no check applies, so nothing was compared; not a pass",
+      "size_is_not_certainty": "a stated 120% efficiency is certainly wrong and still scores only 0.25"
     },
-    "rosetta_merge_mapping": {
-      "CLEAN": "merged",
-      "SUSPECT": "secondary",
-      "CORRUPTED": "blocked"
+    "rosetta_merge_reading": {
+      "carry": ["score", "confidence", "conditions it was read under"],
+      "note": "The size of the gap and the condition it appears under say how a merge holds and where it stops holding. OUT_OF_SCOPE leaves the merge open: go measure.",
+      "status": "PROPOSED"
     }
   },
 
@@ -176,5 +154,21 @@
       "major_third": 1.25,
       "minor_third": 1.2
     }
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Each law defines lhs/rhs balance conditions with tolerance thresholds. Verdicts: CLEAN (delta < tolerance), SUSPECT (tolerance < delta < 2×tolerance), CORRUPTED (delta > 2×tolerance).", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60; PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27)", "status": "OBSERVED", "reason": "The tolerance bands Rosetta listed are not in the code."},
+    {"date": "2026-12-29", "field": "laws[0].verdict_logic", "old": "\"verdict_logic\": {\n        \"CLEAN\": \"abs(lhs - rhs) / lhs < 0.05\",\n        \"SUSPECT\": \"0.05 ≤ abs(lhs - rhs) / lhs < 0.10\",\n        \"CORRUPTED\": \"abs(lhs - rhs) / lhs ≥ 0.10\"\n      }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "No 5, 10 or 1 percent band exists in the code; the gap sets a severity."},
+    {"date": "2026-12-29", "field": "laws[1].verdict_logic", "old": "\"verdict_logic\": {\n        \"CLEAN\": \"entropy_final >= entropy_initial\",\n        \"SUSPECT\": \"entropy_final < entropy_initial AND abs(delta) < 0.01\",\n        \"CORRUPTED\": \"entropy_final < entropy_initial AND abs(delta) >= 0.01\"\n      }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "No 5, 10 or 1 percent band exists in the code; the gap sets a severity."},
+    {"date": "2026-12-29", "field": "laws[2].verdict_logic", "old": "\"verdict_logic\": {\n        \"CLEAN\": \"abs(lhs - rhs) / lhs < 0.01\",\n        \"SUSPECT\": \"0.01 ≤ abs(lhs - rhs) / lhs < 0.05\",\n        \"CORRUPTED\": \"abs(lhs - rhs) / lhs ≥ 0.05\"\n      }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "No 5, 10 or 1 percent band exists in the code; the gap sets a severity."},
+    {"date": "2026-12-29", "field": "laws[4].verdict_logic", "old": "\"verdict_logic\": {\n        \"CLEAN\": \"residual < domain_tolerance\",\n        \"SUSPECT\": \"domain_tolerance ≤ residual < 2 × domain_tolerance\",\n        \"CORRUPTED\": \"residual ≥ 2 × domain_tolerance\"\n      }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "No 5, 10 or 1 percent band exists in the code; the gap sets a severity."},
+    {"date": "2026-12-29", "field": "laws[3].sub_laws[0].verdict_logic", "old": "\"verdict_logic\": {\n            \"CLEAN\": \"energy_per_bit_erased >= kT_ln2\",\n            \"CORRUPTED\": \"energy_per_bit_erased < kT_ln2 (violates thermodynamics)\"\n          }", "source": "PhysicsGuard domains/information.py:83 (pass or fail with 1% tolerance)", "status": "PROPOSED", "reason": "The repo's own check still returns pass or fail here; the bound is real, the two-way verdict is what was coded (EXPLANATION GAP?)."},
+    {"date": "2026-12-29", "field": "laws[3].sub_laws[1].verdict_logic", "old": "\"verdict_logic\": {\n            \"CLEAN\": \"output_information ≤ input_information × 1.01\",\n            \"CORRUPTED\": \"output_information > input_information × 1.01\"\n          }", "source": "PhysicsGuard domains/information.py:83 (pass or fail with 1% tolerance)", "status": "PROPOSED", "reason": "The repo's own check still returns pass or fail here; the bound is real, the two-way verdict is what was coded (EXPLANATION GAP?)."},
+    {"date": "2026-12-29", "field": "laws[3].sub_laws[2].verdict_logic", "old": "\"verdict_logic\": {\n            \"CLEAN\": \"training_data_bits >= 0.01\",\n            \"CORRUPTED\": \"training_data_bits < 0.01 (claims learning from nothing)\"\n          }", "source": "PhysicsGuard domains/information.py:83 (pass or fail with 1% tolerance)", "status": "PROPOSED", "reason": "The repo's own check still returns pass or fail here; the bound is real, the two-way verdict is what was coded (EXPLANATION GAP?)."},
+    {"date": "2026-12-29", "field": "laws[3].sub_laws[3].verdict_logic", "old": "\"verdict_logic\": {\n            \"CLEAN\": \"claimed_accuracy ≤ 1 - (noise_level × 0.5)\",\n            \"CORRUPTED\": \"claimed_accuracy > 1 - (noise_level × 0.5)\"\n          }", "source": "PhysicsGuard domains/information.py:83 (pass or fail with 1% tolerance)", "status": "PROPOSED", "reason": "The repo's own check still returns pass or fail here; the bound is real, the two-way verdict is what was coded (EXPLANATION GAP?)."},
+    {"date": "2026-12-29", "field": "verdict_pipeline.stages[3..4]", "old": "Assign CLEAN/SUSPECT/CORRUPTED per law", "source": "PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27); PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "Verdict words are not assigned per law."},
+    {"date": "2026-12-29", "field": "verdict_pipeline.stages[4].description", "old": "Aggregate flags into final verdict with severity score 0.0-1.0", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22)", "status": "OBSERVED", "reason": "Average of severities, not a count of flags."},
+    {"date": "2026-12-29", "field": "verdict_pipeline.severity_scoring", "old": "\"severity_scoring\": {\n      \"all_CLEAN\": {\"score\": 0.0, \"verdict\": \"CLEAN\"},\n      \"any_SUSPECT_no_CORRUPTED\": {\"score\": \"0.3-0.6\", \"verdict\": \"SUSPECT\"},\n      \"any_CORRUPTED\": {\"score\": \"0.8-1.0\", \"verdict\": \"CORRUPTED\"}\n    }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/conservation_checker.py:41-60; PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27)", "status": "OBSERVED", "reason": "The old bands left 0 to 0.3 and 0.6 to 0.8 without a meaning."},
+    {"date": "2026-12-29", "field": "verdict_pipeline.rosetta_merge_mapping", "old": "\"rosetta_merge_mapping\": {\n      \"CLEAN\": \"merged\",\n      \"SUSPECT\": \"secondary\",\n      \"CORRUPTED\": \"blocked\"\n    }", "source": "PhysicsGuard core/conditional_verdict.py:3 @b3f06e6a (2026-03-22); PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27)", "status": "PROPOSED", "reason": "Three words to three merge states was Rosetta's own overlay."}
+  ]
 }

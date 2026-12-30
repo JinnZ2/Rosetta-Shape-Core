@@ -37,7 +37,10 @@ def load_sensors(geo):
     return []
 
 def load_octa_states(geo):
-    p = geo / "mappings" / "octahedral_state_encoding.json"
+    # The staged copy first: it carries the 2026-12-29 corrections (docs/STATE_SENSOR.md).
+    p = ROOT / "atlas" / "remote" / "geo-binary-bridge" / "octahedral_state_encoding.json"
+    if not p.exists():
+        p = geo / "mappings" / "octahedral_state_encoding.json"
     if p.exists():
         return json.loads(p.read_text())
     return {}
@@ -251,7 +254,7 @@ def gen_octa_states(octa_data):
             f"Cartesian: {st['cartesian']}\n"
             f"Eigenvalues: {eigs} | φ-coherence: {phi_c}\n\n"
             f"**Notes:** {notes}\n\n"
-            f"**Allowed transitions (single Gray-bit flip):** → states {allowed}\n\n"
+            f"**Allowed transitions (one bit changes):** → states {allowed}\n\n"
             f"Higher φ-coherence = closer to φ eigenvalue ratios = more stable, longer T₂. "
             f"State 0 (φ-coherence 0.97) is the ground state anchor."
         )
@@ -401,8 +404,9 @@ def gen_pipeline(nodes):
 # It collapses 22 sensors → 3 floats → 1 of 8 octahedral states (3 bits).
 # This is a massive complexity reduction — the geometry handles interpolation.
 #
-# Mapping: sign(P) → x-bit, sign(A) → y-bit, sign(D) → z-bit
-# Matches octahedral state encoding cartesian directions exactly.
+# Stated mapping: sign(P) → x-bit, sign(A) → y-bit, sign(D) → z-bit.
+# Note 2026-12-29: the code below does not do that. It returns the largest axis
+# (0-5) or a P/A diagonal (6, 7). Both readings: docs/STATE_SENSOR.md.
 
 # Each sensor's PAD centroid  (P, A, D)  in [-1, 1]^3
 

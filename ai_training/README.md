@@ -25,7 +25,7 @@ It links two upstream training sources into the ontology graph.
 ## How It Fits
 
 - **Curriculum** maps to SHAPE.ICOSA (20 faces = 20 learning families) and SHAPE.DODECA (12 faces = 12 principles). Nature teachers from the curriculum align with ontology entities (ANIMAL.*, PLANT.*, CRYSTAL.*).
-- **Voice Integrity** maps to the sensor system — voice modes are sensors, silence is a valid signal state. Prosodic patterns bridge to octahedral encoding (SHAPE.OCTA).
+- **Voice Integrity** maps to the sensor system — voice modes are sensors, silence is a valid signal state. Any tie from prosody to SHAPE.OCTA is Rosetta's proposal; the repo holds 22 modes over continuous settings, and tone mirrors function, not emotion.
 
 ## Safe Entry Script
 

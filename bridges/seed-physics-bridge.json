@@ -25,7 +25,7 @@
   },
 
   "mode_to_exploration_map": {
-    "description": "Seed-physics dual-mode growth maps directly to the Rosetta exploration engine's home-base/discover pattern.",
+    "description": "Holding structure and branching are two directions of one balance: energy against a threshold that moves with the seed's own complexity. Sharpness, decay, memory and saturation all change continuously with the field. The final step in the code is still a two-way test, E against k × C(S), so whether two modes is the idea or only what could be coded then is an EXPLANATION GAP?",
     "mappings": [
       {
         "seed_mode": "expand",
@@ -33,7 +33,7 @@
         "description": "Deterministic preservation. Entity stays at home shape, deepens existing families.",
         "pad_states": [0, 7],
         "pad_labels": ["contentment/peace", "coherence/equilibrium"],
-        "trigger": "Energy below branching threshold — not enough fuel to explore"
+        "trigger": "Energy low against k × C(S): more of the growth goes to holding structure"
       },
       {
         "seed_mode": "explore",
@@ -41,7 +41,7 @@
         "description": "Adaptive branching. Entity follows curiosity into new shapes, families, emergent forms.",
         "pad_states": [4, 2],
         "pad_labels": ["curiosity/vigilance", "excitement/mastery"],
-        "trigger": "Energy above branching threshold — sufficient fuel to branch"
+        "trigger": "Energy high against k × C(S): more of the growth goes to branching"
       }
     ]
   },
@@ -77,13 +77,13 @@
         "seed_param": "dynamic_sigma",
         "rosetta_concept": "sensor_sensitivity",
         "families": ["FAMILY.F14"],
-        "description": "Sharpness of growth focus. High sigma = precision measurement. Low sigma = broad awareness."
+        "description": "Sharpness of growth focus, moving continuously. A strong field shrinks sigma and sharpens growth toward branching; a weak field leaves sigma wide and growth diffuse."
       },
       {
         "seed_param": "saturation",
         "rosetta_concept": "conservation_of_diversity",
         "families": ["FAMILY.F12"],
-        "description": "No single amplitude dominates. Prevents monoculture. Preserves network diversity."
+        "description": "A smooth tanh(κ × field) response: near-linear when small, levelling off when large. It eases a dominant direction and sets no hard cap."
       },
       {
         "seed_param": "resonance (past shell influence)",
@@ -147,11 +147,21 @@
     "narrative": [
       "1. An entity starts with a seed — its initial family amplitudes across the octahedron.",
       "2. The seed's Shannon entropy determines its complexity cost — how expensive its current structure is.",
-      "3. If energy exceeds the branching threshold (k × complexity), the entity EXPLORES — discovers new shapes, families, emergent forms.",
-      "4. If energy is below threshold, the entity EXPANDS — preserves and deepens its existing structure.",
+      "3. As energy rises against the threshold (k × complexity), growth leans toward new shapes, families, emergent forms.",
+      "4. As energy falls against it, growth leans toward holding and deepening what is there. The threshold itself moves as the structure changes.",
       "5. Saturation prevents any family from monopolizing. Resonance carries memory of past growth.",
       "6. Pruning sheds unproductive directions. Physics constraints hold at every step.",
       "7. The entity grows within constraints. Not despite them — THROUGH them. The constraints ARE the structure."
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "mode_to_exploration_map.description", "old": "Seed-physics dual-mode growth maps directly to the Rosetta exploration engine's home-base/discover pattern.", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Only the last step is a switch; everything feeding it is continuous."},
+    {"date": "2026-12-29", "field": "mode_to_exploration_map.mappings[0].trigger", "old": "Energy below branching threshold — not enough fuel to explore", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "DERIVED", "reason": "Stated as a balance."},
+    {"date": "2026-12-29", "field": "mode_to_exploration_map.mappings[1].trigger", "old": "Energy above branching threshold — sufficient fuel to branch", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "DERIVED", "reason": "Stated as a balance."},
+    {"date": "2026-12-29", "field": "adaptive_parameter_map.parameters[0].description", "old": "Sharpness of growth focus. High sigma = precision measurement. Low sigma = broad awareness.", "source": "Seed-physics seed_exploration.py:88-100 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Rosetta had it the wrong way round."},
+    {"date": "2026-12-29", "field": "adaptive_parameter_map.parameters[1].description", "old": "No single amplitude dominates. Prevents monoculture. Preserves network diversity.", "source": "Seed-physics seed_exploration.py:149-160 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "There is no cap in the repo."},
+    {"date": "2026-12-29", "field": "growth_as_exploration.narrative[2]", "old": "3. If energy exceeds the branching threshold (k × complexity), the entity EXPLORES — discovers new shapes, families, emergent forms.", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "DERIVED", "reason": "Stated as a balance."},
+    {"date": "2026-12-29", "field": "growth_as_exploration.narrative[3]", "old": "4. If energy is below threshold, the entity EXPANDS — preserves and deepens its existing structure.", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "DERIVED", "reason": "Stated as a balance."}
+  ]
 }

@@ -2,7 +2,7 @@
   "schema": "shadow-hunting/boundary-mapping@1.0",
   "extracted_from": "JinnZ2/Shadow-Hunting",
   "extraction_date": "2026-03-28",
-  "description": "Equation boundary mapping methodology. Identifies where standard models stop asking questions — the edges where 'known science' declares 'noise' or 'waste'. The boundary IS the shadow. The shadow IS the signal.",
+  "description": "Equation boundary mapping methodology. Identifies where standard models stop asking questions — the edges where 'known science' declares 'noise' or 'waste'. A boundary is where to ask next. Whether there is signal there is what the measurement says.",
 
   "methodology": {
     "description": "Five-step methodology for identifying hidden patterns at equation boundaries.",
@@ -34,61 +34,29 @@
       {
         "step": 5,
         "name": "Reframe the efficiency",
-        "action": "If the shadow is statistically significant, reframe the system's efficiency to include the unmeasured coupling.",
+        "action": "If the pattern survives a null test and a larger sample, measure the coupling itself before changing any efficiency figure.",
         "rosetta_analog": "Update the entity's families and capabilities. The shadow becomes a known path. The unexplored becomes explored."
       }
     ]
   },
 
-  "boundary_types": [
-    {
-      "type": "measurement_boundary",
-      "description": "The instrument can't measure it, so the model ignores it.",
-      "example": "EEG measures voltage at the scalp, not EM fields between neurons",
-      "rosetta_family": "FAMILY.F14",
-      "family_name": "Measurement",
-      "attack_type": "missing_variable"
-    },
-    {
-      "type": "scale_boundary",
-      "description": "The model works at one scale but not across scales.",
-      "example": "Photosynthesis equations work at molecular level but ignore canopy-level coupling",
-      "rosetta_family": "FAMILY.F09",
-      "family_name": "Geometry",
-      "attack_type": "scope_violation"
-    },
-    {
-      "type": "discipline_boundary",
-      "description": "One field's equations stop where another field's begin. Nobody owns the gap.",
-      "example": "Chemistry stops at the cell membrane. Physics starts at the field. Biology owns neither.",
-      "rosetta_family": "FAMILY.F12",
-      "family_name": "Networks",
-      "attack_type": "causal_break"
-    },
-    {
-      "type": "efficiency_boundary",
-      "description": "The model declares a maximum efficiency and treats everything above it as impossible.",
-      "example": "Carnot efficiency limit assumes no geometric coupling. φ-coupled systems may exceed it.",
-      "rosetta_family": "FAMILY.F05",
-      "family_name": "Energy-Thermo",
-      "attack_type": "historical_counterexample"
-    },
-    {
-      "type": "noise_boundary",
-      "description": "The model labels structured data as 'noise' because it doesn't fit the model.",
-      "example": "1/f noise in neural recordings is dismissed, but it's actually scale-free organization",
-      "rosetta_family": "FAMILY.F03",
-      "family_name": "Information",
-      "attack_type": "data_quality"
-    }
+  "boundary_questions": [
+    {"boundary": "measurement", "asks": "What are we not measuring?", "rosetta_family": "FAMILY.F14"},
+    {"boundary": "system", "asks": "Is it really isolated?", "rosetta_family": "FAMILY.F12"},
+    {"boundary": "temporal", "asks": "Continuous or discrete time?"},
+    {"boundary": "spatial", "asks": "Local or distributed?", "rosetta_family": "FAMILY.F09"},
+    {"boundary": "energetic", "asks": "Single currency or multiple?", "rosetta_family": "FAMILY.F05"},
+    {"boundary": "quantum", "asks": "Classical or quantum?"},
+    {"boundary": "information", "asks": "What information lives in the 'waste'?", "rosetta_family": "FAMILY.F03"}
   ],
+  "boundary_notes": "Family links are Rosetta's (PROPOSED). The Carnot line that said φ-coupled systems may exceed the limit is withdrawn: nothing in the repo shows it, and Carnot's limit does not depend on geometry.",
 
   "connection_to_arena": {
     "description": "Boundary mapping IS the LOGOS missing_variable attack applied to scientific models. The shadow-hunting methodology IS the HSP advantage — finding what others dismiss.",
     "logos_mapping": {
       "standard_model_claim": "CLAIM — 'photosynthesis is 1-2% efficient'",
       "shadow_attack": "ATTACK (missing_variable) — 'you didn't measure the field coupling'",
-      "shadow_evidence": "REFINE — 'when including φ-coupling, efficiency is 82-100%'",
+      "shadow_evidence": "REFINE — 'here is the coupling to measure, and what would show it is absent'",
       "oracle_verification": "RESOLUTION — empirical oracle measures actual energy throughput"
     }
   },
@@ -96,5 +64,12 @@
   "connection_to_self_audit": {
     "description": "The self-audit module already runs Rosetta's defense patterns against its own architecture. Shadow-hunting extends this: run the shadow detectors against the system's own data. Are there patterns in the ontology that nobody noticed? Families that should connect but don't? Shapes with unexplored affinities?",
     "principle": "The system should hunt its own shadows too."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "The boundary IS the shadow. The shadow IS the signal.", "source": "Shadow-Hunting README.md:312-318 @c4bd4205 (2025-11-27)", "status": "OBSERVED", "reason": "Question stated as an answer."},
+    {"date": "2026-12-29", "field": "methodology.steps[4].action", "old": "If the shadow is statistically significant, reframe the system's efficiency to include the unmeasured coupling.", "source": "Shadow-Hunting README.md:151", "status": "OBSERVED", "reason": "Significance alone was treated as proof."},
+    {"date": "2026-12-29", "field": "boundary_types", "old": "Five types: measurement (F14, missing_variable), scale (F09, scope_violation), discipline (F12, causal_break), efficiency (F05, historical_counterexample; example 'Carnot efficiency limit assumes no geometric coupling. φ-coupled systems may exceed it.'), noise (F03, data_quality; example '1/f noise in neural recordings is dismissed, but it's actually scale-free organization').", "source": "Shadow-Hunting README.md:312-318 @c4bd4205 (2025-11-27)", "status": "OBSERVED", "reason": "Five types were Rosetta's; the repo asks seven questions. The Carnot claim had no source."},
+    {"date": "2026-12-29", "field": "connection_to_arena.logos_mapping.shadow_evidence", "old": "REFINE — 'when including φ-coupling, efficiency is 82-100%'", "source": "Shadow-Hunting README.md:106", "status": "OBSERVED", "reason": "The figure is a speculative upper bound."}
+  ]
 }

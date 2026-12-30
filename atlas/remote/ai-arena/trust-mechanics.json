@@ -2,7 +2,7 @@
   "schema": "ai-arena/trust-mechanics@1.0",
   "extracted_from": "JinnZ2/AI-arena",
   "extraction_date": "2026-03-27",
-  "description": "Trust decay and transfer model from AI-Arena. Trust is zero-sum — it transfers, never disappears. High confidence paired with error produces exponential penalty. Same conservation laws as thermodynamics.",
+  "description": "Trust decay and transfer model from AI-Arena, first mode, plus a pointer to the newer admission mode. High confidence paired with error produces an exponential penalty. The total is not conserved.",
 
   "trust_decay_equation": {
     "formula": "trust_new = trust_old × e^(-impact × error) + ρ × costly_honesty",
@@ -24,12 +24,17 @@
     "seed_physics_link": "Trust decay IS complexity cost. Concentrated confidence (low entropy) is expensive to maintain. When wrong, the cost is catastrophic — same as a low-entropy seed that fails a constraint check."
   },
 
-  "zero_sum_transfer": {
-    "description": "When Agent A defeats Agent B's claim, B's lost trust flows directly to A. Trust is conserved across the system.",
-    "formula": "trust_A_new = trust_A_old + Δ_transfer; trust_B_new = trust_B_old - Δ_transfer",
-    "constraint": "sum(all_agent_trust) = constant",
-    "rosetta_link": "Conservation of energy. TAF.AXIOM.1. SEED.ENERGY_CONSERVATION. Trust doesn't vanish — it moves.",
-    "physics_guard": "atlas/remote/physics-guard/laws.json#first_law"
+  "trust_transfer": {
+    "description": "First mode: when an attack on a claim holds, part of the claimant's trust moves to the attacker. Scores stay inside 0.01 to 1.0, and conceding or abstaining adds trust that comes from no one.",
+    "formula": "trust_A_new = min(1.0, trust_A_old + Δ); trust_B_new = max(0.01, trust_B_old - Δ); Δ = trust_B_old × rate × attack_confidence",
+    "total": "Not constant. Two agents at 0.5 each read 1.0 in total, 1.0 after a transfer, 1.02 after a concession, 1.05 after an abstention.",
+    "still_in_the_code": "The transfer function and its zero-sum docstring are still there in the first mode."
+  },
+
+  "admission_mode": {
+    "description": "Newer mode: each paradigm keeps its own record on five dimensions and is admitted under its scope. There is no pool, no winner and no transfer.",
+    "dimensions": ["transparency", "reproducibility", "evidence_quality", "logical_consistency", "critique_responsiveness"],
+    "scope": "The admission module exists; MODES.md says the second mode is not fully coded."
   },
 
   "confidence_as_liability": {
@@ -85,5 +90,10 @@
         "rosetta_link": "CORDYCEPS defense pattern — test the system by simulating parasitic override."
       }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Trust decay and transfer model from AI-Arena. Trust is zero-sum — it transfers, never disappears. High confidence paired with error produces exponential penalty. Same conservation laws as thermodynamics.", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21)", "status": "OBSERVED", "reason": "See trust_transfer."},
+    {"date": "2026-12-29", "field": "zero_sum_transfer (renamed trust_transfer)", "old": "  \"zero_sum_transfer\": {\n    \"description\": \"When Agent A defeats Agent B's claim, B's lost trust flows directly to A. Trust is conserved across the system.\",\n    \"formula\": \"trust_A_new = trust_A_old + Δ_transfer; trust_B_new = trust_B_old - Δ_transfer\",\n    \"constraint\": \"sum(all_agent_trust) = constant\",\n    \"rosetta_link\": \"Conservation of energy. TAF.AXIOM.1. SEED.ENERGY_CONSERVATION. Trust doesn't vanish — it moves.\",\n    \"physics_guard\": \"atlas/remote/physics-guard/laws.json#first_law\"\n  }", "source": "AI-arena arena/trust.py:155 (gain capped at 1.0), :163 (floor 0.01), :174 (partial gain), :192 (concession bonus), :209 (abstention bonus) @e8402bea (2026-03-21); AI-arena arena/admission.py:7 @d864bf80 (2026-07-01); AI-arena MODES.md:5", "status": "OBSERVED", "reason": "Misdescribed from the first copy, then left further behind by the newer mode."}
+  ]
 }

@@ -15,13 +15,13 @@
       "name": "earth-systems-physics",
       "repo": "JinnZ2/earth-systems-physics",
       "role": "equation_source",
-      "description": "7-layer constraint pyramid (EM → magnetosphere → ionosphere → atmosphere → hydrosphere → lithosphere → biosphere). 50+ baseline state variables, 36 assumption boundaries, 8 feedback loops, 9 thresholds."
+      "description": "Coupled differential equations over the Earth system, from orbital forcing through electromagnetics, magnetosphere, ionosphere, atmosphere, ocean, crust and life to infrastructure. Coupling runs both ways and loops back: rock to field, ocean to crust, life to air. The layer numbers are file order, not rank. 50+ baseline state variables, 36 assumption boundaries, 10 named feedback loops, 9 thresholds."
     },
     "PG": {
       "name": "PhysicsGuard",
       "repo": "JinnZ2/PhysicsGuard",
       "role": "validator",
-      "description": "Zero-dependency conservation law checker. CLEAN/SUSPECT/CORRUPTED verdicts with severity scoring. 50 reference premises, Landauer principle, scope-conditional truth."
+      "description": "Zero-dependency conservation law checker. Returns a severity score from 0 to 1 with a confidence and the checks behind it; the verdict words name ranges of the score, and OUT_OF_SCOPE says nothing was compared. A separate layer maps under which conditions a claim holds. 50 reference premises, Landauer principle."
     }
   },
 
@@ -40,7 +40,7 @@
           {
             "source": "PG",
             "module": "core/constraint_mapper.py",
-            "check": "map_constraints() returns first_law_thermodynamics with lhs/rhs balance. Delta > tolerance = CORRUPTED.",
+            "check": "map_constraints() returns first_law_thermodynamics with lhs/rhs balance. The gap beyond tolerance becomes a severity from 0 to 1.",
             "law": "first_law_thermodynamics"
           },
           {
@@ -69,7 +69,7 @@
           {
             "source": "ESP",
             "module": "cascade_engine.py",
-            "check": "CASCADE_MAP defines which layers can influence which. If the merge implies a coupling that contradicts the cascade topology, it's incompatible.",
+            "check": "CASCADE_MAP lists the couplings found so far, in both directions. A merge that implies one not on it is a new coupling to check, not a contradiction.",
             "method": "cascade_topology_check"
           }
         ]
@@ -126,7 +126,7 @@
           {
             "source": "PG",
             "module": "core/flag_engine.py",
-            "check": "Verdict pipeline: parse → constrain → check → flag → score. Final verdict CLEAN = conservation preserved. SUSPECT = review needed. CORRUPTED = merge blocked.",
+            "check": "Each applicable law returns a severity; the average is the score. Read the score with its confidence and the conditions it was checked under. OUT_OF_SCOPE means no law was compared, so conservation is still unread.",
             "method": "verdict_pipeline"
           },
           {
@@ -138,7 +138,7 @@
           {
             "source": "ESP",
             "module": "cascade_engine.py",
-            "check": "KNOWN_LOOPS (8 feedback systems) define which amplification cascades exist. A merge that creates a new amplification pathway not in KNOWN_LOOPS needs explicit validation.",
+            "check": "KNOWN_LOOPS names 10 feedback loops found so far, each with a gain that can damp, stay neutral or amplify. A merge that creates a new amplification pathway not in KNOWN_LOOPS needs explicit validation.",
             "method": "feedback_loop_check"
           }
         ]
@@ -146,20 +146,13 @@
     }
   },
 
-  "verdict_mapping": {
-    "description": "How PhysicsGuard's 3-tier verdict maps to Rosetta's merge status",
-    "CLEAN": {
-      "merge_action": "merged",
-      "meaning": "Conservation laws preserved. Family is co-primary on both shapes. Equations valid in both contexts."
-    },
-    "SUSPECT": {
-      "merge_action": "secondary",
-      "meaning": "Possible conservation issue. Family activates through the shape but is not co-primary. Requires further validation or human review."
-    },
-    "CORRUPTED": {
-      "merge_action": "blocked",
-      "meaning": "Conservation law violated. Merge is explicitly blocked. See merge_policy.blocked_merges in family_map.json."
-    }
+  "score_reading": {
+    "description": "How PhysicsGuard's score is read beside Rosetta's merge policy (PROPOSED)",
+    "carry": ["score 0 to 1", "confidence", "laws compared", "conditions"],
+    "near_zero": "The balances hold under the conditions checked. Say which conditions.",
+    "rising": "The imbalance grows. Find the condition it grows with; that is where the merge stops holding.",
+    "nothing_compared": "OUT_OF_SCOPE. The merge is unread, not passed.",
+    "explanation_gap": "EXPLANATION GAP? family_map.json still sorts merges into primary, merged, secondary, blocked and unexplored. Whether those should carry a score and conditions too is not settled here."
   },
 
   "cross_repo_equation_alignment": {
@@ -168,7 +161,7 @@
       {
         "concept": "Energy Conservation",
         "TAF": "Axiom 1: No organism can output more than it takes in",
-        "PG": "first_law_thermodynamics: lhs must equal rhs (delta < tolerance)",
+        "PG": "first_law_thermodynamics: lhs against rhs; the gap beyond tolerance gives a severity from 0 to 1",
         "ESP": "energy_audit: Effective_Forcing = Storage + Feedback + Transport_Residual",
         "rosetta_family": "FAMILY.F05 (Energy-Thermo)",
         "rosetta_principle": "PRINCIPLE.P02 (Conservation)",
@@ -205,11 +198,23 @@
         "concept": "Organism Agnosticism / Substrate Independence",
         "TAF": "Axiom 4: Framework applies identically to biological and mechanical systems",
         "PG": "scope_conditions: verdicts are context-dependent but physics is substrate-independent",
-        "ESP": "7 layers treat EM fields, atmosphere, oceans, and biosphere with the same conservation equations",
+        "ESP": "The coupled layers treat EM fields, atmosphere, oceans, crust, biosphere and infrastructure with the same conservation equations",
         "rosetta_family": "All 20 families (substrate-independent by design)",
         "rosetta_principle": "PRINCIPLE.P04 (Duality) + PRINCIPLE.P12 (Unity)",
         "consistency": "Rosetta's entity namespaces (ANIMAL, CRYSTAL, SHAPE) are governed by the same families regardless of substrate. TAF's organism agnosticism IS Rosetta's design philosophy."
       }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "repos.PG.description", "old": "CLEAN/SUSPECT/CORRUPTED verdicts with severity scoring. 50 reference premises, Landauer principle, scope-conditional truth.", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27); PhysicsGuard core/conditional_verdict.py:3 @b3f06e6a (2026-03-22)", "status": "OBSERVED", "reason": "The score carries the reading; the word is a label on it."},
+    {"date": "2026-12-29", "field": "gates.thermodynamic_consistency.validators[1].check", "old": "Delta > tolerance = CORRUPTED.", "source": "PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "A gap past tolerance is a size, not a verdict."},
+    {"date": "2026-12-29", "field": "gates.conservation_law_preserved.validators[1].check", "old": "Verdict pipeline: parse → constrain → check → flag → score. Final verdict CLEAN = conservation preserved. SUSPECT = review needed. CORRUPTED = merge blocked.", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27)", "status": "OBSERVED", "reason": "Same correction as in laws.json."},
+    {"date": "2026-12-29", "field": "verdict_mapping", "old": "  \"verdict_mapping\": {\n    \"description\": \"How PhysicsGuard's 3-tier verdict maps to Rosetta's merge status\",\n    \"CLEAN\": {\n      \"merge_action\": \"merged\",\n      \"meaning\": \"Conservation laws preserved. Family is co-primary on both shapes. Equations valid in both contexts.\"\n    },\n    \"SUSPECT\": {\n      \"merge_action\": \"secondary\",\n      \"meaning\": \"Possible conservation issue. Family activates through the shape but is not co-primary. Requires further validation or human review.\"\n    },\n    \"CORRUPTED\": {\n      \"merge_action\": \"blocked\",\n      \"meaning\": \"Conservation law violated. Merge is explicitly blocked. See merge_policy.blocked_merges in family_map.json.\"\n    }\n  }", "source": "PhysicsGuard core/flag_engine.py:89 (average), :103-105 (bands) @92cefb15 (2026-03-22); PhysicsGuard core/flag_engine.py:70 and README.md:106-110 @4effd9cb (2026-10-27); PhysicsGuard core/conditional_verdict.py:3 @b3f06e6a (2026-03-22)", "status": "PROPOSED", "reason": "Three verdicts mapped to three merge states; the repo gives a score, a confidence and conditions."},
+    {"date": "2026-12-29", "field": "cross_repo_equation_alignment.alignments[0].PG", "old": "first_law_thermodynamics: lhs must equal rhs (delta < tolerance)", "source": "PhysicsGuard core/conservation_checker.py:41-60", "status": "OBSERVED", "reason": "Same correction."},
+    {"date": "2026-12-29", "field": "repos.ESP.description", "old": "7-layer constraint pyramid (EM → magnetosphere → ionosphere → atmosphere → hydrosphere → lithosphere → biosphere). 50+ baseline state variables, 36 assumption boundaries, 8 feedback loops, 9 thresholds.", "source": "earth-systems-physics CLAUDE.md:42-51 (layers -1 to 7), :76 (bidirectional) @558b51a1; earth-systems-physics cascade_engine.py:685 @b1a1a188 (CASCADE_MAP); layers -1 and 7 added @3d864a6 (2026-05-02); README.md:10 @6a46a755; earth-systems-physics cascade_engine.py:799 (KNOWN_LOOPS)", "status": "OBSERVED", "reason": "A pyramid with one direction is not what the engine computes."},
+    {"date": "2026-12-29", "field": "gates.equation_compatibility.validators[2].check", "old": "CASCADE_MAP defines which layers can influence which. If the merge implies a coupling that contradicts the cascade topology, it's incompatible.", "source": "earth-systems-physics CLAUDE.md:42-51 (layers -1 to 7), :76 (bidirectional) @558b51a1; earth-systems-physics cascade_engine.py:685 @b1a1a188 (CASCADE_MAP); layers -1 and 7 added @3d864a6 (2026-05-02); README.md:10 @6a46a755", "status": "DERIVED", "reason": "The map has grown since Rosetta's copy, so absence from it is not evidence."},
+    {"date": "2026-12-29", "field": "gates.conservation_law_preserved.validators[3].check", "old": "KNOWN_LOOPS (8 feedback systems) define which amplification cascades exist.", "source": "earth-systems-physics cascade_engine.py:799-899, :901-909 (gain below, at or above 1); Deoxygenation-Nutrient added @34ca6191 (2026-08-07)", "status": "OBSERVED", "reason": "Two more loops, and a gain rather than a kind."},
+    {"date": "2026-12-29", "field": "alignments[4].ESP", "old": "7 layers treat EM fields, atmosphere, oceans, and biosphere with the same conservation equations", "source": "earth-systems-physics CLAUDE.md:42-51 (layers -1 to 7), :76 (bidirectional) @558b51a1; earth-systems-physics cascade_engine.py:685 @b1a1a188 (CASCADE_MAP); layers -1 and 7 added @3d864a6 (2026-05-02); README.md:10 @6a46a755", "status": "OBSERVED", "reason": "Layer count is out of date."}
+  ]
 }

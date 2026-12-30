@@ -1,7 +1,7 @@
 {
   "extracted_from": "https://github.com/JinnZ2/Voice-Integrity-Module",
   "extracted_at": "2026-04-09T00:00:00Z",
-  "description": "Six voice modes from Voice-Integrity-Module. Each mode is a sensor orientation on the octahedral manifold.",
+  "description": "Six of the 22 voice modes now in Voice-Integrity-Module, as copied in April 2026. The rosetta_vertex and octahedral_state fields are Rosetta's own overlay, not the repo's: the protocol holds that tone mirrors function, not emotion. Do not read them as measured.",
 
   "modes": [
     {
@@ -89,5 +89,9 @@
     "rosetta_principle": "PRINCIPLE.P10",
     "principle_name": "Uncertainty",
     "encoding": "Silence maps to the null transition in octahedral Gray code — staying at current state rather than transitioning."
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Six voice modes from Voice-Integrity-Module. Each mode is a sensor orientation on the octahedral manifold.", "source": "Voice-Integrity-Module protocol.json:8,:17 @bfe4ab8d (tone mirrors function, not emotion), :35,:56 @3e830ba4 (2026-08-14; 22 modes, pause 0.8 s to 3.2 s)", "status": "OBSERVED", "reason": "The overlay is marked and left in place so nothing that points at it breaks."}
+  ]
 }

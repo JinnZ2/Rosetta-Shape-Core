@@ -2,14 +2,17 @@
   "id": "BRIDGE.CURRICULUM",
   "version": "1.0",
   "updated": "2026-04-09T00:00:00Z",
-  "description": "Integration bridge connecting The-Curriculum-of-Everything-Earth to Rosetta-Shape-Core. The curriculum IS a living ontology — cross-disciplinary modules map to shape families, nature teachers map to entity archetypes, age tiers map to growth states.",
+  "description": "Integration bridge connecting The-Curriculum-of-Everything-Earth to Rosetta-Shape-Core. The curriculum IS a living ontology — it says learning grows like a forest and thinks like a network, in spirals, webs and storms, not in silos. Links from modules to families are Rosetta's proposals and many-to-many.",
 
   "source": {
     "repo": "JinnZ2/The-Curriculum-of-Everything-Earth-",
     "paths": [
       "Framework/**/*.md",
       "Modules/**/*.md",
-      "Subject Adventures/**/*.md",
+      "PhysicsAdventures/**/*.md",
+      "Mathematical-Mysteries/**/*.md",
+      "GlobalMusicMath/**/*.md",
+      "LanguageTechnologies/**/*.md",
       "Teacher-dataset.md"
     ],
     "schema_version": "1.0"
@@ -31,7 +34,7 @@
       "from": "Subject Adventures (math, physics, music, language)",
       "to": "SHAPE.DODECA principles P01-P12",
       "type": "ALIGNS_WITH",
-      "notes": "Subject-specific curricula align with dodecahedral principles — symmetry (math), conservation (physics), resonance (music), transformation (language)."
+      "notes": "PROPOSED: principles such as symmetry, conservation, resonance and transformation run through all of these at once. One principle per subject would rebuild the silos the curriculum is written against."
     },
     {
       "from": "Framework (cognitive development theories)",
@@ -47,9 +50,9 @@
     },
     {
       "from": "Age tiers (3-5, 6-8, 9-12)",
-      "to": "Growth states (seed, sprout, branch)",
+      "to": "Growth, not stages (PROPOSED)",
       "type": "MORPHOLOGY",
-      "notes": "Age 3-5 = seed (narrative, sensory). Age 6-8 = sprout (hands-on discovery). Age 9-12 = branch (scientific methodology). Same growth model as bloom.py."
+      "notes": "The repo does give an approach per age (story and senses, hands-on, method and mathematics). It does not call them stages, and learners carry the earlier ways along. EXPLANATION GAP? Whether the age table is the owner's or the earlier assistant's tidy fill is not known."
     },
     {
       "from": "Bio-cognitive-tools-suite (interactive React app)",
@@ -86,5 +89,13 @@
     "extracted_from": "https://github.com/JinnZ2/The-Curriculum-of-Everything-Earth-",
     "license": "MIT",
     "consent": true
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "cross-disciplinary modules map to shape families, nature teachers map to entity archetypes, age tiers map to growth states.", "source": "The-Curriculum-of-Everything-Earth- README.md:13 @271eaa4a, :15 @a3ed84f3, :60-66 (age table); Modules/01_patterns_waves.md:11 @7129d471", "status": "OBSERVED", "reason": "The repo's own statement of its shape was missing here."},
+    {"date": "2026-12-29", "field": "source.paths", "old": "Subject Adventures/**/*.md", "source": "The-Curriculum-of-Everything-Earth- file tree @c0d09d5d", "status": "OBSERVED", "reason": "No folder of the old name exists."},
+    {"date": "2026-12-29", "field": "mappings[1].notes", "old": "Subject-specific curricula align with dodecahedral principles — symmetry (math), conservation (physics), resonance (music), transformation (language).", "source": "The-Curriculum-of-Everything-Earth- README.md:13 @271eaa4a, :15 @a3ed84f3, :60-66 (age table); Modules/01_patterns_waves.md:11 @7129d471", "status": "PROPOSED", "reason": "One-to-one table against the repo's stated aim."},
+    {"date": "2026-12-29", "field": "mappings[4].to", "old": "Growth states (seed, sprout, branch)", "source": "The-Curriculum-of-Everything-Earth- README.md:13 @271eaa4a, :15 @a3ed84f3, :60-66 (age table); Modules/01_patterns_waves.md:11 @7129d471", "status": "OBSERVED", "reason": "No seed, sprout or branch stages in the repo."},
+    {"date": "2026-12-29", "field": "mappings[4].notes", "old": "Age 3-5 = seed (narrative, sensory). Age 6-8 = sprout (hands-on discovery). Age 9-12 = branch (scientific methodology). Same growth model as bloom.py.", "source": "The-Curriculum-of-Everything-Earth- README.md:13 @271eaa4a, :15 @a3ed84f3, :60-66 (age table); Modules/01_patterns_waves.md:11 @7129d471", "status": "OBSERVED", "reason": "The ladder was Rosetta's; the age table is in the repo."}
+  ]
 }

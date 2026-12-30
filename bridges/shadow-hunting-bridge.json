@@ -2,21 +2,21 @@
   "id": "BRIDGE.SHADOW_HUNTING",
   "version": "1.0",
   "updated": "2026-03-28T00:00:00Z",
-  "description": "Integration bridge connecting Shadow-Hunting to Rosetta-Shape-Core. Shadows are the missing variables — what standard models dismiss as waste. The detection methods find phi-coupling in 'noise'. The boundary mapping finds where equations stop asking questions. Every shadow found becomes a new path in the exploration graph.",
+  "description": "Integration bridge connecting Shadow-Hunting to Rosetta-Shape-Core. A shadow is a place where a model stops asking questions. The detectors look for structure in what was left out and give a candidate, not a finding. The boundary mapping names where equations stop. Every candidate becomes a question to measure, against a null.",
 
   "source": {
     "repo": "JinnZ2/Shadow-Hunting",
-    "modules": ["shadow_data_mining.py", "coupling_framework.py", "bioelectric_protocol.py", "tools/explorer.py", "tools/powers_and_roots.py", "tools/chordal_dimensions.py"],
+    "modules": ["shadow_hunting/shadow_data_mining.py", "shadow_hunting/coupling_framework.py", "shadow_hunting/bioelectric_protocol.py", "shadow_hunting/tools/explorer.py", "shadow_hunting/tools/powers_and_roots.py", "shadow_hunting/tools/chordal_dimensions.py"],
     "schema_version": "1.0"
   },
 
   "shadow_to_exploration_map": {
-    "description": "Shadow-hunting detection methods map directly to Rosetta exploration paths. A shadow IS an undiscovered path.",
+    "description": "Shadow-hunting detection methods map directly to Rosetta exploration paths. A shadow is a candidate path. It becomes a path once it survives a null test (PROPOSED).",
     "mappings": [
       {
         "shadow_detector": "SHADOW.PHI_RATIO",
         "exploration_path_type": "family_affinity",
-        "description": "φ-ratios in entity data reveal family affinities nobody checked. If an entity's measurements contain φ-enrichment, it has geometric coupling to FAMILY.F09.",
+        "description": "φ-ratios in entity data reveal family affinities nobody checked. φ-enrichment in an entity's measurements is a reason to look for coupling to FAMILY.F09, not proof of it: other dynamics can produce φ-like ratios.",
         "rosetta_family": "FAMILY.F09",
         "shape": "SHAPE.DODECA",
         "note": "DODECA has pentagonal faces. Pentagon diagonal/side = φ. φ-detection → DODECA affinity."
@@ -32,14 +32,14 @@
       {
         "shadow_detector": "SHADOW.GEOMETRIC_COHERENCE",
         "exploration_path_type": "merge_validation",
-        "description": "Geometric coherence score determines whether a merge is real or noise. High coherence = merge confirmed. Low coherence = merge blocked. This IS the merge gate expressed as a measurement.",
+        "description": "The geometric coherence score says how organized the data is, on a continuous scale. It does not confirm or block a merge; it says how much there is to explain and where to measure next.",
         "rosetta_families": ["FAMILY.F03", "FAMILY.F09"],
         "note": "Shannon entropy in coherence detection IS the same entropy in seed physics complexity cost."
       },
       {
         "shadow_detector": "SHADOW.FIELD_COUPLING",
         "exploration_path_type": "bridge_connection",
-        "description": "Field coupling between entities creates bridge connections. Two systems that resonate at φ-ratios are coupled even if they look independent.",
+        "description": "Shared frequencies between two systems are a reason to ask whether they are coupled. Field coupling as a universal mechanism is hypothetical in the repo's own words.",
         "rosetta_families": ["FAMILY.F01", "FAMILY.F10"],
         "note": "Resonance + EM coupling. The bridge nobody built because they assumed the systems were separate."
       }
@@ -47,18 +47,21 @@
   },
 
   "boundary_to_attack_map": {
-    "description": "Equation boundary types map 1:1 to LOGOS attack types. Finding a boundary IS launching a missing_variable attack against the standard model.",
-    "mappings": [
-      {"boundary": "measurement_boundary", "logos_attack": "missing_variable",          "family": "FAMILY.F14", "description": "Instrument can't measure it → model ignores it"},
-      {"boundary": "scale_boundary",       "logos_attack": "scope_violation",            "family": "FAMILY.F09", "description": "Works at one scale, fails across scales"},
-      {"boundary": "discipline_boundary",  "logos_attack": "causal_break",              "family": "FAMILY.F12", "description": "One field stops, another starts, nobody owns the gap"},
-      {"boundary": "efficiency_boundary",  "logos_attack": "historical_counterexample",  "family": "FAMILY.F05", "description": "Model declares max efficiency, nature exceeds it"},
-      {"boundary": "noise_boundary",       "logos_attack": "data_quality",              "family": "FAMILY.F03", "description": "Structured data labeled as noise"}
-    ]
+    "description": "The repo asks seven boundary questions of any equation. Each opens a question; none is an answer. Which LOGOS attack fits depends on the claim, so no one-to-one table is given.",
+    "boundary_questions": [
+      {"boundary": "measurement", "asks": "What are we not measuring?", "rosetta_family": "FAMILY.F14"},
+      {"boundary": "system",      "asks": "Is it really isolated?", "rosetta_family": "FAMILY.F12"},
+      {"boundary": "temporal",    "asks": "Continuous or discrete time?"},
+      {"boundary": "spatial",     "asks": "Local or distributed?", "rosetta_family": "FAMILY.F09"},
+      {"boundary": "energetic",   "asks": "Single currency or multiple?", "rosetta_family": "FAMILY.F05"},
+      {"boundary": "quantum",     "asks": "Classical or quantum?"},
+      {"boundary": "information", "asks": "What information lives in the 'waste'?", "rosetta_family": "FAMILY.F03"}
+    ],
+    "rosetta_reading": "PROPOSED: the family beside a question is one that often helps ask it. Others can."
   },
 
   "coupling_to_seed_map": {
-    "description": "The GeometricCouplingSystem class IS the seed physics applied to natural systems.",
+    "description": "The GeometricCouplingSystem class resembles the seed model. Both compare an energy with a threshold. That is a likeness in the code, not evidence that nature uses one equation (PROPOSED).",
     "mappings": [
       {
         "coupling_concept": "Energy budget E",
@@ -70,13 +73,13 @@
         "coupling_concept": "EXPLORE mode",
         "seed_concept": "explore mode (energy ≥ branching threshold)",
         "sim_concept": "Agent in explore mode discovering new paths",
-        "connection": "Same state: high energy, seeking new patterns"
+        "connection": "Alike: more energy relative to the threshold, more searching"
       },
       {
         "coupling_concept": "EXPAND mode",
         "seed_concept": "expand mode (energy < branching threshold)",
         "sim_concept": "Agent in expand mode recovering energy",
-        "connection": "Same state: low energy, preserving structure"
+        "connection": "Alike: less energy relative to the threshold, more holding of structure"
       },
       {
         "coupling_concept": "field_coupling_efficiency()",
@@ -86,7 +89,7 @@
       {
         "coupling_concept": "get_branching_threshold()",
         "seed_concept": "E_branch = k × C(S)",
-        "connection": "Same equation. Same threshold. Same physics. Different system."
+        "connection": "Similar form in both programs. Whether any natural system follows it is untested."
       }
     ]
   },
@@ -96,35 +99,35 @@
     "systems": [
       {
         "system": "Brain energy shadow",
-        "shadow": "75% 'overhead' is unmeasured EM field computation",
+        "shadow": "Open question: do glial computation and EM field effects add more to cognition than is modeled? The ~75% 'overhead' is largely ion pumps (~50-60%) and housekeeping.",
         "rosetta_entities": ["ANIMAL.OCTOPUS", "ANIMAL.DOLPHIN"],
         "rosetta_families": ["FAMILY.F06", "FAMILY.F10", "FAMILY.F16"],
         "families_named": ["Cognition", "Particle/EM", "Consciousness"],
-        "shadow_type": "The shadow IS consciousness — the coupling between neurons that electrodes can't measure"
+        "shadow_type": "HYPOTHESIS: coupling between neurons that electrodes do not read. The repo calls field theories of consciousness unproven."
       },
       {
         "system": "Photosynthesis shadow",
-        "shadow": "Multi-scale FRET coupling at φ-ratios gives 82-100% real efficiency",
+        "shadow": "Open question: does resonance energy transfer beyond ~10 nm act in intact leaves? The code's 82% is a speculative upper bound, not a measured value.",
         "rosetta_entities": ["PLANT.BAMBOO", "PLANT.LICHEN"],
         "rosetta_families": ["FAMILY.F04", "FAMILY.F01", "FAMILY.F09"],
         "families_named": ["Life", "Resonance", "Geometry"],
-        "shadow_type": "The shadow IS resonant coupling across scales — molecular to canopy"
+        "shadow_type": "HYPOTHESIS: resonant coupling across scales. Measured at molecular scale only."
       },
       {
         "system": "Hurricane intensification",
-        "shadow": "Rain band spacing at φ-ratios predicts strengthening",
+        "shadow": "Open question: does a geometric coherence measure add anything to existing models? The 16-storm analysis still needs a larger sample and a null test.",
         "rosetta_entities": ["FIELD.LIGHTNING", "FIELD.TORNADO"],
         "rosetta_families": ["FAMILY.F17", "FAMILY.F05", "FAMILY.F09"],
         "families_named": ["Turbulence", "Energy-Thermo", "Geometry"],
-        "shadow_type": "The shadow IS geometric self-organization in apparent chaos"
+        "shadow_type": "HYPOTHESIS: φ-like spacing, if present, could come from the fluid dynamics itself."
       },
       {
         "system": "Planaria regeneration",
-        "shadow": "Bioelectric field coupling at φ-coherence drives pattern formation",
+        "shadow": "Published: voltage patterns influence development and correlate with position. Not shown: any φ-coherence in them.",
         "rosetta_entities": ["MICROBE.MYCELIUM", "ANIMAL.STARFISH"],
         "rosetta_families": ["FAMILY.F04", "FAMILY.F10"],
         "families_named": ["Life", "Particle/EM"],
-        "shadow_type": "The shadow IS bioelectric morphogenesis — voltage patterns as geometric templates"
+        "shadow_type": "Voltage patterns taking part in form; the blueprint reading is speculative in the repo's own words."
       }
     ]
   },
@@ -134,10 +137,10 @@
     "pipeline": [
       "1. Standard model makes a CLAIM about efficiency",
       "2. Shadow-hunter runs detectors on the 'waste'",
-      "3. If φ-enrichment is statistically significant → ATTACK (missing_variable)",
+      "3. If the pattern survives a null test on a larger sample → raise it as a missing_variable question",
       "4. REFINE the efficiency model to include the coupling",
       "5. ORACLE verifies with empirical measurement",
-      "6. Trust flows to whoever predicted the shadow correctly"
+      "6. The prediction's error goes into the record of whoever made it"
     ]
   },
 
@@ -151,7 +154,7 @@
       {
         "shadow_concept": "mode_switching (EXPLORE/EXPAND)",
         "rosetta_bridge": "bridges/seed-physics-bridge.json",
-        "connection": "Identical dual-mode growth. Same threshold equation. Same physics."
+        "connection": "Similar threshold form in both programs. A likeness to test, not one physics (PROPOSED)."
       },
       {
         "shadow_concept": "boundary_mapping",
@@ -161,7 +164,7 @@
       {
         "shadow_concept": "field_coupling_efficiency",
         "rosetta_bridge": "bridges/taf-wiring-bridge.json",
-        "connection": "TAF.AXIOM.1 (conservation) — the 'wasted' energy isn't wasted, it's coupled. Conservation holds when you measure everything."
+        "connection": "TAF.AXIOM.1 (conservation): the energy a model calls waste went somewhere. Where, and whether it does work there, is what to measure."
       },
       {
         "shadow_concept": "bioelectric_protocol",
@@ -174,5 +177,31 @@
         "connection": "Enrichment calculations use the same statistical rigor as physics guard validation. Pattern claims must survive null hypothesis testing."
       }
     ]
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Shadows are the missing variables — what standard models dismiss as waste. The detection methods find phi-coupling in 'noise'. The boundary mapping finds where equations stop asking questions. Every shadow found becomes a new path in the exploration graph.", "source": "Shadow-Hunting README.md:192-196 @f528db07 (2026-04-09)", "status": "OBSERVED", "reason": "The repo now marks these as hypotheses and open questions."},
+    {"date": "2026-12-29", "field": "source.modules", "old": "\"modules\": [\"shadow_data_mining.py\", \"coupling_framework.py\", \"bioelectric_protocol.py\", \"tools/explorer.py\", \"tools/powers_and_roots.py\", \"tools/chordal_dimensions.py\"]", "source": "Shadow-Hunting file tree @d9f0510d", "status": "OBSERVED", "reason": "The modules moved into the package folder."},
+    {"date": "2026-12-29", "field": "shadow_to_exploration_map.description", "old": "A shadow IS an undiscovered path.", "source": "Shadow-Hunting README.md:151", "status": "PROPOSED", "reason": "Same step from guess to finding."},
+    {"date": "2026-12-29", "field": "shadow_to_exploration_map.mappings[0].description", "old": "If an entity's measurements contain φ-enrichment, it has geometric coupling to FAMILY.F09.", "source": "Shadow-Hunting README.md:151 @f528db07", "status": "OBSERVED", "reason": "The repo says such ratios could come from the dynamics themselves."},
+    {"date": "2026-12-29", "field": "shadow_to_exploration_map.mappings[2].description", "old": "Geometric coherence score determines whether a merge is real or noise. High coherence = merge confirmed. Low coherence = merge blocked. This IS the merge gate expressed as a measurement.", "source": "Shadow-Hunting README.md:153 (open question: does the metric add predictive value?)", "status": "OBSERVED", "reason": "A score was turned into a yes or no."},
+    {"date": "2026-12-29", "field": "shadow_to_exploration_map.mappings[3].description", "old": "Field coupling between entities creates bridge connections. Two systems that resonate at φ-ratios are coupled even if they look independent.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "OBSERVED", "reason": "Hypothesis stated as fact."},
+    {"date": "2026-12-29", "field": "boundary_to_attack_map", "old": "Equation boundary types map 1:1 to LOGOS attack types: measurement=missing_variable (F14), scale=scope_violation (F09), discipline=causal_break (F12), efficiency=historical_counterexample (F05, 'Model declares max efficiency, nature exceeds it'), noise=data_quality (F03).", "source": "Shadow-Hunting README.md:312-318 @c4bd4205 (2025-11-27)", "status": "OBSERVED", "reason": "Five boundary types with one attack each were Rosetta's; the repo asks seven open questions."},
+    {"date": "2026-12-29", "field": "coupling_to_seed_map.description", "old": "The GeometricCouplingSystem class IS the seed physics applied to natural systems.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "Likeness stated as identity."},
+    {"date": "2026-12-29", "field": "coupling_to_seed_map.mappings[1].connection", "old": "Same state: high energy, seeking new patterns", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "See mode note in the seed bridge."},
+    {"date": "2026-12-29", "field": "coupling_to_seed_map.mappings[2].connection", "old": "Same state: low energy, preserving structure", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "See mode note in the seed bridge."},
+    {"date": "2026-12-29", "field": "coupling_to_seed_map.mappings[4].connection", "old": "Same equation. Same threshold. Same physics. Different system.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "Likeness stated as identity."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[0].shadow", "old": "75% 'overhead' is unmeasured EM field computation", "source": "Shadow-Hunting README.md:129-131 @20f423f5", "status": "OBSERVED", "reason": "The repo corrected this claim."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[0].shadow_type", "old": "The shadow IS consciousness — the coupling between neurons that electrodes can't measure", "source": "Shadow-Hunting README.md:129 @20f423f5", "status": "OBSERVED", "reason": "Hypothesis stated as fact."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[1].shadow", "old": "Multi-scale FRET coupling at φ-ratios gives 82-100% real efficiency", "source": "Shadow-Hunting README.md:106 @f528db07 (2026-04-09)", "status": "OBSERVED", "reason": "The repo corrected this claim after Rosetta's copy."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[1].shadow_type", "old": "The shadow IS resonant coupling across scales — molecular to canopy", "source": "Shadow-Hunting README.md:106", "status": "OBSERVED", "reason": "Hypothesis stated as fact."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[2].shadow", "old": "Rain band spacing at φ-ratios predicts strengthening", "source": "Shadow-Hunting README.md:151-153 @f528db07", "status": "OBSERVED", "reason": "The repo corrected this claim after Rosetta's copy."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[2].shadow_type", "old": "The shadow IS geometric self-organization in apparent chaos", "source": "Shadow-Hunting README.md:151", "status": "OBSERVED", "reason": "Hypothesis stated as fact."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[3].shadow", "old": "Bioelectric field coupling at φ-coherence drives pattern formation", "source": "Shadow-Hunting README.md:174 @20f423f5", "status": "OBSERVED", "reason": "The measured part and the guess were joined."},
+    {"date": "2026-12-29", "field": "natural_systems_to_entities.systems[3].shadow_type", "old": "The shadow IS bioelectric morphogenesis — voltage patterns as geometric templates", "source": "Shadow-Hunting README.md:174 @20f423f5", "status": "OBSERVED", "reason": "The measured part and the guess were joined."},
+    {"date": "2026-12-29", "field": "shadow_as_hsp_advantage.pipeline[2]", "old": "3. If φ-enrichment is statistically significant → ATTACK (missing_variable)", "source": "Shadow-Hunting README.md:151", "status": "OBSERVED", "reason": "Significance alone was treated as proof."},
+    {"date": "2026-12-29", "field": "shadow_as_hsp_advantage.pipeline[5]", "old": "6. Trust flows to whoever predicted the shadow correctly", "source": "AI-arena arena/admission.py:7 @d864bf80", "status": "DERIVED", "reason": "Follows the arena correction."},
+    {"date": "2026-12-29", "field": "cross_bridge_connections.connections[1].connection", "old": "Identical dual-mode growth. Same threshold equation. Same physics.", "source": "Shadow-Hunting shadow_hunting/coupling_framework.py:23 @20f423f5", "status": "PROPOSED", "reason": "Likeness stated as identity."},
+    {"date": "2026-12-29", "field": "cross_bridge_connections.connections[3].connection", "old": "TAF.AXIOM.1 (conservation) — the 'wasted' energy isn't wasted, it's coupled. Conservation holds when you measure everything.", "source": "Shadow-Hunting README.md:193-196", "status": "OBSERVED", "reason": "Conservation says the energy is accounted for, not that it is useful."}
+  ]
 }

@@ -188,7 +188,7 @@
     },
     "octahedral_states": {
       "type": "object",
-      "description": "Octahedral encoding metadata. Maps shape vertices to 3-bit states with eigenvalue triples and φ-coherence scores.",
+      "description": "Octahedral encoding metadata. Maps the octahedron's 8 faces to 3-bit states with eigenvalue triples and φ-coherence scores.",
       "properties": {
         "total_states": {
           "type": "integer"

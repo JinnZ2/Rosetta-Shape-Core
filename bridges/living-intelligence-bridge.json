@@ -2,14 +2,15 @@
   "id": "BRIDGE.LIVING_INTELLIGENCE",
   "version": "1.0",
   "updated": "2026-03-27T00:00:00Z",
-  "description": "Integration bridge connecting the Living Intelligence Database (LID) to Rosetta-Shape-Core. Maps 67 intelligence nodes across 6 kinds to Rosetta's namespace system, equation families, Platonic shapes, and sensing architecture. LID treats all entities — animals, plants, crystals, plasma, energy fields, geometric shapes — as intelligences with measurable patterns. This bridge makes those patterns addressable by Rosetta's validators and rule engine.",
+  "description": "Integration bridge connecting the Living Intelligence Database (LID) to Rosetta-Shape-Core. Maps part of LID to Rosetta's namespace system, equation families, shapes and sensing architecture: the 67 entries and 6 kinds copied in March 2026. LID now holds 183, with geology, temporal, social, relational and AI entries beside animals, plants, crystals, plasma, energy and shapes, and says of itself that everything is relational: no intelligence exists in isolation. This bridge makes those patterns addressable by Rosetta's validators and rule engine.",
 
   "source": {
     "repo": "JinnZ2/Living-Intelligence-Database",
     "schema": "intelligence.schema.json",
     "schema_version": "JSON Schema 2020-12",
     "entity_count": 67,
-    "rule_count": 43
+    "rule_count": 43,
+    "counts_are": "what Rosetta copied in March 2026; the repo held 183 entities and 85 rules on 2026-12-29"
   },
 
   "kind_to_namespace_map": {
@@ -131,7 +132,7 @@
   },
 
   "emergent_intelligence_to_shape_map": {
-    "description": "The 43 expander rules produce emergent intelligences. These emergent forms have natural Platonic shape affinities based on their constituent families.",
+    "description": "Expander rules read combinations of entities as something new (43 copied here, 85 in the repo). Sorting each under one solid is Rosetta's own proposal: a form can lean on several shapes at once, and with which partners it couples decides more than the solid does.",
     "shape_affinity_summary": {
       "SHAPE.ICOSA": {
         "count": 8,
@@ -175,5 +176,11 @@
       "rosetta_link": "2π — full cycle constant for all oscillatory phenomena",
       "physics_guard_link": "Cyclical pattern validation in physics_grounded_protection.py"
     }
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Maps 67 intelligence nodes across 6 kinds to Rosetta's namespace system, equation families, Platonic shapes, and sensing architecture. LID treats all entities — animals, plants, crystals, plasma, energy fields, geometric shapes — as intelligences with measurable patterns.", "source": "Living-Intelligence-Database ontology_index.json @53c65be3 (183 entities), rules/expander_rules.json (85 rules); Living-Intelligence-Database README.md:125 @7b5bb23f", "status": "OBSERVED", "reason": "Counts and kinds are out of date, and the relational rule was missing."},
+    {"date": "2026-12-29", "field": "source.counts_are", "old": "(absent)", "source": "Living-Intelligence-Database ontology_index.json @53c65be3 (183 entities), rules/expander_rules.json (85 rules)", "status": "OBSERVED", "reason": "The counts read as current."},
+    {"date": "2026-12-29", "field": "emergent_intelligence_to_shape_map.description", "old": "The 43 expander rules produce emergent intelligences. These emergent forms have natural Platonic shape affinities based on their constituent families.", "source": "Living-Intelligence-Database ontology_index.json @53c65be3 (183 entities), rules/expander_rules.json (85 rules); docs/loop_topology_findings.md:38 @4f6db47f; docs/coordination_layer.md:63 @5e96bca8", "status": "PROPOSED", "reason": "One solid per form flattens a relational record."}
+  ]
 }

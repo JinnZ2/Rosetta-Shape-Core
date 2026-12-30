@@ -2,10 +2,10 @@
   "schema": "seed-physics/exploration@1.0",
   "extracted_from": "JinnZ2/Seed-physics",
   "extraction_date": "2026-03-27",
-  "description": "Adaptive seed growth model. Uses Shannon entropy as complexity cost to switch between explore (branching) and expand (preserving) modes. The branches of the tree.",
+  "description": "Adaptive seed growth model. Uses Shannon entropy as complexity cost, so growth, decay and sharpness shift continuously with the seed's own structure. The last step of the code picks explore or expand by a threshold. The branches of the tree.",
 
   "dual_mode_growth": {
-    "description": "Every growth step evaluates complexity cost. High energy relative to cost → explore (branch out). Low energy → expand (preserve structure).",
+    "description": "Every growth step evaluates complexity cost. High energy relative to cost leans toward branching, low energy toward holding. EXPLANATION GAP? The code ends in a two-way test; the parts feeding it do not.",
     "modes": {
       "expand": {
         "description": "Deterministic proportional scaling. Preserves existing structure exactly.",
@@ -45,7 +45,7 @@
     "formula": "E_branch = k × C(S)",
     "description": "The energy required to branch (explore) scales with complexity. More complex seeds need more energy to explore further.",
     "variables": {
-      "k": "Branching constant (tunable parameter)",
+      "k": "Branching constant, 0.5 by default in Seed-physics. Rosetta's own engine uses 1.5, so the two do not branch at the same energy.",
       "C_S": "Current complexity cost",
       "E_branch": "Energy threshold for exploration mode"
     },
@@ -54,17 +54,17 @@
 
   "adaptive_parameters": {
     "dynamic_sigma": {
-      "description": "Sharpness of growth adapts to local conditions. High sigma = focused growth. Low sigma = diffuse exploration.",
+      "description": "sigma = 0.1 + 0.7 × exp(-2 × |field|). Strong field, small sigma, sharp branching; weak field, wide sigma, diffuse growth.",
       "rosetta_analog": "Sensor sensitivity — sharp sensors (FAMILY.F14) vs broad awareness (FAMILY.F12)"
     },
     "saturation": {
-      "description": "Prevents any single vertex from dominating. Caps amplitude at saturation threshold.",
-      "formula": "S_i = min(S_i, S_sat)",
+      "description": "Eases any single direction that starts to dominate, smoothly, with no cap value.",
+      "formula": "S_i = tanh(κ × field_i), κ = 5.0 by default",
       "rosetta_analog": "Conservation law — no single family can monopolize an entity's identity"
     },
     "resonance": {
       "description": "Past shells influence current growth. Memory of structure.",
-      "formula": "S_i(r) += α × S_i(r-1)",
+      "formula": "resonance_n = Σ over all inner shells i of α × (S_i/|S_i| - 1/6) × exp(-β × (n - i)), α = 0.05, β = 0.25",
       "rosetta_analog": "FAMILY.F01 (Resonance) — past patterns shape present growth"
     },
     "pruning": {
@@ -78,5 +78,15 @@
     "energy": "Total amplitude sum — measures capacity",
     "complexity": "H_max - H(S) — measures structural cost",
     "symmetry": "Variance of amplitudes — low variance = high symmetry"
-  }
+  },
+
+  "local_corrections": [
+    {"date": "2026-12-29", "field": "description", "old": "Uses Shannon entropy as complexity cost to switch between explore (branching) and expand (preserving) modes.", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Continuous parts were left out."},
+    {"date": "2026-12-29", "field": "dual_mode_growth.description", "old": "High energy relative to cost → explore (branch out). Low energy → expand (preserve structure).", "source": "Seed-physics seed_exploration.py:88 (sigma), :103 (epsilon), :125 (resonance), :149 (saturation) @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Two-way step marked, not hidden."},
+    {"date": "2026-12-29", "field": "branching_threshold.variables.k", "old": "Branching constant (tunable parameter)", "source": "Seed-physics seed_exploration.py:72 @0200803e (2025-11-20); src/rosetta_shape_core/_seed.py:37", "status": "OBSERVED", "reason": "The two values were never compared."},
+    {"date": "2026-12-29", "field": "adaptive_parameters.dynamic_sigma.description", "old": "Sharpness of growth adapts to local conditions. High sigma = focused growth. Low sigma = diffuse exploration.", "source": "Seed-physics seed_exploration.py:88-100 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Rosetta had it the wrong way round."},
+    {"date": "2026-12-29", "field": "adaptive_parameters.saturation.description", "old": "Prevents any single vertex from dominating. Caps amplitude at saturation threshold.", "source": "Seed-physics seed_exploration.py:149-160 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "There is no cap in the repo."},
+    {"date": "2026-12-29", "field": "adaptive_parameters.saturation.formula", "old": "S_i = min(S_i, S_sat)", "source": "Seed-physics seed_exploration.py:149-160 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "The formula in Rosetta is not the one in the repo. Rosetta's own _seed.py does cap at 0.45; that is Rosetta's choice."},
+    {"date": "2026-12-29", "field": "adaptive_parameters.resonance.formula", "old": "S_i(r) += α × S_i(r-1)", "source": "Seed-physics seed_exploration.py:125-146 @0200803e (2025-11-20)", "status": "OBSERVED", "reason": "Memory reaches every inner shell and fades; it is not one step back."}
+  ]
 }
