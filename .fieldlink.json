@@ -198,7 +198,7 @@
       },
       {
         "name": "biomachine-ecology",
-        "repo": "https://github.com/JinnZ2/Biomachine-Ecology",
+        "repo": "https://github.com/JinnZ2/biomachine_ecology",
         "ref": "main",
         "direction": "bidirectional",
         "paths": [
