@@ -1,6 +1,6 @@
 # The 8-state code as a state sensor
 
-Date: 2026-12-29. Status: PROPOSED, no outside review yet. CC0, JinnZ2.
+Date: 2026-12-29. Status: PROPOSED. One outside look so far, by GPT, at parts of sections 1 to 6; the emotion anchor and the scope cards have had none. CC0, JinnZ2.
 Marks: OBSERVED (read from a file or a run), DERIVED (follows from those), PROPOSED (new here), VOID (nothing recorded; left empty on purpose).
 Commits read: this repo 8306c18; the others are in section 7.
 
