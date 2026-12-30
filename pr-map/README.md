@@ -1,6 +1,6 @@
 # Rosetta-Shape-Core: what holds up the open pull requests
 
-Read 2026-12-28 23:10 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-30 00:15 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -14,18 +14,25 @@ Then reread any line marked `RECHECK` or `VOID`, change it in `holds.jsonl`, not
 All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-map/ALL.md).
 
 ```text
-2 OPEN
+6 OPEN
 
 WAITING ON, HERE OR UP THE CHAIN
-REVIEW    ████████████   2
+REVIEW    ████████████   6
 
-OPEN GAPS ██████         1
+OPEN GAPS ██             1
           named in their own text, counted apart
 ```
 
 ## The narrow points
 
 ```text
+  3 ◄─ 61
+    │  REVIEW: an outside look, then the
+    │    owner's yes
+    │  from: GPT
+    │  order: WO-ROSETTAFIX1
+    └─ 62 63
+
   2 ◄─ 55
     │  REVIEW: a look by a named family, not
     │    Claude
@@ -52,3 +59,9 @@ Knowledge holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/mai
 | [50](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/50) | pilot and test kits | 55 | PR: closes once its newer copy merges |  | conflict, checks green | OBSERVED, owner answers 2026-12-28 |
 | [55](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/55) | pilot and test kits, newer copy | · | REVIEW: a look by a named family, not Claude (WO-LOOKS1228) | Kimi, Grok and Gemini | checks green | OBSERVED, OWED.md |
 | then |  | · | GAP: 16 named studies against their sources; five packets wait for that (WO-GAPS1228 G7, G6) | GPT |  | OBSERVED, bus order |
+| [60](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/60) | the repo read as a shape | · | REVIEW: an outside look, then the owner's yes (WO-SHAPEREAD1) | Gemini | checks green | OBSERVED, OWED.md |
+| [61](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/61) | 8-state code and its purpose page | · | REVIEW: an outside look, then the owner's yes (WO-ROSETTAFIX1) | GPT | checks green | OBSERVED, OWED.md |
+| [62](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/62) | descriptions of eleven linked repos | 61 | PR: stacked on that one |  | checks green | OBSERVED, its own text |
+| then |  | · | REVIEW: an outside look, then the owner's yes (WO-ROSETTALINK1) | Grok |  | OBSERVED, OWED.md |
+| [63](https://github.com/JinnZ2/Rosetta-Shape-Core/pull/63) | the core as a graph file | 61 | PR: stacked on that one |  | checks green | OBSERVED, its own text |
+| then |  | · | REVIEW: an outside look, then the owner's yes (WO-ROSETTAGRAPH1) | DeepSeek |  | OBSERVED, OWED.md |
