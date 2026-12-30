@@ -6,9 +6,12 @@ Symbolic ontology + rules engine. Shapes, organisms, machines, and phenomena are
 
 **Core thesis:** Physics is the guardrail, curiosity is the engine. Conservation laws don't bend — everything within them is reachable.
 
+**The core is a graph** (2026-12-29): `core/rosetta.graph.json`. Nodes and typed links, all at once, each link with its condition, zone and source line. Nothing in it is ranked, and no link means an order unless its condition says so. Start there, walk it with `core_graph.py`, and read `core/README.md` before adding a line. What the linked repos do now is in it too, beside what the bridge files here still say.
+
 ## Quick Orientation
 
 ```
+core/             The core as one web: rosetta.graph.json, how to read it, how it was first filled
 schema/           JSON Schema 2020-12 (core, shape, bridge, rule, seed, ai_index, adaptive_run)
 ontology/         Vocabulary, entities, capabilities, family map, principles
 rules/            Expansion rules as JSONL (expand.jsonl)
@@ -16,6 +19,7 @@ shapes/           Platonic solids + emergent forms (6 shapes)
 bridges/          Cross-domain bridge definitions (16 bridges)
 atlas/remote/     Staged data from sibling repos (fieldlink mounts)
 src/rosetta_shape_core/
+  core_graph.py   Reader for core/rosetta.graph.json: check it, or print any walk through it
   rosetta.py      T1 the operator: cross-domain constraint-solution transfer
   families.py     T2 the physics base (9 families, each one physical term)
   entry.py        T3 entry schema: source → configuration → forcing → move → scope
@@ -31,6 +35,10 @@ src/rosetta_shape_core/
   provenance.py   Where this repo's own records came from (AUTHOR/SPEC/MODEL/PUBLIC)
   gap_scan.py     3rd axis (cross-INSTANCE): 4 gap shape classes over an explanatory frame
   bloom.py        Entry point: seed → sprout → branch exploration depths
+  state_sensor.py The 8-state code as a reader: emotion readings in, cube corner out (docs/STATE_SENSOR.md)
+  symbols.py      Equations as symbols that depend on their environment; snapshots refuse other conditions
+  relation_shape.py  The shape a set of relations makes: any number of corners, counted afterwards
+  shape_cards.py  Scope cards: where each shape holds, breaks, and what beats it (shapes/cards/SCOPE_CARD.md)
   explore.py      Discovery engine (5 path types, seed physics, shadow hunting)
   expand.py       Rule engine (priority-sorted, guard-gated)
   sim.py          Multi-agent ecosystem simulation
@@ -44,7 +52,7 @@ src/rosetta_shape_core/
   first_principles_audit.py  Deep axiom verification
 data/rosetta/     Entries (6 hand-written + 225 imported), observations, transfers,
                   gate log, closed gap_scan instances
-tests/            850 tests (pytest)
+tests/            930+ tests (pytest)
 ```
 
 ## Essential Commands
@@ -53,6 +61,7 @@ tests/            850 tests (pytest)
 pip install -e ".[dev]"              # Install with dev tools
 python -m pytest tests/              # Run all tests
 python examples/validate_ontology.py # Validate schemas + refs → "Ontology OK"
+python -m rosetta_shape_core.core_graph --check  # Every link typed, conditioned, sourced
 python -m rosetta_shape_core.self_audit  # 8 structural checks → "CLEAN"
 
 python -m rosetta_shape_core.bloom          # System overview
@@ -122,6 +131,8 @@ Dot-namespaced: `NAMESPACE.NAME` (uppercase). Example: `ANIMAL.BEE`, `SHAPE.OCTA
 
 ### Shapes (5 Platonic + 1 emergent)
 
+The counts below are worked examples, not limits. The shape comes out of the relations an environment needs, so the number of corners is free: `docs/STATE_SENSOR.md` section 1. Don't drop or squeeze a relation to fit a solid.
+
 | Shape | Faces | Families | Role |
 |-------|-------|----------|------|
 | SHAPE.TETRA | 4 | fire, stability | Foundation, activation energy |
@@ -132,7 +143,7 @@ Dot-namespaced: `NAMESPACE.NAME` (uppercase). Example: `ANIMAL.BEE`, `SHAPE.OCTA
 | SHAPE.RELIEF | — | emergent | FELT field recognition |
 
 ### Octahedral Encoding (SHAPE.OCTA)
-8 vertices → 3 bits per state. Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and Gray code for single-bit transitions. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`.
+8 faces → 3 bits per state (the octahedron has 6 vertices; its 8 faces are the 8 corners of the dual cube). Each state has eigenvalue triple, φ-coherence score (0.70–0.97), and three one-bit neighbours. Ground state = 000 (φ-coherence 0.97). Stability order: [0, 3, 5, 6, 7, 2, 1, 4]. Full encoding: `atlas/remote/geo-binary-bridge/octahedral_state_encoding.json`. The emotion anchor is a ladder: spin is only the first marker, advance to the gradient (level and rate) when able. What the code is for, what is settled and what is open: `docs/STATE_SENSOR.md`; reader: `python -m rosetta_shape_core.state_sensor`.
 
 ### Relationships
 IS_A, USES, ALIGNS_WITH, OPERATES_IN, STRUCTURE, SENSES_IN_FIELD, MORPHOLOGY, DERIVES, EMERGES_AS, CAPABILITIZED_BY
@@ -243,6 +254,10 @@ them is licensing on the shape rather than on the readout.
 
 ## Do Not
 
+- Read an equation as a fixed value. It is a symbol for a relation that depends on its
+  environment; name that environment, and store a number only with the conditions it was
+  taken in (`docs/STATE_SENSOR.md` §3)
+- Force a symbol into a family or principle. UNPLACED is a valid place
 - Break JSON Schema 2020-12 compatibility
 - Add entities with duplicate IDs
 - Create dangling `links[*].to` references

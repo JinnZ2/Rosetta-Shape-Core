@@ -6,6 +6,14 @@
 
 Rosetta-Shape-Core
 
+**The core of this repo is a graph: [`core/rosetta.graph.json`](core/rosetta.graph.json).** Every piece is a node.
+Every link says what kind it is (ties to, complicates, creates and three more) and carries its condition, where it
+holds or breaks, and the line it came from. It all holds at once. A sequence is one walk through it, and you pick the
+walk: [`core/README.md`](core/README.md).
+
+Note 2026-12-29: this page below is the earlier way in, kept as written. How the core was told before that is in
+[`archive/2026-12-29_prose-core/`](archive/2026-12-29_prose-core/README.md).
+
 ## 🧭 Rosetta Shape Core — Ecosystem Compass
 
 This repo is the **navigation hub** for a family of symbolic projects:
@@ -171,6 +179,7 @@ Homepage = "https://github.com/JinnZ2/Rosetta-Shape-Core"
 - **Atlas (staged)** → after running `./fieldlink-pull.sh`, see [`.fieldlink/merge_stage`](.fieldlink/merge_stage)
 - **Protocols** → [`/protocols`](protocols)
 - **Rosetta operator (T1–T5)** → [`docs/rosetta-operator.md`](docs/rosetta-operator.md) (cross-domain constraint-solution transfer; schemas: `schema/rosetta_entry.schema.json`, `schema/gate_log.schema.json`)
+- **State sensor** → [`docs/STATE_SENSOR.md`](docs/STATE_SENSOR.md) (what the 8-state code is for, read across the linked repos; settled and open parts)
 - **Shape reads (implementation)** → [`docs/shape-reads.md`](docs/shape-reads.md)
 - **Membership probe** → [`docs/membership-probe.md`](docs/membership-probe.md) — a runnable test of whether a responder judges category membership by geometry or by constraint set
 - **Tier separation** → [`docs/tier-separation.md`](docs/tier-separation.md) (domains of the world f01–f20 vs ways of knowing a01…; schema: `schema/access.schema.json`)

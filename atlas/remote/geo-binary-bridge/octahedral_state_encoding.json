@@ -26,12 +26,17 @@
       "label": "+x",
       "cartesian": [
         1.0,
+        1.0,
+        1.0
+      ],
+      "axis_direction": [
+        1.0,
         0.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 1.5707963,
-        "phi_rad": 0.0
+        "theta_rad": 0.9553166,
+        "phi_rad": 0.7853982
       },
       "mandala_angle_deg": 0,
       "eigenvalues": [
@@ -53,13 +58,18 @@
       "gray_code": "001",
       "label": "-x",
       "cartesian": [
+        1.0,
+        -1.0,
+        1.0
+      ],
+      "axis_direction": [
         -1.0,
         0.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 1.5707963,
-        "phi_rad": 3.1415927
+        "theta_rad": 0.9553166,
+        "phi_rad": 5.4977871
       },
       "mandala_angle_deg": 180,
       "eigenvalues": [
@@ -81,13 +91,18 @@
       "gray_code": "011",
       "label": "+y",
       "cartesian": [
+        -1.0,
+        1.0,
+        1.0
+      ],
+      "axis_direction": [
         0.0,
         1.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 1.5707963,
-        "phi_rad": 1.5707963
+        "theta_rad": 0.9553166,
+        "phi_rad": 2.3561945
       },
       "mandala_angle_deg": 90,
       "eigenvalues": [
@@ -109,13 +124,18 @@
       "gray_code": "010",
       "label": "-y",
       "cartesian": [
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "axis_direction": [
         0.0,
         -1.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 1.5707963,
-        "phi_rad": 4.712389
+        "theta_rad": 0.9553166,
+        "phi_rad": 3.9269908
       },
       "mandala_angle_deg": 270,
       "eigenvalues": [
@@ -137,13 +157,18 @@
       "gray_code": "110",
       "label": "+z",
       "cartesian": [
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "axis_direction": [
         0.0,
         0.0,
         1.0
       ],
       "spherical": {
-        "theta_rad": 0.0,
-        "phi_rad": 0.0
+        "theta_rad": 2.186276,
+        "phi_rad": 0.7853982
       },
       "mandala_angle_deg": 45,
       "eigenvalues": [
@@ -165,13 +190,18 @@
       "gray_code": "111",
       "label": "-z",
       "cartesian": [
+        1.0,
+        -1.0,
+        -1.0
+      ],
+      "axis_direction": [
         0.0,
         0.0,
         -1.0
       ],
       "spherical": {
-        "theta_rad": 3.1415927,
-        "phi_rad": 0.0
+        "theta_rad": 2.186276,
+        "phi_rad": 5.4977871
       },
       "mandala_angle_deg": 225,
       "eigenvalues": [
@@ -193,13 +223,18 @@
       "gray_code": "101",
       "label": "diagonal-a",
       "cartesian": [
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      "axis_direction": [
         1.0,
         1.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 0.7853982,
-        "phi_rad": 0.7853982
+        "theta_rad": 2.186276,
+        "phi_rad": 2.3561945
       },
       "mandala_angle_deg": 135,
       "eigenvalues": [
@@ -223,10 +258,15 @@
       "cartesian": [
         -1.0,
         -1.0,
+        -1.0
+      ],
+      "axis_direction": [
+        -1.0,
+        -1.0,
         0.0
       ],
       "spherical": {
-        "theta_rad": 2.3561945,
+        "theta_rad": 2.186276,
         "phi_rad": 3.9269908
       },
       "mandala_angle_deg": 315,
@@ -241,56 +281,48 @@
       "glyph_id": "octahedron.diag-b",
       "rosetta_face": 7,
       "phi_coherence": 0.72,
-      "notes": "Anti-diagonal — opposite to state 6."
+      "notes": "Anti-diagonal in the axis table, where it is opposite to state 6. On the cube its opposite is state 0."
     }
   ],
   "transitions": {
-    "description": "Allowed single-step transitions (12 edges of O_h octahedron). Single Gray-code bit flip.",
+    "description": "Allowed single-step transitions: the 12 edges of the cube whose 8 corners are the 8 octahedron faces. Each step flips one bit of vertex_bits.",
     "adjacency": {
       "0": [
+        1,
         2,
-        3,
-        4,
-        5
+        4
       ],
       "1": [
-        2,
+        0,
         3,
-        4,
         5
       ],
       "2": [
         0,
-        1,
-        4,
-        5
+        3,
+        6
       ],
       "3": [
-        0,
         1,
-        4,
-        5
+        2,
+        7
       ],
       "4": [
         0,
-        1,
-        2,
-        3
+        5,
+        6
       ],
       "5": [
-        0,
         1,
-        2,
-        3
+        4,
+        7
       ],
       "6": [
-        0,
         2,
         4,
         7
       ],
       "7": [
-        1,
         3,
         5,
         6
@@ -299,7 +331,7 @@
     "coupling_formula": "J * sin(|s_i - s_j| * pi / 4)^2",
     "fret_formula": "strength = 1 / r^6",
     "fret_cutoff": 4.854101966249685,
-    "gray_bit_flip": "Adjacent states differ by exactly one bit in Gray code."
+    "gray_bit_flip": "Every listed step changes exactly one bit of vertex_bits. The gray_code column is a visiting order: read down states 0 to 7 and back to 0, it also changes one bit at a time."
   },
   "energy_model": {
     "relaxation": "Metropolis-Hastings at temperature T (Mandala-Computing)",
@@ -354,5 +386,172 @@
     "CAP.SEED_EXPANSION": "bloom engine — radial ring expansion",
     "PROTO.MANDALA_COMPUTE": "mandala_compute_v1.0"
   },
+  "local_corrections": [
+    {
+      "date": "2026-12-29",
+      "why": "The file names GEIS/octahedral_state.py as its source and says the 8 states are the 8 faces, but its cartesian column held the 6 octahedron vertices plus 2 edge directions, and 18 of its 32 listed moves changed more than one bit.",
+      "changed": "cartesian and spherical now give the face direction (cube corner) that GEIS/octahedral_state.py gives for the same number, as signs. The former cartesian values are kept beside them as axis_direction. The move table is now the 12 cube edges.",
+      "not_changed": "numbers, bits, gray codes, labels, eigenvalues, phi_coherence, angles, stability order",
+      "axis_table_note": "label and axis_direction belong to the axis table (which emotion axis is largest), not to the cube. For states 0 to 5 the former move table was the octahedron's own vertex graph, which is right for that table.",
+      "also_found": "the former spherical values for states 6 and 7 did not match their own cartesian values (theta should have been pi/2)",
+      "upstream": "not yet changed in Geometric-to-Binary-Computational-Bridge/mappings (read at 230d2ca). Restaging this file from there brings the old values back; tests/test_state_sensor.py fails if that happens.",
+      "anchor": "docs/STATE_SENSOR.md, anchor points A1 and A2",
+      "old_values": {
+        "states": [
+          {
+            "state": 0,
+            "cartesian": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 1.5707963,
+              "phi_rad": 0.0
+            }
+          },
+          {
+            "state": 1,
+            "cartesian": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 1.5707963,
+              "phi_rad": 3.1415927
+            }
+          },
+          {
+            "state": 2,
+            "cartesian": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 1.5707963,
+              "phi_rad": 1.5707963
+            }
+          },
+          {
+            "state": 3,
+            "cartesian": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 1.5707963,
+              "phi_rad": 4.712389
+            }
+          },
+          {
+            "state": 4,
+            "cartesian": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "spherical": {
+              "theta_rad": 0.0,
+              "phi_rad": 0.0
+            }
+          },
+          {
+            "state": 5,
+            "cartesian": [
+              0.0,
+              0.0,
+              -1.0
+            ],
+            "spherical": {
+              "theta_rad": 3.1415927,
+              "phi_rad": 0.0
+            }
+          },
+          {
+            "state": 6,
+            "cartesian": [
+              1.0,
+              1.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 0.7853982,
+              "phi_rad": 0.7853982
+            }
+          },
+          {
+            "state": 7,
+            "cartesian": [
+              -1.0,
+              -1.0,
+              0.0
+            ],
+            "spherical": {
+              "theta_rad": 2.3561945,
+              "phi_rad": 3.9269908
+            },
+            "notes": "Anti-diagonal — opposite to state 6."
+          }
+        ],
+        "transitions": {
+          "description": "Allowed single-step transitions (12 edges of O_h octahedron). Single Gray-code bit flip.",
+          "adjacency": {
+            "0": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "1": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "2": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "3": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "4": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "5": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "6": [
+              0,
+              2,
+              4,
+              7
+            ],
+            "7": [
+              1,
+              3,
+              5,
+              6
+            ]
+          },
+          "gray_bit_flip": "Adjacent states differ by exactly one bit in Gray code."
+        }
+      }
+    }
+  ],
   "extracted_from": "JinnZ2/Geometric-to-Binary-Computational-Bridge"
 }

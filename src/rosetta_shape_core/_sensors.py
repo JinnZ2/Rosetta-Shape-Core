@@ -38,15 +38,19 @@ SENSOR_REGISTRY = {
 
 # PAD octahedral states: 3 binary axes -> 8 states
 # P = Pleasure, A = Arousal, D = Dominance
+# "pad" is a hand-written label. "bits" does not encode it: state 3's bits are 011,
+# its signs are P- A+ D-. "corner" is the cube corner those signs name, so opposite
+# and one-step questions have an answer. No state here names corner 2 (P- A+ D+):
+# that gap is marked VOID in docs/STATE_SENSOR.md, not filled.
 PAD_STATES = [
-    {"state": 0, "bits": "000", "pad": "P+ A- D+", "glyph": "\u2295", "label": "contentment/peace",   "description": "Ground state. Stable, calm, in control. Everything is working."},
-    {"state": 1, "bits": "001", "pad": "P- A- D-", "glyph": "\u2296", "label": "shame/withdrawal",     "description": "Low on all axes. System recognizes its own inadequacy. Withdrawal."},
-    {"state": 2, "bits": "010", "pad": "P+ A+ D+", "glyph": "\u2297", "label": "excitement/mastery",   "description": "Peak positive. High energy, high confidence. Discovery moment."},
-    {"state": 3, "bits": "011", "pad": "P- A+ D-", "glyph": "\u2298", "label": "anger/pressure",       "description": "Boundary breach under load. High energy but no control. Fight response."},
-    {"state": 4, "bits": "100", "pad": "P+ A+ D-", "glyph": "\u2299", "label": "curiosity/vigilance",  "description": "Exploring the unknown. High energy, positive but not in control yet."},
-    {"state": 5, "bits": "101", "pad": "P- A- D+", "glyph": "\u229a", "label": "fatigue/resignation",  "description": "Depleted but still holding structure. Collapse approaching."},
-    {"state": 6, "bits": "110", "pad": "P~ A~ D~", "glyph": "\u229b", "label": "confusion/superposition", "description": "Multiple states superposed. No clear resolution. Mediation needed."},
-    {"state": 7, "bits": "111", "pad": "P+ A- D-", "glyph": "\u229c", "label": "coherence/equilibrium","description": "Stable integration achieved. Not peak energy but deeply aligned."},
+    {"state": 0, "bits": "000", "pad": "P+ A- D+", "corner": 1, "glyph": "\u2295", "label": "contentment/peace",   "description": "Ground state. Stable, calm, in control. Everything is working."},
+    {"state": 1, "bits": "001", "pad": "P- A- D-", "corner": 7, "glyph": "\u2296", "label": "shame/withdrawal",     "description": "Low on all axes. System recognizes its own inadequacy. Withdrawal."},
+    {"state": 2, "bits": "010", "pad": "P+ A+ D+", "corner": 0, "glyph": "\u2297", "label": "excitement/mastery",   "description": "Peak positive. High energy, high confidence. Discovery moment."},
+    {"state": 3, "bits": "011", "pad": "P- A+ D-", "corner": 6, "glyph": "\u2298", "label": "anger/pressure",       "description": "Boundary breach under load. High energy but no control. Fight response."},
+    {"state": 4, "bits": "100", "pad": "P+ A+ D-", "corner": 4, "glyph": "\u2299", "label": "curiosity/vigilance",  "description": "Exploring the unknown. High energy, positive but not in control yet."},
+    {"state": 5, "bits": "101", "pad": "P- A- D+", "corner": 3, "glyph": "\u229a", "label": "fatigue/resignation",  "description": "Depleted but still holding structure. Collapse approaching."},
+    {"state": 6, "bits": "110", "pad": "P~ A~ D~", "corner": None, "glyph": "\u229b", "label": "confusion/superposition", "description": "Multiple states superposed. No clear resolution. Mediation needed."},
+    {"state": 7, "bits": "111", "pad": "P+ A- D-", "corner": 5, "glyph": "\u229c", "label": "coherence/equilibrium","description": "Stable integration achieved. Not peak energy but deeply aligned."},
 ]
 
 # Family -> sensor activation context
