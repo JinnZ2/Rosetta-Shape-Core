@@ -1,0 +1,713 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-30",
+  "license": "CC0-1.0",
+  "title": "Failure-Physics and Coupled-Media Equations",
+  "scope": "Public-literature failure-physics and coupled-media rate equations aligned with Rosetta rate-form, environment-input, and validity-limit conventions. Stored as a dated standalone file to avoid colliding with PR #67 edits to ontology/families/*.json.",
+  "provenance": {
+    "concept": "PUBLIC",
+    "record": "MODEL",
+    "date": "2026-12-30",
+    "note": "Published continuum, fracture, tribology, poromechanics, dielectric, statistical, and irreversible-thermodynamics equations transcribed in rate form with SI units and primary literature citations."
+  },
+  "categories": [
+    "crack_growth",
+    "creep_and_damage",
+    "friction_and_wear",
+    "pore_freezing",
+    "breakdown_growth",
+    "load_sharing",
+    "coupled_two_media"
+  ],
+  "equations": [
+    {
+      "id": "EQ.FAIL.GRIFFITH_ENERGY_RELEASE",
+      "name": "Griffith Energy Release Rate",
+      "category": "crack_growth",
+      "rosetta_family_refs": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F05"],
+      "media_coupled": ["mechanical_elastic", "fracture_surface"],
+      "state_equation": "dA/dt > 0 when G = -dPi/dA >= G_c (critical energy release threshold); quasi-static crack area rate satisfies (G - G_c) dA/dt >= 0",
+      "power_or_entropy_balance": "T * dS_gen/dt = (G - 2*gamma_s) * dA/dt >= 0; elastic potential drop -dPi/dt = G * dA/dt supplies new surface energy and crack-tip dissipation",
+      "gauge_reading": "Compliance change dC/da from load-displacement curve, crack-mouth opening displacement (CMOD), or acoustic emission burst rate at onset G = G_c",
+      "variables_with_SI_units": [
+        {"symbol": "G", "name": "energy release rate", "unit": "J/m^2", "dimension": {"M": 1, "T": -2}},
+        {"symbol": "Pi", "name": "total potential energy (elastic strain energy minus external load work)", "unit": "J", "dimension": {"M": 1, "L": 2, "T": -2}},
+        {"symbol": "A", "name": "crack surface area", "unit": "m^2", "dimension": {"L": 2}},
+        {"symbol": "G_c", "name": "critical fracture energy (2*gamma_s for ideal brittle solid)", "unit": "J/m^2", "dimension": {"M": 1, "T": -2}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "sigma_app", "what": "remote applied tensile stress controlling Pi", "unit": "Pa"},
+        {"symbol": "T", "what": "ambient temperature affecting surface energy and modulus", "unit": "K"},
+        {"symbol": "chemical_env", "what": "moisture or reactive species lowering effective surface energy gamma_s", "unit": "1"}
+      ],
+      "validity_limits": "Linear elastic brittle solid with small-scale yielding (plastic zone much smaller than crack length and ligament) under quasi-static Mode I loading.",
+      "breaks_when": "Large-scale plasticity or ductile tearing dominates (requires J-integral), dynamic crack speeds approach Rayleigh wave speed (kinetic energy term needed), or crack closure/shielding alters G.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["crack_area_A (+)", "energy_release_rate_G (+)", "crack_growth_rate_dA_dt (+)"],
+        "shared_loop_role": "Under fixed load, G grows proportionally to crack length a, so once G >= G_c the crack accelerates unstably."
+      },
+      "units_check": "G ~ Pi/A ~ J/m^2 ~ N/m ~ G_c",
+      "primary_source": {
+        "citation": "Griffith, A. A. (1921). VI. The phenomena of rupture and flow in solids. Philosophical Transactions of the Royal Society of London A, 221(582-593), 163-198.",
+        "url": "https://doi.org/10.1098/rsta.1921.0006"
+      }
+    },
+    {
+      "id": "EQ.FAIL.PARIS_FATIGUE_CRACK_GROWTH",
+      "name": "Paris-Erdogan Fatigue Crack Growth Law",
+      "category": "crack_growth",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08"],
+      "media_coupled": ["mechanical_cyclic", "fracture_surface"],
+      "state_equation": "da/dN = C * (Delta_K)^m; in time-rate form at cycle frequency f, da/dt = f * C * (Delta_K)^m",
+      "power_or_entropy_balance": "dS_gen/dN = (1/T) * (Delta_W_p_tip - 2*gamma_s * B * da/dN) >= 0; cyclic plastic work at the crack tip converts to heat and new fracture surface",
+      "gauge_reading": "Crack length a vs cycle count N via optical/potential-drop/compliance gauges; slope m and intercept C on log(da/dN) vs log(Delta_K)",
+      "variables_with_SI_units": [
+        {"symbol": "a", "name": "crack length", "unit": "m", "dimension": {"L": 1}},
+        {"symbol": "N", "name": "load cycle count", "unit": "1", "dimension": {}},
+        {"symbol": "Delta_K", "name": "stress intensity factor range K_max - K_min", "unit": "Pa*m^(1/2)", "dimension": {"M": 1, "L": -0.5, "T": -2}},
+        {"symbol": "C", "name": "material Paris coefficient (dimension depends on m)", "unit": "m/(Pa*m^(1/2))^m", "dimension": {}},
+        {"symbol": "m", "name": "Paris exponent (typically 2 to 4 for ductile metals)", "unit": "1", "dimension": {}}
+      ],
+      "environment_inputs": [
+        {"symbol": "Delta_sigma", "what": "applied cyclic stress range", "unit": "Pa"},
+        {"symbol": "R_ratio", "what": "load ratio K_min / K_max controlling crack closure", "unit": "1"},
+        {"symbol": "f", "what": "loading frequency (matters in corrosive or high-T environments)", "unit": "Hz"},
+        {"symbol": "T", "what": "temperature", "unit": "K"}
+      ],
+      "validity_limits": "Stage II (mid-range) constant-amplitude fatigue crack propagation well above threshold Delta_K_th and below fracture toughness K_Ic, under small-scale yielding.",
+      "breaks_when": "Delta_K approaches threshold Delta_K_th (Stage I), K_max approaches K_Ic (Stage III rapid fracture), short cracks violate continuum LEFM, or variable-amplitude overloads cause retardation.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["crack_length_a (+)", "Delta_K_proportional_to_sqrt_a (+)", "growth_rate_da_dN (+)"],
+        "shared_loop_role": "Longer crack raises Delta_K ~ Y * Delta_sigma * sqrt(pi * a), which raises da/dN as a^(m/2)."
+      },
+      "units_check": "da/dN ~ m; C*(Delta_K)^m ~ m",
+      "primary_source": {
+        "citation": "Paris, P., & Erdogan, F. (1963). A critical analysis of crack propagation laws. Journal of Basic Engineering, 85(4), 528-533.",
+        "url": "https://doi.org/10.1115/1.3656900"
+      }
+    },
+    {
+      "id": "EQ.FAIL.VOIGHT_ACCELERATING_FAILURE",
+      "name": "Voight Accelerating Failure Relation",
+      "category": "crack_growth",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08", "FAMILY.F05"],
+      "media_coupled": ["mechanical_damage", "acoustic_or_strain_observable"],
+      "state_equation": "d^2X/dt^2 = A * (dX/dt)^alpha, with 1 <= alpha <= 2",
+      "power_or_entropy_balance": "Accelerating irreversible deformation rate dX/dt > 0 with d^2X/dt^2 > 0 implies monotonically rising dissipation rate T * dS_gen/dt proportional to sigma * dX/dt until terminal rupture at t_f",
+      "gauge_reading": "Inverse-rate plot (dX/dt)^(-1) vs time t (linear for alpha = 2, Fukuzono method) from extensometer strain, displacement, or cumulative acoustic emission count",
+      "variables_with_SI_units": [
+        {"symbol": "X", "name": "observable failure precursor (strain, displacement, or cumulative AE)", "unit": "1", "dimension": {}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "A", "name": "empirical acceleration coefficient (unit depends on X and alpha)", "unit": "s^(alpha-2)", "dimension": {}},
+        {"symbol": "alpha", "name": "nonlinearity exponent (1 <= alpha <= 2; alpha > 1 gives finite-time singularity)", "unit": "1", "dimension": {}}
+      ],
+      "environment_inputs": [
+        {"symbol": "sigma", "what": "approximately constant applied stress", "unit": "Pa"},
+        {"symbol": "T", "what": "approximately constant temperature", "unit": "K"},
+        {"symbol": "p_p", "what": "pore fluid pressure in geomaterials", "unit": "Pa"}
+      ],
+      "validity_limits": "Terminal accelerating (tertiary) stage of rate-dependent failure under approximately constant stress and temperature in metals, rocks, ice, concrete, or polymers.",
+      "breaks_when": "Primary/decelerating creep dominates (d^2X/dt^2 < 0), applied stress or temperature changes abruptly, or structural arrest/healing interrupts the cascade.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["rate_dX_dt (+)", "acceleration_d2X_dt2 (+)", "rate_dX_dt (+)"],
+        "shared_loop_role": "Direct kinematic signature of positive-feedback runaway toward a finite-time singularity when alpha > 1."
+      },
+      "units_check": "X/t^2 ~ A*(X/t)^alpha",
+      "primary_source": {
+        "citation": "Voight, B. (1989). A relation to describe rate-dependent material failure. Science, 243(4888), 200-203.",
+        "url": "https://doi.org/10.1126/science.243.4888.200"
+      }
+    },
+    {
+      "id": "EQ.FAIL.NORTON_POWER_LAW_CREEP",
+      "name": "Norton-Arrhenius Power-Law Creep",
+      "category": "creep_and_damage",
+      "rosetta_family_refs": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F05"],
+      "media_coupled": ["mechanical_viscoplastic", "thermal"],
+      "state_equation": "d(eps)/dt = A * sigma^n * exp(-Q / (R * T))",
+      "power_or_entropy_balance": "T * dS_gen/dt = sigma * d(eps)/dt = A * sigma^(n+1) * exp(-Q / (R * T)) >= 0 (viscoplastic dissipation converted to heat and stored defect energy)",
+      "gauge_reading": "Steady-state (secondary) creep strain rate d(eps)/dt measured by high-temperature extensometer under constant uniaxial stress",
+      "variables_with_SI_units": [
+        {"symbol": "eps", "name": "creep strain", "unit": "1", "dimension": {}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "sigma", "name": "applied stress", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "A", "name": "material creep prefactor (unit depends on n)", "unit": "Pa^(-n)/s", "dimension": {}},
+        {"symbol": "n", "name": "stress exponent (typically 3 to 8 for dislocation climb)", "unit": "1", "dimension": {}},
+        {"symbol": "Q", "name": "creep activation energy", "unit": "J/mol", "dimension": {"M": 1, "L": 2, "T": -2, "N": -1}},
+        {"symbol": "R", "name": "universal gas constant", "unit": "J/(mol*K)", "dimension": {"M": 1, "L": 2, "T": -2, "Theta": -1, "N": -1}},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "dimension": {"Theta": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T", "what": "operating temperature (typically T > 0.4 * T_m)", "unit": "K"},
+        {"symbol": "sigma", "what": "sustained mechanical stress", "unit": "Pa"}
+      ],
+      "validity_limits": "Secondary (steady-state) dislocation-climb creep at intermediate stress and homologous temperature T/T_m > 0.4 with constant microstructure.",
+      "breaks_when": "Very low stress where diffusional creep (Nabarro-Herring/Coble, n = 1) dominates, very high stress (power-law breakdown into exponential regime), or tertiary creep where void damage omega accelerates strain rate.",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "none",
+        "sign_chain": ["constant_sigma (0)", "constant_T (0)", "steady_strain_rate (0)"],
+        "shared_loop_role": "Baseline steady-state creep rate; becomes a positive feedback loop once coupled to necking/damage (Kachanov-Rabotnov) or self-heating."
+      },
+      "units_check": "Q/(R*T) ~ 1; d(eps)/dt ~ 1/s ~ A*sigma^n",
+      "primary_source": {
+        "citation": "Ashby, M. F. (1972). A first report on deformation-mechanism maps. Acta Metallurgica, 20(7), 887-897; Frost, H. J., & Ashby, M. F. (1982). Deformation-Mechanism Maps. Pergamon Press.",
+        "url": "https://doi.org/10.1016/0001-6160(72)90082-X"
+      }
+    },
+    {
+      "id": "EQ.FAIL.KACHANOV_RABOTNOV_CREEP_DAMAGE",
+      "name": "Kachanov-Rabotnov Creep Damage Evolution",
+      "category": "creep_and_damage",
+      "rosetta_family_refs": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F05"],
+      "media_coupled": ["mechanical_viscoplastic", "continuum_damage", "thermal"],
+      "state_equation": "d(omega)/dt = B * sigma^m / (1 - omega)^q; coupled strain rate d(eps)/dt = A * (sigma / (1 - omega))^n",
+      "power_or_entropy_balance": "T * dS_gen/dt = sigma * d(eps)/dt + Y_d * d(omega)/dt >= 0, where Y_d >= 0 is the thermodynamic damage energy release rate conjugate to omega",
+      "gauge_reading": "Accelerating tertiary creep strain rate d(eps)/dt, ultrasonic wave-speed drop (effective modulus E_eff = E*(1 - omega)), or void area fraction from metallography",
+      "variables_with_SI_units": [
+        {"symbol": "omega", "name": "scalar continuum damage variable (0 intact, 1 ruptured)", "unit": "1", "dimension": {}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "sigma", "name": "nominal applied stress", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "B", "name": "damage rate coefficient (temperature-dependent, unit depends on m)", "unit": "Pa^(-m)/s", "dimension": {}},
+        {"symbol": "m", "name": "damage stress exponent", "unit": "1", "dimension": {}},
+        {"symbol": "q", "name": "damage nonlinearity exponent (q > 0)", "unit": "1", "dimension": {}}
+      ],
+      "environment_inputs": [
+        {"symbol": "sigma", "what": "sustained nominal stress", "unit": "Pa"},
+        {"symbol": "T", "what": "temperature governing Arrhenius dependence of A and B", "unit": "K"},
+        {"symbol": "ox_env", "what": "oxidizing or corrosive atmosphere accelerating grain-boundary cavitation", "unit": "1"}
+      ],
+      "validity_limits": "Isotropic, spatially uniform creep cavitation in uniaxial or proportional multiaxial loading before localization into a single macro-crack.",
+      "breaks_when": "Damage localizes into a narrow shear band or single dominant crack (mesh-dependent without regularization), stress state is strongly compressive, or anisotropic grain-boundary orientation dominates.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["damage_omega (+)", "effective_stress_sigma_over_1_minus_omega (+)", "damage_rate_domega_dt (+)"],
+        "shared_loop_role": "Loss of load-bearing cross section (1 - omega) raises effective stress, driving finite-time creep rupture at t_r = 1 / ((q + 1) * B * sigma^m)."
+      },
+      "units_check": "d(omega)/dt ~ 1/s ~ B*sigma^m/(1-omega)^q",
+      "primary_source": {
+        "citation": "Kachanov, L. M. (1986). Introduction to Continuum Damage Mechanics. Mechanics of Elastic Stability, Vol. 10. Springer, Dordrecht.",
+        "url": "https://doi.org/10.1007/978-94-017-1957-5"
+      }
+    },
+    {
+      "id": "EQ.FAIL.DIETERICH_RUINA_RATE_STATE_FRICTION",
+      "name": "Dieterich-Ruina Rate-and-State Friction",
+      "category": "friction_and_wear",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08", "FAMILY.F01"],
+      "media_coupled": ["mechanical_interface", "contact_microstate", "thermal"],
+      "state_equation": "mu = mu_0 + a * ln(V / V_0) + b * ln(V_0 * theta / D_c); ageing-law state evolution d(theta)/dt = 1 - V * theta / D_c",
+      "power_or_entropy_balance": "T * dS_gen/dt = tau * V = mu * sigma_n * V >= 0 (frictional shear work dissipated as interface heat and asperity deformation)",
+      "gauge_reading": "Shear-to-normal stress ratio mu = tau / sigma_n during velocity-step tests and slide-hold-slide healing experiments",
+      "variables_with_SI_units": [
+        {"symbol": "mu", "name": "friction coefficient tau / sigma_n", "unit": "1", "dimension": {}},
+        {"symbol": "mu_0", "name": "reference steady-state friction coefficient at V_0", "unit": "1", "dimension": {}},
+        {"symbol": "a", "name": "direct velocity-effect parameter", "unit": "1", "dimension": {}},
+        {"symbol": "b", "name": "state-evolution parameter", "unit": "1", "dimension": {}},
+        {"symbol": "V", "name": "sliding velocity", "unit": "m/s", "dimension": {"L": 1, "T": -1}},
+        {"symbol": "V_0", "name": "reference sliding velocity", "unit": "m/s", "dimension": {"L": 1, "T": -1}},
+        {"symbol": "theta", "name": "contact state variable (effective contact age)", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "D_c", "name": "characteristic slip distance for contact renewal", "unit": "m", "dimension": {"L": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "sigma_n", "what": "effective normal stress across interface", "unit": "Pa"},
+        {"symbol": "T", "what": "interface temperature controlling thermally activated asperity creep", "unit": "K"},
+        {"symbol": "k_sys", "what": "loading-system elastic stiffness determining stick-slip stability", "unit": "Pa/m"}
+      ],
+      "validity_limits": "Low-to-moderate slip speeds (V << 0.1 m/s) under constant effective normal stress where asperity real contact area evolves logarithmically with age.",
+      "breaks_when": "V approaches zero (requires regularized asinh form), dynamic seismic slip speeds cause flash heating/melting or thermal pressurization, or normal stress varies rapidly.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "mixed",
+        "sign_chain": ["slip_speed_V (+)", "state_theta (-)", "steady_friction_mu (- when a < b)", "acceleration_dV_dt (+)"],
+        "shared_loop_role": "Velocity-weakening regime (a - b < 0) with system stiffness k_sys < k_c = (b - a) * sigma_n / D_c creates stick-slip runaway instability; a - b > 0 is stabilizing."
+      },
+      "units_check": "V/V_0 ~ 1; V_0*theta/D_c ~ 1; d(theta)/dt ~ 1 ~ V*theta/D_c",
+      "primary_source": {
+        "citation": "Ruina, A. (1983). Slip instability and state variable friction laws. Journal of Geophysical Research: Solid Earth, 88(B12), 10359-10370.",
+        "url": "https://doi.org/10.1029/JB088iB12p10359"
+      }
+    },
+    {
+      "id": "EQ.FAIL.ARCHARD_WEAR",
+      "name": "Archard Adhesive/Abrasive Wear Rate Law",
+      "category": "friction_and_wear",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08", "FAMILY.F05"],
+      "media_coupled": ["mechanical_contact", "surface_mass_loss"],
+      "state_equation": "dV_w/dt = K * F_N * V / H",
+      "power_or_entropy_balance": "T * dS_gen/dt = mu * F_N * V - gamma_s * dA_debris/dt >= 0; wear volume rate tracks frictional dissipation via degradation-entropy coefficient B_w = K * T / (mu * H) (units m^3*K/J)",
+      "gauge_reading": "Mass loss Delta_m / rho or profilometer wear-track volume V_w versus sliding distance s = integral(V dt)",
+      "variables_with_SI_units": [
+        {"symbol": "V_w", "name": "worn material volume", "unit": "m^3", "dimension": {"L": 3}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "K", "name": "dimensionless Archard wear coefficient (probability of debris detachment)", "unit": "1", "dimension": {}},
+        {"symbol": "F_N", "name": "normal contact load", "unit": "N", "dimension": {"M": 1, "L": 1, "T": -2}},
+        {"symbol": "V", "name": "sliding speed", "unit": "m/s", "dimension": {"L": 1, "T": -1}},
+        {"symbol": "H", "name": "indentation hardness of softer surface", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "T", "name": "contact temperature", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "mu", "name": "sliding friction coefficient", "unit": "1", "dimension": {}},
+        {"symbol": "B_w", "name": "degradation-entropy wear coefficient dV_w / dS_gen", "unit": "m^3*K/J", "dimension": {"M": -1, "L": 1, "T": 2, "Theta": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "F_N", "what": "applied normal load", "unit": "N"},
+        {"symbol": "V", "what": "relative sliding speed", "unit": "m/s"},
+        {"symbol": "lubrication", "what": "lubricant film / oxide regime controlling K", "unit": "1"},
+        {"symbol": "T", "what": "contact temperature softening hardness H(T)", "unit": "K"}
+      ],
+      "validity_limits": "Steady-state dry or boundary-lubricated sliding wear in a single wear regime with constant hardness H and constant wear coefficient K.",
+      "breaks_when": "Running-in transient dominates, mild-to-severe wear transition occurs (scuffing/seizure), hydrodynamic lubrication separates surfaces, or frictional heating softens H(T).",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "mixed",
+        "sign_chain": ["wear_volume_V_w (+)", "clearance_or_roughness (+)", "contact_stress_or_debris (+)"],
+        "shared_loop_role": "Linear in F_N and V at constant K and H; transitions to positive feedback if frictional heating lowers H(T) or trapped debris accelerates abrasion."
+      },
+      "units_check": "V_w/t ~ m^3/s; (F_N*V)/H ~ (N*m/s)/(N/m^2) ~ m^3/s",
+      "primary_source": {
+        "citation": "Archard, J. F. (1953). Contact and rubbing of flat surfaces. Journal of Applied Physics, 24(8), 981-988.",
+        "url": "https://doi.org/10.1063/1.1721448"
+      }
+    },
+    {
+      "id": "EQ.FAIL.COUSSY_POROMECHANICAL_CRYOSUCTION",
+      "name": "Coussy Poromechanical Cryosuction Equation",
+      "category": "pore_freezing",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F08", "FAMILY.F02"],
+      "media_coupled": ["thermal", "pore_fluid_ice_phase", "porous_solid"],
+      "state_equation": "p_c - p_l = Delta_p_cryo = Delta_s_f * (T_m - T); in rate form under cooling d(Delta_p_cryo)/dt = -Delta_s_f * dT/dt",
+      "power_or_entropy_balance": "Chemical potential equilibrium mu_c(p_c, T) = mu_l(p_l, T) yields d(p_c - p_l) = -Delta_s_f * dT; irreversible liquid migration down cryosuction gradient produces local volumetric dissipation T * s_gen_dot = +(k_perm / eta_l) * |nabla p_l|^2 >= 0 (integrated over pore volume gives T * dS_gen/dt >= 0)",
+      "gauge_reading": "Pore-pressure transducer reading liquid suction p_l < p_c, frost-heave dilatometry, and differential scanning calorimetry (DSC) ice fraction vs undercooling (T_m - T)",
+      "variables_with_SI_units": [
+        {"symbol": "Delta_p_cryo", "name": "cryosuction pressure difference p_c - p_l between pore ice and unfrozen liquid", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "Delta_s_f", "name": "volumetric fusion entropy of ice (~1.2 MPa/K for water)", "unit": "J/(m^3*K)", "dimension": {"M": 1, "L": -1, "T": -2, "Theta": -1}},
+        {"symbol": "T_m", "name": "bulk melting temperature of pore fluid", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "T", "name": "local temperature (T < T_m)", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T", "what": "sub-freezing temperature", "unit": "K"},
+        {"symbol": "dT/dt", "what": "cooling rate controlling drainage vs undrained buildup", "unit": "K/s"},
+        {"symbol": "S_w", "what": "initial pore water saturation", "unit": "1"}
+      ],
+      "validity_limits": "Local thermodynamic equilibrium between curved ice-liquid menisci in saturated or partially saturated porous media at small undercooling (T_m - T << T_m) with negligible solute osmotic shift.",
+      "breaks_when": "High salt concentration shifts chemical potential (requires osmotic term), supercooling causes non-equilibrium rapid nucleation, or pores dry out so continuous liquid films vanish.",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "none",
+        "sign_chain": ["undercooling_Tm_minus_T (+)", "cryosuction_Delta_p_cryo (+)", "liquid_inflow_and_ice_pressure (+)"],
+        "shared_loop_role": "Thermal-to-hydraulic drive generator (~1.2 MPa/K) that feeds the coupled pore-ice cracking balance."
+      },
+      "units_check": "Delta_p_cryo ~ Pa ~ J/m^3; Delta_s_f*(T_m - T) ~ (J/(m^3*K))*K ~ J/m^3",
+      "primary_source": {
+        "citation": "Coussy, O. (2005). Poromechanics of freezing materials. Journal of the Mechanics and Physics of Solids, 53(8), 1689-1718.",
+        "url": "https://doi.org/10.1016/j.jmps.2005.04.001"
+      }
+    },
+    {
+      "id": "EQ.FAIL.PORE_ICE_CRACKING_BALANCE",
+      "name": "Coupled Pore-Ice Frost Cracking Balance",
+      "category": "pore_freezing",
+      "rosetta_family_refs": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F05", "FAMILY.F02"],
+      "media_coupled": ["thermal", "pore_fluid_ice_phase", "mechanical_fracture"],
+      "state_equation": "da/dt > 0 when K_I(p_i, sigma_n, a) = Y * (b * p_i - sigma_n) * sqrt(pi * a) >= K_Ic, with ice pressure p_i driven by cryosuction p_i <= p_l + Delta_s_f * (T_m - T) and hydraulic liquid supply rate",
+      "power_or_entropy_balance": "T * dS_gen/dt = (G_ice - G_c) * dA/dt + (k_perm / eta_l) * |nabla p_l|^2 * V_por >= 0; freezing free energy converts to hydraulic flow loss and new crack surface",
+      "gauge_reading": "Acoustic emission rate during freeze-thaw cycles, crack aperture extensometer, and ultrasonic pulse velocity drop in rock or concrete",
+      "variables_with_SI_units": [
+        {"symbol": "a", "name": "crack half-length", "unit": "m", "dimension": {"L": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "K_I", "name": "Mode I stress intensity factor at ice-filled flaw tip", "unit": "Pa*m^(1/2)", "dimension": {"M": 1, "L": -0.5, "T": -2}},
+        {"symbol": "K_Ic", "name": "fracture toughness of porous solid skeleton", "unit": "Pa*m^(1/2)", "dimension": {"M": 1, "L": -0.5, "T": -2}},
+        {"symbol": "p_i", "name": "pore ice pressure", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "sigma_n", "name": "confining compressive stress normal to crack", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "b", "name": "Biot effective stress coefficient (0 < b <= 1)", "unit": "1", "dimension": {}},
+        {"symbol": "Y", "name": "dimensionless crack geometry factor", "unit": "1", "dimension": {}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T", "what": "sub-freezing temperature (frost-cracking window typically -3 to -15 C in rock)", "unit": "K"},
+        {"symbol": "sigma_n", "what": "overburden or confining stress", "unit": "Pa"},
+        {"symbol": "k_perm", "what": "hydraulic permeability of unfrozen water films supplying ice lens growth", "unit": "m^2"}
+      ],
+      "validity_limits": "Porous brittle rock or concrete with connected unfrozen water films sustaining ice segregation pressure inside pre-existing microcracks.",
+      "breaks_when": "Temperature drops so low that unfrozen film permeability vanishes (cracking stalls despite high cryosuction), pore saturation is too low to build pressure, or ductile creep of ice relieves p_i faster than liquid arrives.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["crack_length_a (+)", "K_I_proportional_to_sqrt_a (+)", "crack_growth_rate_da_dt (+)"],
+        "shared_loop_role": "Growing ice-filled crack increases K_I and opens permeability for further water migration until either water supply or thermal gradient limits p_i."
+      },
+      "units_check": "K_I ~ (b*p_i - sigma_n)*sqrt(a) ~ Pa*m^(1/2) ~ K_Ic",
+      "primary_source": {
+        "citation": "Walder, J., & Hallet, B. (1985). A theoretical model of the fracture of rock during freezing. Geological Society of America Bulletin, 96(3), 336-346.",
+        "url": "https://doi.org/10.1130/0016-7606(1985)96<336:ATMOTF>2.0.CO;2"
+      }
+    },
+    {
+      "id": "EQ.FAIL.NPW_DIELECTRIC_BREAKDOWN",
+      "name": "Niemeyer-Pietronero-Wiesmann Dielectric Breakdown Growth",
+      "category": "breakdown_growth",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F08", "FAMILY.F19"],
+      "media_coupled": ["electrical_field", "dielectric_damage_tree"],
+      "state_equation": "P_i = E_i^eta / sum_j(E_j^eta) for candidate perimeter bond i with nabla^2 phi = 0 outside the conducting tree; expected tree length growth rate dL_tree/dt proportional to sum_i nu_0 * (E_i / E_c)^eta",
+      "power_or_entropy_balance": "T * dS_gen/dt = integral(J . E dV) >= 0; electrostatic field energy release -dU_em/dt supplies channel ionization, polymer bond scission, and Joule heating",
+      "gauge_reading": "Partial discharge pulse magnitude/rate (pC/s), optical electrical-tree length L_tree(t), and fractal dimension D_f(eta) of discharge channels",
+      "variables_with_SI_units": [
+        {"symbol": "P_i", "name": "normalized growth probability of perimeter bond i", "unit": "1", "dimension": {}},
+        {"symbol": "E_i", "name": "local electric field magnitude at bond i (-nabla phi)", "unit": "V/m", "dimension": {"M": 1, "L": 1, "T": -3, "I": -1}},
+        {"symbol": "phi", "name": "electrostatic potential", "unit": "V", "dimension": {"M": 1, "L": 2, "T": -3, "I": -1}},
+        {"symbol": "eta", "name": "field nonlinearity exponent (eta = 1 recovers DLA; larger eta gives straighter channels)", "unit": "1", "dimension": {}},
+        {"symbol": "L_tree", "name": "conducting breakdown tree length", "unit": "m", "dimension": {"L": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "V_app", "what": "applied electrode voltage", "unit": "V"},
+        {"symbol": "d_gap", "what": "inter-electrode insulation thickness", "unit": "m"},
+        {"symbol": "E_c", "what": "material dielectric breakdown threshold field", "unit": "V/m"}
+      ],
+      "validity_limits": "Quasi-static Laplacian electric field (no space-charge shielding) around a highly conducting discharge tree in a solid, liquid, or gas dielectric.",
+      "breaks_when": "Space-charge injection screens the tip field (Poisson equation required), finite channel resistivity causes voltage drop along the tree, or electro-thermal melting dominates.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["tree_length_L_tree (+)", "tip_field_enhancement_E_tip (+)", "growth_rate_dL_tree_dt (+)"],
+        "shared_loop_role": "Conducting tree shortens the remaining insulating gap and sharpens tip curvature, amplifying local E_tip and accelerating propagation toward complete bridging."
+      },
+      "units_check": "P_i ~ E_i^eta / E_j^eta ~ 1; E_i ~ phi/L ~ V/m",
+      "primary_source": {
+        "citation": "Niemeyer, L., Pietronero, L., & Wiesmann, H. J. (1984). Fractal dimension of dielectric breakdown. Physical Review Letters, 52(12), 1033-1036.",
+        "url": "https://doi.org/10.1103/PhysRevLett.52.1033"
+      }
+    },
+    {
+      "id": "EQ.FAIL.ELECTRO_THERMAL_BREAKDOWN_COUPLING",
+      "name": "Electro-Thermal Breakdown Coupling",
+      "category": "breakdown_growth",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08"],
+      "media_coupled": ["electrical", "thermal"],
+      "state_equation": "rho * C * dT/dt - k * nabla^2 T = sigma_e(T) * E^2, with thermally activated conductivity sigma_e(T) = sigma_0 * exp(-E_a / (k_B * T))",
+      "power_or_entropy_balance": "dS_gen/dt = integral((sigma_e(T) * E^2 / T + k * |nabla T|^2 / T^2) dV) >= 0; electrical Joule power converts irreversibly into thermal entropy",
+      "gauge_reading": "Leakage current I(t) rising exponentially at constant voltage, infrared hot-spot temperature T(x,t), and critical thermal breakdown voltage V_th",
+      "variables_with_SI_units": [
+        {"symbol": "rho", "name": "mass density", "unit": "kg/m^3", "dimension": {"M": 1, "L": -3}},
+        {"symbol": "C", "name": "specific heat capacity", "unit": "J/(kg*K)", "dimension": {"L": 2, "T": -2, "Theta": -1}},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "k", "name": "thermal conductivity", "unit": "W/(m*K)", "dimension": {"M": 1, "L": 1, "T": -3, "Theta": -1}},
+        {"symbol": "sigma_e", "name": "electrical conductivity", "unit": "S/m", "dimension": {"M": -1, "L": -3, "T": 3, "I": 2}},
+        {"symbol": "E", "name": "electric field magnitude", "unit": "V/m", "dimension": {"M": 1, "L": 1, "T": -3, "I": -1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "E", "what": "applied electric field", "unit": "V/m"},
+        {"symbol": "T_amb", "what": "ambient heat-sink temperature", "unit": "K"},
+        {"symbol": "h_conv", "what": "boundary convective cooling coefficient", "unit": "W/(m^2*K)"}
+      ],
+      "validity_limits": "Dielectric or semiconductor whose electrical conductivity increases with temperature (d(sigma_e)/dT > 0) under sustained DC or AC field where Joule heating competes with heat conduction.",
+      "breaks_when": "Metallic conductors with d(sigma_e)/dT < 0 (negative feedback stabilizes), ultra-fast nanosecond pulses where electronic avalanche precedes lattice heating, or phase change/vaporization alters geometry.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["temperature_T (+)", "conductivity_sigma_e (+)", "Joule_heating_sigma_e_E2 (+)", "temperature_rate_dT_dt (+)"],
+        "shared_loop_role": "Classic electro-thermal runaway: once Joule heating exceeds conductive/convective heat removal, temperature and current diverge in finite time."
+      },
+      "units_check": "rho*C*T/t ~ W/m^3; k*T/L^2 ~ W/m^3; sigma_e*E^2 ~ W/m^3",
+      "primary_source": {
+        "citation": "Dissado, L. A., & Fothergill, J. C. (1992). Electrical Degradation and Breakdown in Polymers. IEE Materials and Devices Series 9, Peter Peregrinus / IET, London.",
+        "url": "https://doi.org/10.1049/PBED009E"
+      }
+    },
+    {
+      "id": "EQ.FAIL.FIBER_BUNDLE_LOAD_SHARING",
+      "name": "Fiber Bundle Model Load-Sharing Redistribution",
+      "category": "load_sharing",
+      "rosetta_family_refs": ["FAMILY.F11", "FAMILY.F19", "FAMILY.F12"],
+      "media_coupled": ["mechanical_load_network", "statistical_damage"],
+      "state_equation": "Global load sharing (GLS): sigma_eff = F / (N * A_f * (1 - omega)), with broken-fraction evolution omega_{k+1} = P_cum(sigma_eff(omega_k)) or rate d(omega)/dt = (P_cum(sigma_eff) - omega) / tau_r; local load sharing (LLS) concentrates load onto nearest intact neighbors with factor g_loc(n_cl) > 1/(1 - omega)",
+      "power_or_entropy_balance": "T * dS_gen/dt = sum_broken(1/2 * sigma_th^2 / E * V_f) / dt >= 0; elastic energy stored in each snapping fiber dissipates irreversibly as acoustic waves and heat",
+      "gauge_reading": "Avalanche size distribution P(Delta) ~ Delta^(-5/2) (GLS critical scaling), acoustic emission burst rate, and effective bundle stiffness K_eff = K_0 * (1 - omega)",
+      "variables_with_SI_units": [
+        {"symbol": "sigma_eff", "name": "effective stress on each surviving fiber", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "F", "name": "total applied external load on bundle", "unit": "N", "dimension": {"M": 1, "L": 1, "T": -2}},
+        {"symbol": "N", "name": "initial number of parallel fibers", "unit": "1", "dimension": {}},
+        {"symbol": "A_f", "name": "cross-sectional area per fiber", "unit": "m^2", "dimension": {"L": 2}},
+        {"symbol": "omega", "name": "fraction of broken fibers (0 <= omega < 1)", "unit": "1", "dimension": {}},
+        {"symbol": "tau_r", "name": "stress redistribution relaxation time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "F", "what": "total applied load (force-controlled vs displacement-controlled)", "unit": "N"},
+        {"symbol": "P_cum", "what": "cumulative fiber failure threshold distribution (e.g. Weibull)", "unit": "1"},
+        {"symbol": "sharing_rule", "what": "load-transfer range (GLS equal sharing vs LLS nearest-neighbor)", "unit": "1"}
+      ],
+      "validity_limits": "Parallel load-bearing elements (fibers, cables, bolted joints, or modular structural links) with quenched strength disorder under quasi-static or relaxed-time redistribution. Also fills Component-failure-repurposing-database Step 6 load-redistribution tracking.",
+      "breaks_when": "Displacement-controlled loading prevents stress redistribution across intact fibers, plastic yielding caps fiber stress before snapping, or dynamic stress waves trigger inertial overshoot.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["broken_fraction_omega (+)", "surviving_fiber_stress_sigma_eff (+)", "newly_failed_fibers_domega_dt (+)"],
+        "shared_loop_role": "Core load-redistribution cascade: above the critical load F_c, d(P_cum)/d(omega) > 1 triggers an unstoppable failure avalanche."
+      },
+      "units_check": "sigma_eff ~ F/(N*A_f*(1-omega)) ~ N/m^2 ~ Pa; d(omega)/dt ~ 1/tau_r ~ 1/s",
+      "primary_source": {
+        "citation": "Pradhan, S., Hansen, A., & Chakrabarti, B. K. (2010). Failure processes in elastic fiber bundles. Reviews of Modern Physics, 82(1), 499-555.",
+        "url": "https://doi.org/10.1103/RevModPhys.82.499"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.BOULANGER_CHRYSOCHOOS_HEAT",
+      "name": "Boulanger-Chrysochoos Thermo-Mechanical Heat Equation",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08"],
+      "media_coupled": ["thermal", "mechanical"],
+      "state_equation": "rho * C * (d(theta_T)/dt + theta_T / tau_th) - k * nabla^2(theta_T) = d_1 + s_the",
+      "power_or_entropy_balance": "Intrinsic mechanical dissipation d_1 = sigma : d(eps_p)/dt - A_k * d(alpha_k)/dt >= 0 (irreversible, always heats); thermoelastic source s_the = -alpha_th * T_0 * d(tr(sigma))/dt is reversible and integrates to zero over a closed elastic cycle",
+      "gauge_reading": "Full-field infrared thermography temperature rise theta_T(x,t) = T(x,t) - T_0 decomposed into first-harmonic (s_the) and mean/second-harmonic (d_1) heat sources",
+      "variables_with_SI_units": [
+        {"symbol": "rho", "name": "mass density", "unit": "kg/m^3", "dimension": {"M": 1, "L": -3}},
+        {"symbol": "C", "name": "specific heat capacity", "unit": "J/(kg*K)", "dimension": {"L": 2, "T": -2, "Theta": -1}},
+        {"symbol": "theta_T", "name": "temperature variation T - T_0", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "tau_th", "name": "lumped surface heat-exchange time constant", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "k", "name": "thermal conductivity", "unit": "W/(m*K)", "dimension": {"M": 1, "L": 1, "T": -3, "Theta": -1}},
+        {"symbol": "d_1", "name": "intrinsic mechanical dissipation heat source (>= 0)", "unit": "W/m^3", "dimension": {"M": 1, "L": -1, "T": -3}},
+        {"symbol": "s_the", "name": "thermoelastic coupling heat source", "unit": "W/m^3", "dimension": {"M": 1, "L": -1, "T": -3}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T_0", "what": "reference equilibrium ambient temperature", "unit": "K"},
+        {"symbol": "tau_th", "what": "convective/radiative loss time constant to surroundings", "unit": "s"},
+        {"symbol": "sigma_t", "what": "applied cyclic or monotonic stress history", "unit": "Pa"}
+      ],
+      "validity_limits": "Small temperature perturbations (|theta_T| << T_0), constant isotropic thermal properties (rho, C, k), and negligible phase-change latent heat.",
+      "breaks_when": "Large temperature rises alter C(T) or k(T), martensitic/phase transformations add latent heat source s_pc, or radiation becomes nonlinear (T^4).",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "mixed",
+        "sign_chain": ["dissipation_d1 (+)", "temperature_theta_T (+)", "loss_theta_T_over_tau (-)"],
+        "shared_loop_role": "Self-stabilizing via heat loss theta_T/tau_th when d_1 is fixed; flips to positive feedback (adiabatic shear/thermal fatigue runaway) if d_1 increases with T via thermal softening."
+      },
+      "units_check": "rho*C*theta_T/t ~ W/m^3; rho*C*theta_T/tau_th ~ W/m^3; k*theta_T/L^2 ~ W/m^3; d_1 ~ s_the ~ W/m^3",
+      "primary_source": {
+        "citation": "Boulanger, T., Chrysochoos, A., Mabru, C., & Galtier, A. (2004). Calorimetric analysis of dissipative and thermoelastic effects associated with the fatigue behavior of steels. International Journal of Fatigue, 26(3), 221-229.",
+        "url": "https://doi.org/10.1016/S0142-1123(03)00171-3"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.DEGRADATION_ENTROPY_THEOREM",
+      "name": "Degradation-Entropy Generation (DEG) Theorem",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08"],
+      "media_coupled": ["thermal_entropy", "multi_mechanism_degradation"],
+      "state_equation": "dw/dt = sum_i(B_i * dS_gen_i/dt), where B_i = (partial w / partial p_i) / (partial S_gen / partial p_i) is the degradation coefficient for dissipative mechanism i",
+      "power_or_entropy_balance": "dS_gen/dt = sum_i(dS_gen_i/dt) = sum_i(X_i * J_i) >= 0; total degradation rate dw/dt is bounded and structured by nonnegative entropy production of each active process",
+      "gauge_reading": "Cumulative entropy generation S_gen(t) from calorimetry/thermography plotted against measured degradation w(t) (wear volume, crack length, or capacity fade); slope gives B_i",
+      "variables_with_SI_units": [
+        {"symbol": "w", "name": "generalized degradation measure (e.g. wear volume, damage, or crack length)", "unit": "1", "dimension": {}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "B_i", "name": "degradation-entropy coefficient for process i (unit of w per J/K)", "unit": "K/J", "dimension": {"M": -1, "L": -2, "T": 2, "Theta": 1}},
+        {"symbol": "S_gen_i", "name": "irreversible entropy generated by mechanism i", "unit": "J/K", "dimension": {"M": 1, "L": 2, "T": -2, "Theta": -1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T", "what": "local temperature converting dissipation power into entropy generation rate", "unit": "K"},
+        {"symbol": "X_i", "what": "generalized thermodynamic forces (stress, voltage, chemical affinity, thermal gradient)", "unit": "1"}
+      ],
+      "validity_limits": "Irreversible degradation processes operating under local thermodynamic equilibrium where w and S_gen depend on the same underlying phenomenological variables p_i.",
+      "breaks_when": "Dominant mechanism switches abruptly (changing B_i discontinuously), pure reversible elastic/thermal energy storage is miscounted as S_gen, or external entropy flow dS_e/dt is confused with internal dS_gen/dt.",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "mixed",
+        "sign_chain": ["entropy_production_dSgen_dt (+)", "degradation_rate_dw_dt (+)", "mechanism_coupling_to_X_i (+/-)"],
+        "shared_loop_role": "Unifies wear, fatigue, creep, corrosion, and battery fade under a single entropy-accounted rate law; positive feedback arises whenever rising w increases generalized force X_i."
+      },
+      "units_check": "dw/dt ~ 1/s; B_i*(dS_gen_i/dt) ~ (K/J)*(J/(K*s)) ~ 1/s",
+      "primary_source": {
+        "citation": "Bryant, M. D., Khonsari, M. M., & Ling, F. F. (2008). On the thermodynamics of degradation. Proceedings of the Royal Society A, 464(2096), 2001-2014.",
+        "url": "https://doi.org/10.1098/rspa.2007.0371"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.BOND_GRAPH_THERMAL_PORT_HAMILTONIAN",
+      "name": "True Bond-Graph Thermal Entropy Flow & Irreversible Port-Hamiltonian Balance",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F12"],
+      "media_coupled": ["thermal_entropy", "multi_domain_energy_ports"],
+      "state_equation": "True thermal bond: Q_dot = T * dS_e/dt with total entropy balance dS/dt = dS_e/dt + dS_gen/dt, dS_gen/dt >= 0; irreversible port-Hamiltonian (IPHS) state evolution dx/dt = R_ph(x, grad_H, grad_S) * J * grad_H(x) + g(x) * u",
+      "power_or_entropy_balance": "dH/dt = u^T * y (First Law power conservation across all ports), while dS/dt = dS_e/dt + dS_gen/dt with dS_gen/dt = R_ph * {S, H}_J >= 0 (Second Law structural guarantee)",
+      "gauge_reading": "Conjugate effort-flow port pairs (T, dS/dt), (F, v), (V, I), (mu, dn/dt) verified so effort * flow has exact units of Watts (J/s) on every bond",
+      "variables_with_SI_units": [
+        {"symbol": "T", "name": "absolute temperature (true thermal effort)", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "S", "name": "entropy (thermal state variable)", "unit": "J/K", "dimension": {"M": 1, "L": 2, "T": -2, "Theta": -1}},
+        {"symbol": "Q_dot", "name": "thermal power (heat flow rate)", "unit": "W", "dimension": {"M": 1, "L": 2, "T": -3}},
+        {"symbol": "H", "name": "total stored energy (Hamiltonian)", "unit": "J", "dimension": {"M": 1, "L": 2, "T": -2}},
+        {"symbol": "u", "name": "external port input vector (effort or flow)", "unit": "1", "dimension": {}},
+        {"symbol": "y", "name": "collocated port output vector (u^T * y in Watts)", "unit": "W", "dimension": {"M": 1, "L": 2, "T": -3}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T_env", "what": "boundary reservoir temperature setting thermal effort", "unit": "K"},
+        {"symbol": "u", "what": "external mechanical, electrical, or chemical port inputs", "unit": "1"}
+      ],
+      "validity_limits": "Lumped or distributed multi-physics systems satisfying local thermodynamic equilibrium where energy H(x) and entropy S(x) are differentiable state functions.",
+      "breaks_when": "Pseudo-bond graphs are mistakenly used (T * Q_dot != power), far-from-equilibrium non-local memory violates local S(x), or non-collocated ports break passivity.",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "negative",
+        "sign_chain": ["internal_dissipation (+)", "entropy_production_dSgen_dt (+)", "available_exergy (-)"],
+        "shared_loop_role": "Enforces exact First and Second Law accounting across all coupled media so no unphysical free-energy creation can enter a multi-domain model."
+      },
+      "units_check": "T*(dS/dt) ~ K*(J/(K*s)) ~ W ~ Q_dot ~ dH/dt",
+      "primary_source": {
+        "citation": "Ramirez, H., Maschke, B., & Sbarbaro, D. (2013). Irreversible port-Hamiltonian systems: A general formulation of irreversible processes with application to the CSTR. Chemical Engineering Science, 89, 223-234.",
+        "url": "https://doi.org/10.1016/j.ces.2012.12.002"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.CHEMICAL_AFFINITY_MOLAR_RATE",
+      "name": "Chemical Reaction Affinity & Molar Rate Power Balance",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F13", "FAMILY.F05"],
+      "media_coupled": ["chemical", "thermal"],
+      "state_equation": "dn_k/dt = nu_k * d(xi)/dt; chemical port power W_chem = sum_k(mu_k * dn_k/dt) = -A_rxn * d(xi)/dt, with De Donder affinity A_rxn = -sum_k(nu_k * mu_k)",
+      "power_or_entropy_balance": "T * dS_gen/dt = A_rxn * d(xi)/dt >= 0 (reaction always proceeds in the direction where affinity A_rxn and extent rate d(xi)/dt share the same sign)",
+      "gauge_reading": "Species molar concentration change dc_k/dt via spectroscopy/chromatography, reaction calorimetry heat rate, or electrochemical open-circuit potential E_ocv = A_rxn / (z * F_faraday)",
+      "variables_with_SI_units": [
+        {"symbol": "mu_k", "name": "chemical potential of species k", "unit": "J/mol", "dimension": {"M": 1, "L": 2, "T": -2, "N": -1}},
+        {"symbol": "n_k", "name": "molar amount of species k", "unit": "mol", "dimension": {"N": 1}},
+        {"symbol": "A_rxn", "name": "De Donder chemical affinity -sum(nu_k * mu_k)", "unit": "J/mol", "dimension": {"M": 1, "L": 2, "T": -2, "N": -1}},
+        {"symbol": "xi", "name": "extent of reaction", "unit": "mol", "dimension": {"N": 1}},
+        {"symbol": "W_chem", "name": "chemical power", "unit": "W", "dimension": {"M": 1, "L": 2, "T": -3}},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "T", "what": "reaction temperature", "unit": "K"},
+        {"symbol": "p", "what": "pressure affecting chemical potentials mu_k(T, p, c)", "unit": "Pa"},
+        {"symbol": "c_k", "what": "reactant and product activities/concentrations", "unit": "mol/m^3"}
+      ],
+      "validity_limits": "Homogeneous or locally well-mixed chemical reaction networks under local thermodynamic equilibrium.",
+      "breaks_when": "Diffusion-limited spatial gradients dominate without transport terms, single-molecule stochastic fluctuations dominate (small N), or coupled reactions require multi-reaction inequality sum_r(A_r * d(xi_r)/dt) >= 0 (individual coupled step may run uphill).",
+      "feedback_loop": {
+        "has_positive_feedback": false,
+        "loop_type": "mixed",
+        "sign_chain": ["extent_xi (+)", "affinity_A_rxn (-)", "rate_dxi_dt (-)"],
+        "shared_loop_role": "Inherently stabilizing toward chemical equilibrium A_rxn = 0 in isothermal closed systems; flips to positive feedback in exothermic thermal runaway or autocatalysis."
+      },
+      "units_check": "mu_k*(dn_k/dt) ~ (J/mol)*(mol/s) ~ W; A_rxn*(d(xi)/dt) ~ W ~ T*(dS_gen/dt)",
+      "primary_source": {
+        "citation": "Kondepudi, D., & Prigogine, I. (2014). Modern Thermodynamics: From Heat Engines to Dissipative Structures (2nd ed.), Ch. 4. Wiley.",
+        "url": "https://doi.org/10.1002/9781118698723.ch4"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.CHEMO_MECHANICAL_COUPLING",
+      "name": "Larché-Cahn Chemo-Mechanical Stress-Diffusion Coupling",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F08", "FAMILY.F11", "FAMILY.F13", "FAMILY.F05"],
+      "media_coupled": ["chemical_diffusion", "mechanical_stress"],
+      "state_equation": "dc/dt = nabla . (M_mob * c * nabla(mu_chem)), with stress-coupled chemical potential mu_chem = mu_0 + R * T * ln(c / c_0) - Omega_m * sigma_h and compositional eigenstrain eps_chem = (Omega_m / 3) * (c - c_0) * I",
+      "power_or_entropy_balance": "T * dS_gen/dt = integral(M_mob * c * |nabla mu_chem|^2 dV) >= 0; solute drifts up tensile hydrostatic stress gradients (reducing free energy) while generating diffusion entropy",
+      "gauge_reading": "Solute accumulation near crack tips (hydrogen embrittlement / lithium intercalation stress), wafer curvature stress measurement, or electrochemical impedance spectroscopy",
+      "variables_with_SI_units": [
+        {"symbol": "c", "name": "molar concentration of diffusing species", "unit": "mol/m^3", "dimension": {"N": 1, "L": -3}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}},
+        {"symbol": "mu_chem", "name": "stress-coupled chemical potential", "unit": "J/mol", "dimension": {"M": 1, "L": 2, "T": -2, "N": -1}},
+        {"symbol": "M_mob", "name": "solute mobility D / (R * T)", "unit": "mol*m^2/(J*s)", "dimension": {"M": -1, "T": 1, "N": 1}},
+        {"symbol": "Omega_m", "name": "partial molar volume of solute", "unit": "m^3/mol", "dimension": {"L": 3, "N": -1}},
+        {"symbol": "sigma_h", "name": "hydrostatic stress (tr(sigma) / 3, positive in tension)", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}}
+      ],
+      "environment_inputs": [
+        {"symbol": "sigma_h", "what": "applied or crack-tip hydrostatic stress field", "unit": "Pa"},
+        {"symbol": "T", "what": "temperature controlling mobility M_mob(T)", "unit": "K"},
+        {"symbol": "c_ext", "what": "external chemical boundary concentration or gas fugacity", "unit": "mol/m^3"}
+      ],
+      "validity_limits": "Dilute-to-moderate interstitial or substitutional solid solutions in coherent elastic crystals with small strains.",
+      "breaks_when": "Incoherent phase separation (hydride/oxide precipitation) breaks lattice coherence, large plastic deformation traps solute at dislocations, or concentrated solutions require non-ideal activity coefficients.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["tensile_crack_tip_sigma_h (+)", "solute_concentration_c (+)", "cohesive_fracture_energy_Gc (-)", "crack_growth_da_dt (+)"],
+        "shared_loop_role": "Drives stress-corrosion cracking and hydrogen embrittlement: tensile stress attracts embrittling species, lowering G_c and advancing the crack."
+      },
+      "units_check": "Omega_m*sigma_h ~ (m^3/mol)*(J/m^3) ~ J/mol ~ mu_chem; M_mob*c*mu_chem/L^2 ~ mol/(m^3*s) ~ dc/dt",
+      "primary_source": {
+        "citation": "Larché, F. C., & Cahn, J. W. (1985). Overview no. 41: The interactions of composition and stress in crystalline solids. Acta Metallurgica, 33(3), 331-357.",
+        "url": "https://doi.org/10.1016/0001-6160(85)90077-X"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.ELECTRO_THERMO_MECHANICAL_COUPLING",
+      "name": "Electro-Thermo-Mechanical Continuum Coupling",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08"],
+      "media_coupled": ["electrical", "thermal", "mechanical"],
+      "state_equation": "rho * C * dT/dt - k * nabla^2 T = J . E + d_1 + s_the; coupled momentum balance rho * d^2u/dt^2 = nabla . sigma + f_em, with sigma = C_el : (eps - alpha_th * (T - T_0) * I) - e_em^T * E",
+      "power_or_entropy_balance": "T * dS_gen/dt = J . E + d_1 - (q . nabla T) / T >= 0; electromagnetic work J . E and mechanical dissipation d_1 heat the solid, inducing thermal stress and modulus/conductivity drift",
+      "gauge_reading": "Simultaneous current density J, infrared temperature T(x,t), and strain-gauge / digital image correlation (DIC) deformation eps(x,t)",
+      "variables_with_SI_units": [
+        {"symbol": "J", "name": "electric current density", "unit": "A/m^2", "dimension": {"I": 1, "L": -2}},
+        {"symbol": "E", "name": "electric field", "unit": "V/m", "dimension": {"M": 1, "L": 1, "T": -3, "I": -1}},
+        {"symbol": "T", "name": "absolute temperature", "unit": "K", "dimension": {"Theta": 1}},
+        {"symbol": "sigma", "name": "Cauchy stress tensor", "unit": "Pa", "dimension": {"M": 1, "L": -1, "T": -2}},
+        {"symbol": "eps", "name": "mechanical strain tensor", "unit": "1", "dimension": {}},
+        {"symbol": "alpha_th", "name": "linear thermal expansion coefficient", "unit": "1/K", "dimension": {"Theta": -1}},
+        {"symbol": "d_1", "name": "intrinsic mechanical dissipation", "unit": "W/m^3", "dimension": {"M": 1, "L": -1, "T": -3}}
+      ],
+      "environment_inputs": [
+        {"symbol": "E", "what": "applied electric field or current drive", "unit": "V/m"},
+        {"symbol": "T_0", "what": "stress-free reference temperature", "unit": "K"},
+        {"symbol": "sigma_bc", "what": "mechanical boundary constraint (clamped vs free expansion)", "unit": "Pa"}
+      ],
+      "validity_limits": "Quasi-static electrodynamics (displacement current << conduction current or piezoelectric quasi-electrostatics) in a continuous solid with small elastic-thermal strains.",
+      "breaks_when": "High-frequency skin effect or radiation requires full Maxwell equations, melting/arcing destroys solid continuity, or finite-strain plasticity invalidates additive strain split.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "mixed",
+        "sign_chain": ["current_J (+)", "Joule_heat_J_dot_E (+)", "temperature_T (+)", "thermal_stress_and_damage (+)"],
+        "shared_loop_role": "Bridges electrical load to thermal expansion, solder/busbar thermo-mechanical fatigue, and electromigration/dielectric runaway."
+      },
+      "units_check": "J*E ~ (A/m^2)*(V/m) ~ W/m^3 ~ rho*C*T/t; alpha_th*(T - T_0) ~ 1 ~ eps",
+      "primary_source": {
+        "citation": "Maugin, G. A. (1988). Continuum Mechanics of Electromagnetic Solids (Ch. 5, Elastic Conductors). North-Holland Series in Applied Mathematics and Mechanics, Vol. 33.",
+        "url": "https://doi.org/10.1016/B978-0-444-70399-6.50010-5"
+      }
+    },
+    {
+      "id": "EQ.COUPLED.POSITIVE_FEEDBACK_DAMAGE_LOOP",
+      "name": "Shared Positive-Feedback Damage Sign Loop",
+      "category": "coupled_two_media",
+      "rosetta_family_refs": ["FAMILY.F05", "FAMILY.F11", "FAMILY.F08", "FAMILY.F12"],
+      "media_coupled": ["damage_state", "local_driving_force"],
+      "state_equation": "d(omega)/dt = F_rate(D_loc(omega, u_env), omega), with positive loop gain L_gain = (partial F_rate / partial D_loc) * (partial D_loc / partial omega) > 0 => d(d(omega)/dt)/d(omega) > 0",
+      "power_or_entropy_balance": "d(dS_gen/dt)/dt = (partial(dS_gen/dt) / partial omega) * d(omega)/dt > 0 during runaway; within the positive-feedback runaway regime (L_gain > 0 and partial(dS_gen/dt)/partial(omega) > 0), accelerating entropy production rate is a PROPOSED thermodynamic precursor (scoped; does not apply in regimes listed under breaks_when)",
+      "gauge_reading": "Rising second derivative d^2X/dt^2 > 0 (Voight test) or shrinking inverse rate (dX/dt)^(-1) -> 0 across crack length, creep strain, leakage current, or fiber-bundle acoustic emission",
+      "variables_with_SI_units": [
+        {"symbol": "omega", "name": "normalized damage or failure-progress state (0 <= omega < 1)", "unit": "1", "dimension": {}},
+        {"symbol": "D_loc", "name": "normalized local driving force (e.g. G/G_c, sigma_eff/sigma_0, E_tip/E_c, sigma_e(T)/sigma_0)", "unit": "1", "dimension": {}},
+        {"symbol": "F_rate", "name": "damage progression rate d(omega)/dt", "unit": "1/s", "dimension": {"T": -1}},
+        {"symbol": "L_gain", "name": "positive feedback loop gain d(F_rate)/d(omega)", "unit": "1/s", "dimension": {"T": -1}},
+        {"symbol": "t", "name": "time", "unit": "s", "dimension": {"T": 1}}
+      ],
+      "environment_inputs": [
+        {"symbol": "u_env", "what": "external load/field/temperature control parameter (fixed-load vs displacement-controlled)", "unit": "1"},
+        {"symbol": "dissipation_sink", "what": "cooling, load-shedding, or arrest barrier rate competing with L_gain", "unit": "1/s"}
+      ],
+      "validity_limits": "Applies across crack growth (Griffith/Paris), creep rupture (Kachanov-Rabotnov), dielectric treeing (NPW), electro-thermal breakdown, and fiber-bundle cascades whenever external control holds nominal load/field fixed.",
+      "breaks_when": "Displacement-controlled or current-limited boundary conditions make (partial D_loc / partial omega) <= 0 (stabilizing negative feedback), or structural arrest/healing caps omega.",
+      "feedback_loop": {
+        "has_positive_feedback": true,
+        "loop_type": "positive",
+        "sign_chain": ["damage_omega (+)", "local_drive_D_loc (+)", "damage_rate_domega_dt (+)"],
+        "shared_loop_role": "Canonical cross-mechanism sign loop unifying EQ.FAIL.GRIFFITH_ENERGY_RELEASE, EQ.FAIL.PARIS_FATIGUE_CRACK_GROWTH, EQ.FAIL.VOIGHT_ACCELERATING_FAILURE, EQ.FAIL.KACHANOV_RABOTNOV_CREEP_DAMAGE, EQ.FAIL.PORE_ICE_CRACKING_BALANCE, EQ.FAIL.NPW_DIELECTRIC_BREAKDOWN, EQ.FAIL.ELECTRO_THERMAL_BREAKDOWN_COUPLING, and EQ.FAIL.FIBER_BUNDLE_LOAD_SHARING."
+      },
+      "units_check": "d(omega)/dt ~ F_rate ~ 1/s; L_gain ~ d(F_rate)/d(omega) ~ 1/s",
+      "primary_source": {
+        "citation": "Voight, B. (1989). A relation to describe rate-dependent material failure. Science, 243(4888), 200-203; Bryant, M. D., Khonsari, M. M., & Ling, F. F. (2008). On the thermodynamics of degradation. Proc. R. Soc. A, 464(2096), 2001-2014.",
+        "url": "https://doi.org/10.1126/science.243.4888.200"
+      }
+    }
+  ]
+}
