@@ -42,3 +42,27 @@ jobs:
       - name: Run self-audit
         run: |
           python -m rosetta_shape_core.self_audit
+
+  # The job above has no scipy, so it only reaches the fallback side of the
+  # sync tests in tests/test_diagnostic.py. This one reaches the other side.
+  test-with-scipy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies and scipy
+        run: |
+          pip install -e ".[dev]" pyyaml scipy
+
+      - name: Stop if scipy is missing
+        run: |
+          python -c "import scipy; print('scipy', scipy.__version__)"
+
+      - name: Run tests with scipy
+        run: |
+          python -m pytest tests/ -v --tb=short
