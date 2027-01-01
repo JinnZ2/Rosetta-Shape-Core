@@ -33,6 +33,28 @@ import numpy as np
 ROOT     = pathlib.Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "ontology"
 
+# ── Two cutoffs on drift_ratio: ANCHOR POINTS, 2026-12-31 ─────────────────────
+# drift_ratio = spread of the rotation rates over the last half of the run,
+# divided by the spread they were given. 1: coupling changed nothing.
+# 0: all turn together. Both numbers are Claude's picks, not fitted and not from
+# a source. If a result surprises you, come back here first and try another.
+#
+# Counts below: every pair coupled, sizes 2, 4 and 8, 3,600 systems
+# (examples/sync_label_study.py, part 3).
+#
+# DRIFT_UNCHANGED 0.9. No coupling gives 1 to rounding, at every size and seed
+# tried, so anything just under 1 would do for that case. The room down to 0.9
+# means "coupling took away less than a tenth of the spread", too little to
+# call order. Cost: 3.5% of the systems that do lock in the end read as
+# incoherent. At 0.99 that is still 3.0%; at 0.8 it is 4.0%.
+DRIFT_UNCHANGED = 0.9
+# DRIFT_LOCKING 0.5. Halfway: coupling has to take away at least half of the
+# spread before "synchronized" is allowed. Of the systems that never lock,
+# 13.7% still read as synchronized (45.2% without this check); of those that
+# do lock, 92.6% (98.3% without). At 0.3: 9.7% and 89.8%. At 0.7: 21.3% and
+# 94.6%. Nothing here says which trade is right for a given use.
+DRIFT_LOCKING = 0.5
+
 # ── Ontology label loader ─────────────────────────────────────────────────────
 
 def _load_node(rel: str) -> dict:
@@ -146,6 +168,7 @@ def synchronisation_estimate(M: np.ndarray, n_trials: int = 5,
         "sync_ratio": sync_ratio,
         "lyapunov_estimate": None,
         "order_parameter_estimate": None,
+        "drift_ratio": None,
     }
 
     if _have_scipy and N <= 80:
@@ -164,13 +187,18 @@ def synchronisation_estimate(M: np.ndarray, n_trials: int = 5,
         thetas = sol.sol(t_eval)
         R = np.abs(np.mean(np.exp(1j * thetas), axis=0))
         result["order_parameter_estimate"] = float(R.mean())
+        # How far the rotation rates still differ, against the rates handed out:
+        # 1 = every phase turns at its own rate (no coupling), 0 = all turn together.
+        spread = float(omega.std())
+        if spread > 0:
+            rates = (sol.sol(T) - sol.sol(T/2)) / (T/2)
+            result["drift_ratio"] = float(rates.std()) / spread
 
         # Lyapunov: perturb at T/2
         eps = 1e-6
         theta_mid  = sol.sol(T/2)
-        perturbed  = theta_mid + eps * rng.standard_normal(N)
-        perturbed *= eps / np.linalg.norm(perturbed - theta_mid)
-        perturbed += theta_mid
+        nudge      = rng.standard_normal(N)
+        perturbed  = theta_mid + eps * nudge / np.linalg.norm(nudge)
         sol2 = solve_ivp(rhs, [T/2, T], perturbed, max_step=0.1)
         delta = np.linalg.norm(sol2.y[:, -1] - sol.sol(T))
         result["lyapunov_estimate"] = float(np.log(delta / eps + 1e-12) / (T/2))
@@ -192,6 +220,13 @@ def regime_classify(spec: dict, sync: dict) -> tuple[str, float]:
     _ = spec["spectral_gap"]  # gap reserved for future regime classification
 
     if R is not None:
+        # R alone can't tell locked phases from phases that happen to sit close:
+        # two free oscillators average R = 2/pi = 0.64 for ever.
+        drift = sync.get("drift_ratio")
+        if drift is not None and drift >= DRIFT_UNCHANGED and lam <= 0.3:
+            return "incoherent", 0.6
+        if R > 0.6 and drift is not None and drift > DRIFT_LOCKING:
+            return "edge", 0.5
         if R > 0.6:
             return "synchronized", min(1.0, R)
         elif R > 0.3:
